@@ -1,6 +1,6 @@
 ---
 name: pob-poe2
-description: PoE2 (流放之路2/降临) headless PoB2 (`pob2`): diagnose, what-if, craft, securable trade, tablet/relic, WeGame, Spirit/instill/rune. 精魂 护符 涂灌 符文 PoE2做装 PoE2市集 碑牌 石板 圣物 预兆 Waystone Charm Omen.
+description: PoE2 (流放之路2/降临) headless PoB2 (`pob2`): diagnose, what-if, craft, securable trade, tablet/relic, WeGame, Spirit/instill/rune. 精魂 护符 涂灌 符文 PoE2做装 PoE2市集 碑牌 石板 圣物 预兆 Waystone Charm Omen 开荒 练级.
 ---
 
 # PoE2 Headless PoB2 Skill (`pob4agents2`, `pob2`)
@@ -12,18 +12,18 @@ description: PoE2 (流放之路2/降临) headless PoB2 (`pob2`): diagnose, what-
 > 4. **禁 `;`/`&&` 串烧**：每条 `pob2` 单跑；`load <url>`/`diagnose --node-power`/`trade recommend` 等慢命令务必单跑。
 > 5. **禁整块回读截断文件**：落盘（`output.txt`）禁整块 `read_file`，改 Markdown、`--fields`/`--section` 或极小切片。
 > 6. **禁复写长码 + 权限逃生**：`>4,096` 字符走 `--clipboard`/`@file`/`-`，禁回显原文/Cookie；`POE2-RUNTIME-DIR-PERMISSION`/`EACCES` 设 `POB2_RUNTIME_DIR=<工作区>/.pob2-runtime`。
-> 7. **纯中文汇报**：中文提问最终回复须全中文——技能、辅助、暗金/装备、天赋大点、机制术语（如 Presence→存在范围、Shock Effect→感电效果）与装备/红字词条一律用中文，禁原样粘贴英文词条或中英混杂；仅用户索要英文原名或国际服市集/PoB 检索时附英文；禁为单译名额外跑命令，缺译名或整句词条直接通顺意译。
+> 7. **纯中文汇报**：中文提问最终回复须全中文——技能、辅助、暗金/装备、天赋大点、机制术语（如 Presence→存在范围、Shock Effect→感电效果）与红字词条一律用中文，禁原样粘贴英文词条或中英混杂；仅用户索要英文原名或国际服市集/PoB 检索时附英文；禁为单译名额外跑命令，缺译名或整句词条直接通顺意译。
 
 ## 1. 实证执行红线
 1. **禁翻源码/裸 `--json`**：取字段用 `--json --fields`/`--section` 或查 `references/`，禁裸 `--json` 与读 `node_modules`/源码。
 2. **两查无果标 `[PoB2未模拟]`**：`ground`/`item inspect`/`db` 查 2 次无建模即标 `[PoB2未模拟]` 仅列事实、禁盲探；缺文件试 1 次即停。
 3. **CoW `restoreFallback`**：`what-if` 默认 `applied=false` 试算；非空 `restoreFallback` 必原样转述。
 4. **信封与错误码**：成功 `{"ok":true,"game":"poe2"}`（`rc=0`）；失败 `{"ok":false,"game":"poe2","errorKind","code":"POE2-...","error"}`（`rc=1`）。
-   - `rc=1`：`POE2-REQUEST-ERROR`/`POE2-INVALID-ARGS`/`POE2-INVALID-FIELD`/`POE2-NO-BUILD`/`POE2-UNKNOWN-BASE`/`POE2-CROSS-GAME-BLOCK`/`POE2-NO-OP`/`POE2-CLI-MIGRATION`；`rc=5` 引擎故障（`status`/`stop`/`bootstrap`）。
+   - `rc=1`：`POE2-{REQUEST-ERROR,INVALID-ARGS,INVALID-FIELD,NO-BUILD,CLI-MIGRATION}`/`POE2-UNKNOWN-BASE`/`POE2-CROSS-GAME-BLOCK`/`POE2-NO-OP`；`rc=5` 引擎故障（`status`/`stop`/`bootstrap`）。
 5. **红字闸门**：`redTextGate.required=true` 先停问，禁跑 `instill rank`/`rune rank`/`diagnose --node-power`/`fix-gaps`/换装/市集，禁自填 `--red-text-ack`/`--custom-mods`。
 
 ## 2. PoE2 `0.5.5+` / `1.0` 核心铁律
-- **实测唯一真源**：DPS/EHP/抗性/精魂/做装概率必出自 `pob2`，禁估算或套 PoE1。
+- **实测唯一真源**：DPS/EHP/抗性/精魂/做装概率/开荒阶段必出自 `pob2`，禁估算或套 PoE1。
 - **反 PoE1 脑补**：`pob2 items` 仅含名；未用 `item inspect`/`pob2 ground` 读原文的暗金/新基底（如 `Mageblood`/`Headhunter`/`Runeforged`/`Runemastered`）只列名，禁按 PoE1 或字面脑补。
 - **防御/转化/辅助**：护甲先于元素抗；格挡 50%；偏转；混沌对 ES 2x；流血/中毒穿 ES；两步终态转化；品质=1% MORE；常规辅助（如 Rapid Attacks II）仅同组同族限 1、跨组共用；全构筑限 1 仅血脉辅助（Lineage Support）与全局保留。
 - **抗性**：满抗+溢抗冗余（`--overcap 20`/`--chaos-floor`/`--chaos-target`），禁三抗配平。
@@ -53,3 +53,4 @@ pob2 bootstrap [--proxy URL] [--mirror URL] | pob2 update [--check [--cli]] | po
 - I/O、CoW `what-if`、`restoreFallback`、WeGame `warnings`、求解器与沙箱：`references/audit-and-whatif.md`
 - `pob2 item`/`craft`、`0.2.1+` 词级地板、`0.5.5+` 合法性与 `stale-base`：`references/craft-and-items.md`
 - `pob2 trade`（`--ehp-weight`、`securable`、`POB2_*`）与 `pob2 tablet`/圣物：`references/trade-and-tablets.md`
+- 开荒：`references/lv.md`
