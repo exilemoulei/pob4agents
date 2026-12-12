@@ -6,14 +6,14 @@
     "oracle.about": {
       "label": "about --json",
       "exitCode": 0,
-      "stdout": "{\"ok\":true,\"game\":\"poe2\",\"package\":\"pob4agents2\",\"cli\":\"pob2\",\"version\":\"0.2.1\",\"gameName\":\"Path of Exile 2\",\"license\":\"GPL-3.0-only\",\"tokenHeader\":\"X-PoB2-Token\",\"runtimeDir\":\"<redacted-path>\",\"lang\":\"zh-CN\",\"langSource\":\"default\",\"attribution\":[\"Based on poe2brain by lifan-builds (https://github.com/lifan-builds/poe2brain)\",\"PathOfBuildingCommunity/PathOfBuilding-PoE2 (MIT)\",\"ackness/pobr (MIT)\",\"Hsiung-Shao/PobTools-zh\",\"Path-of-Agents/pob4agents contributors\"]}",
+      "stdout": "{\"ok\":true,\"game\":\"poe2\",\"package\":\"pob4agents2\",\"cli\":\"pob2\",\"version\":\"0.2.2\",\"gameName\":\"Path of Exile 2\",\"license\":\"GPL-3.0-only\",\"tokenHeader\":\"X-PoB2-Token\",\"runtimeDir\":\"<redacted-path>\",\"lang\":\"zh-CN\",\"langSource\":\"default\",\"attribution\":[\"Based on poe2brain by lifan-builds (https://github.com/lifan-builds/poe2brain)\",\"PathOfBuildingCommunity/PathOfBuilding-PoE2 (MIT)\",\"ackness/pobr (MIT)\",\"Hsiung-Shao/PobTools-zh\",\"Path-of-Agents/pob4agents contributors\"]}",
       "stderr": "",
       "json": {
         "ok": true,
         "game": "poe2",
         "package": "pob4agents2",
         "cli": "pob2",
-        "version": "0.2.1",
+        "version": "0.2.2",
         "gameName": "Path of Exile 2",
         "license": "GPL-3.0-only",
         "tokenHeader": "X-PoB2-Token",
@@ -1375,7 +1375,7 @@
     "oracle.version": {
       "label": "--version --json",
       "exitCode": 0,
-      "stdout": "pob2, version 0.2.1\n",
+      "stdout": "pob2, version 0.2.2\n",
       "stderr": "",
       "json": null
     },
@@ -1389,7 +1389,7 @@
     "smoke.cli_version": {
       "label": "--version",
       "exitCode": 0,
-      "stdout": "pob2, version 0.2.1\n",
+      "stdout": "pob2, version 0.2.2\n",
       "stderr": "",
       "json": null
     }

@@ -1,7 +1,7 @@
 {
   "mode": "commit",
   "repo": "PathOfBuildingCommunity/PathOfBuilding-PoE2",
-  "ref": "63297b17c6e29e346ce0db3cccc4a8b1691f0991",
+  "ref": "76a451c47424c483ed5efb1e90d8ce1db524119a",
   "branch": "dev",
-  "note": "PoE2 1.0.0 full game data export (#2725 + #2737 Frozen Spite/Bone Shrapnel + #2741 clean 0_5 tree revert)"
+  "note": "PoE2 1.0.0 full game data export + post-export fixes (#2741 clean 0_5 tree revert + #2744 base implicit skill export + #2745 skill gem/search/Charm Limit crashes + #2747 1.0-export triggers + #2748 new shield runes)"
 }

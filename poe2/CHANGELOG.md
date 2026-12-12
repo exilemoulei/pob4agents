@@ -1,5 +1,17 @@
 # Changelog (`pob4agents2` / `pob2`)
 
+## v0.2.2
+
+### 中文
+
+- 引擎钉到 PoB2 `dev` 的 `76a451c4`，把 1.0 导出之后暴露的一串问题一并带进包：被 1.0 导出弄坏的触发器计算恢复正常（#2747）、技能石 / 搜索 / Charm Limit 的五处崩溃不再触发（#2745）、底材隐含技能导出纠正（#2744）、新盾类符文数据补齐（#2748）。
+- 1.0 汉化跟进 poe2db.tw：`wegame_runes_gems` 与 `poe2db_reference` 的简繁缺口一次补完（宝石 `zh_cn` 301→0、`zh_tw` 299→7，符文 `zh_cn` 33→0、`zh_tw` 17→0，参考卡 `nameZh` 312→0），后续同步走新增的可复现管线（#298）。
+
+### English
+
+- Engine pinned to PoB2 `dev` `76a451c4`, pulling the post-1.0-export fixes into the bundle: trigger calculations broken by the 1.0 export work again (#2747), the five skill gem / search / Charm Limit crashes no longer fire (#2745), base item implicit skill export is corrected (#2744), and rune data for the new shield types is filled in (#2748).
+- 1.0 localization follows poe2db.tw: `wegame_runes_gems` and `poe2db_reference` lose their CN/TW gaps in one pass (gems `zh_cn` 301 -> 0, `zh_tw` 299 -> 7; runes `zh_cn` 33 -> 0, `zh_tw` 17 -> 0; reference `nameZh` 312 -> 0), and future syncs run through the new reproducible pipeline (#298).
+
 ## v0.2.1
 <!-- announce -->
 

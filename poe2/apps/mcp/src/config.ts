@@ -5,7 +5,7 @@ import { resolveEngineRoot, resolveRuntimeDir } from "@pob4agents/updater";
 
 export const MCP_HEALTH_SERVICE_NAME = "pob2-mcp" as const;
 export const DEFAULT_MCP_SERVER_NAME = "p4a2" as const;
-export const MCP_SERVER_VERSION = "0.2.1" as const;
+export const MCP_SERVER_VERSION = "0.2.2" as const;
 
 const MAX_MCP_SERVER_NAME_LENGTH = 64;
 const MAX_MCP_SERVER_TITLE_LENGTH = 128;
