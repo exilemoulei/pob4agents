@@ -1,5 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-only
-import { readOptionalBoolean, readOptionalNumber, readOptionalString } from "@pob4agents/core";
+import {
+  hasPrototypePollutionKey,
+  readOptionalBoolean,
+  readOptionalNumber,
+  readOptionalString,
+} from "@pob4agents/core";
 import { isRecord, readStringArray } from "../shared/guards.js";
 import type {
   CatalogEmotionEntry,
@@ -78,6 +83,8 @@ export function parseRuneInstillJson(raw: unknown): RuneInstillData {
         liveName: readOptionalString(item, "live_name") ?? `Liquid ${short}`,
         metadataId: readOptionalString(item, "metadata_id") ?? "",
         tier: readOptionalNumber(item, "tier") ?? 0,
+        zhCn: readOptionalString(item, "zh_cn") ?? "",
+        zhTw: readOptionalString(item, "zh_tw") ?? "",
       });
     }
   }
@@ -202,14 +209,42 @@ function countHashInText(text: string): number {
   return n;
 }
 
+function parseSafeStringMap(raw: unknown): Readonly<Record<string, string>> {
+  if (!isRecord(raw)) {
+    return {};
+  }
+  const out = new Map<string, string>();
+  for (const [k, v] of Object.entries(raw)) {
+    if (typeof v !== "string" || k.length === 0 || v.length === 0) {
+      continue;
+    }
+    if (hasPrototypePollutionKey(Object.defineProperty({}, k, { value: 0 }))) {
+      continue;
+    }
+    out.set(k, v);
+  }
+  return Object.fromEntries(out);
+}
+
 export function parseWegameCnStatPatchJson(raw: unknown): WegameCnStatPatchCatalog {
   if (!isRecord(raw)) {
-    return { version: "0.5.5", maxPlaceholders: 1, templates: {}, zhToUnique: {} };
+    return {
+      version: "1.0.0",
+      maxPlaceholders: 1,
+      templates: {},
+      zhToUnique: {},
+      staticEnToCn: {},
+      baseEnToCn: {},
+      cnLeagues: [],
+    };
   }
   const templatesMap = new Map<string, string>();
   if (isRecord(raw.templates)) {
     for (const [cn, en] of Object.entries(raw.templates)) {
       if (typeof en !== "string" || cn.length === 0 || en.length === 0) {
+        continue;
+      }
+      if (hasPrototypePollutionKey(Object.defineProperty({}, cn, { value: 0 }))) {
         continue;
       }
       // Defense-in-depth red line: never load any >=2 `#` positional template.
@@ -219,18 +254,21 @@ export function parseWegameCnStatPatchJson(raw: unknown): WegameCnStatPatchCatal
       templatesMap.set(cn, en);
     }
   }
-  const zhToUniqueMap = new Map<string, string>();
-  if (isRecord(raw.zh_to_unique)) {
-    for (const [zh, en] of Object.entries(raw.zh_to_unique)) {
-      if (typeof en === "string" && zh.length > 0 && en.length > 0) {
-        zhToUniqueMap.set(zh, en);
+  const cnLeagues: string[] = [];
+  if (Array.isArray(raw.cn_leagues)) {
+    for (const entry of raw.cn_leagues) {
+      if (typeof entry === "string" && entry.trim().length > 0) {
+        cnLeagues.push(entry.trim());
       }
     }
   }
   return {
-    version: readOptionalString(raw, "patch") ?? "0.5.5",
+    version: readOptionalString(raw, "patch") ?? "1.0.0",
     maxPlaceholders: readOptionalNumber(raw, "max_placeholders") ?? 1,
     templates: Object.fromEntries(templatesMap),
-    zhToUnique: Object.fromEntries(zhToUniqueMap),
+    zhToUnique: parseSafeStringMap(raw.zh_to_unique),
+    staticEnToCn: parseSafeStringMap(raw.static_en_to_cn),
+    baseEnToCn: parseSafeStringMap(raw.base_en_to_cn),
+    cnLeagues,
   };
 }

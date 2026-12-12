@@ -378,6 +378,40 @@ function mergeL10nDirIntoCatalog(locDir: string, isCn: boolean, out: L10nOverlay
   }
 }
 
+function loadPassiveStringIdOverlay(
+  effEngineDir: string,
+  dataDir: string,
+  env: Readonly<NodeJS.ProcessEnv>,
+): Map<string, string> | null {
+  let passiveByStringIdMap: Map<string, string> | null = null;
+  let engineTreeVersion: string | null = null;
+  if (effEngineDir.length > 0) {
+    engineTreeVersion = detectLatestTreeVersion(effEngineDir, { env });
+    passiveByStringIdMap = loadPassiveNamesByStringIdFromTree(effEngineDir, undefined, { env });
+  }
+  if (passiveByStringIdMap === null || engineTreeVersion !== "1_0") {
+    const bundledTreeGz = path.join(dataDir, "tree_1_0.lua.gz");
+    if (fs.existsSync(bundledTreeGz)) {
+      try {
+        const luaText = zlib.gunzipSync(fs.readFileSync(bundledTreeGz)).toString("utf8");
+        const bundledMap = parsePassiveNamesByStringIdFromLua(luaText);
+        if (passiveByStringIdMap === null) {
+          passiveByStringIdMap = bundledMap;
+        } else {
+          for (const [key, name] of bundledMap) {
+            if (!passiveByStringIdMap.has(key)) {
+              passiveByStringIdMap.set(key, name);
+            }
+          }
+        }
+      } catch {
+        // Keep engine-derived map (or null) when bundled gzip cannot be read.
+      }
+    }
+  }
+  return passiveByStringIdMap;
+}
+
 /**
  * Construct a `WeGameTranslator` enriched from the unified SSOT `GameDataStore`
  * (including `poe2_craft_l10n.json.gz` stat templates) plus optional local `Data/poe2` l10n overlays.
@@ -455,6 +489,16 @@ export function createWeGameTranslatorFromStore(
       zhToBaseMap.set(exactZh, en);
     }
   }
+  for (const [en, cn] of Object.entries(cnStatPatch.baseEnToCn)) {
+    const exactCn = normExactWeGameKey(cn);
+    if (
+      exactCn.length > 0 &&
+      (validSet.size === 0 || validSet.has(en)) &&
+      !zhToBaseMap.has(exactCn)
+    ) {
+      zhToBaseMap.set(exactCn, en);
+    }
+  }
   const zhToUniqueMap = new Map<string, string>();
   for (const [zh, en] of Object.entries(cnStatPatch.zhToUnique)) {
     const exactZh = normExactWeGameKey(zh);
@@ -472,6 +516,15 @@ export function createWeGameTranslatorFromStore(
     readonly zhTw?: string | undefined;
   }> = [...runes];
   const knownRuneNames = new Set(runes.map((r) => r.name));
+  for (const [en, cn] of Object.entries(cnStatPatch.staticEnToCn)) {
+    const exactCn = normExactWeGameKey(cn);
+    if (exactCn.length === 0) {
+      continue;
+    }
+    if ((validSet.size === 0 || validSet.has(en)) && !zhToBaseMap.has(exactCn)) {
+      zhToBaseMap.set(exactCn, en);
+    }
+  }
 
   const localeSources: ReadonlyArray<readonly [string | null, boolean]> = [
     [twDir, false],
@@ -520,32 +573,7 @@ export function createWeGameTranslatorFromStore(
     zhStatTemplateLayers.push({ priority: 25, entries: trade2CnPatchEntries, preCleaned: true });
   }
 
-  let passiveByStringIdMap: Map<string, string> | null = null;
-  let engineTreeVersion: string | null = null;
-  if (effEngineDir.length > 0) {
-    engineTreeVersion = detectLatestTreeVersion(effEngineDir, { env });
-    passiveByStringIdMap = loadPassiveNamesByStringIdFromTree(effEngineDir, undefined, { env });
-  }
-  if (passiveByStringIdMap === null || engineTreeVersion !== "1_0") {
-    const bundledTreeGz = path.join(s.dataDir, "tree_1_0.lua.gz");
-    if (fs.existsSync(bundledTreeGz)) {
-      try {
-        const luaText = zlib.gunzipSync(fs.readFileSync(bundledTreeGz)).toString("utf8");
-        const bundledMap = parsePassiveNamesByStringIdFromLua(luaText);
-        if (passiveByStringIdMap === null) {
-          passiveByStringIdMap = bundledMap;
-        } else {
-          for (const [key, name] of bundledMap) {
-            if (!passiveByStringIdMap.has(key)) {
-              passiveByStringIdMap.set(key, name);
-            }
-          }
-        }
-      } catch {
-        // Keep engine-derived map (or null) when bundled gzip cannot be read.
-      }
-    }
-  }
+  const passiveByStringIdMap = loadPassiveStringIdOverlay(effEngineDir, s.dataDir, env);
 
   const translator = new WeGameTranslator({
     validBases,

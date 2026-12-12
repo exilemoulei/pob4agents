@@ -115,6 +115,14 @@ export function alignTrade2MetaItems(
       }
     }
     if (intlGrp.uniques.length > 0 && intlGrp.uniques.length === targetGrp.uniques.length) {
+      const intlNameCounts = new Map<string, number>();
+      const targetNameCounts = new Map<string, number>();
+      for (const [name] of intlGrp.uniques) {
+        intlNameCounts.set(name, (intlNameCounts.get(name) ?? 0) + 1);
+      }
+      for (const [name] of targetGrp.uniques) {
+        targetNameCounts.set(name, (targetNameCounts.get(name) ?? 0) + 1);
+      }
       for (let i = 0; i < intlGrp.uniques.length; i += 1) {
         const enU = intlGrp.uniques[i];
         const locU = targetGrp.uniques[i];
@@ -122,7 +130,13 @@ export function alignTrade2MetaItems(
           if (!uniqueEnToLocal.has(enU[0])) {
             uniqueEnToLocal.set(enU[0], locU[0]);
           }
-          if (!baseEnToLocal.has(enU[1])) {
+          // Only derive base mapping from a unique row when that unique name is distinct in both
+          // realms (avoids corrupting Ruby/Emerald/Sapphire via reordered Grand Spectrum rows).
+          if (
+            intlNameCounts.get(enU[0]) === 1 &&
+            targetNameCounts.get(locU[0]) === 1 &&
+            !baseEnToLocal.has(enU[1])
+          ) {
             baseEnToLocal.set(enU[1], locU[1]);
           }
         }
@@ -536,8 +550,23 @@ export function createTrade2ItemLocalizer(
 
   const localizeName = (rawName: string): LocalizedTrade2FieldResult =>
     localizeField(rawName, "unique", sources.realm, uniqueIndex);
-  const localizeType = (rawType: string): LocalizedTrade2FieldResult =>
-    localizeField(rawType, "base", sources.realm, baseIndex);
+  const localizeType = (rawType: string): LocalizedTrade2FieldResult => {
+    const direct = localizeField(rawType, "base", sources.realm, baseIndex);
+    if (direct.warning === undefined && !direct.needsLiveMeta) return direct;
+    const trimmed = rawType.trim();
+    if (sources.realm === "cn" && trimmed.startsWith("Legacy of ")) {
+      const inner = localizeName(trimmed.slice("Legacy of ".length));
+      if (inner.warning === undefined && !inner.needsLiveMeta && hasCjk(inner.value)) {
+        return { value: `${inner.value}之遗产`, changed: true, needsLiveMeta: false };
+      }
+    } else if (sources.realm === "intl" && trimmed.endsWith("之遗产") && trimmed.length > 3) {
+      const inner = localizeName(trimmed.slice(0, -3));
+      if (inner.warning === undefined && !inner.needsLiveMeta && !hasCjk(inner.value)) {
+        return { value: `Legacy of ${inner.value}`, changed: true, needsLiveMeta: false };
+      }
+    }
+    return direct;
+  };
 
   const localizeQuery = (body: Trade2QueryBody): LocalizedTrade2QueryResult => {
     const locked = lockSecurableQuery(body);

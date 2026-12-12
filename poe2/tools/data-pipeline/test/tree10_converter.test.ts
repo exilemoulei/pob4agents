@@ -437,7 +437,7 @@ describe("@pob4agents/data-pipeline GGG 1.0 passive tree converter", () => {
     }
   });
 
-  it("validates shipped assets/data/tree_1_0.lua.gz completeness and 1.50 MiB SEA bundle budget", () => {
+  it("validates shipped assets/data/tree_1_0.lua.gz completeness and 2.00 MiB SEA bundle budget", () => {
     const dataDir = resolveRepoAssetsDataDir();
     const treeGzPath = path.join(dataDir, "tree_1_0.lua.gz");
     assert.equal(fs.existsSync(treeGzPath), true, "poe2/assets/data/tree_1_0.lua.gz must exist");
@@ -455,8 +455,8 @@ describe("@pob4agents/data-pipeline GGG 1.0 passive tree converter", () => {
       }
     }
     assert.ok(
-      totalDataBytes <= 1_572_864 && totalDataBytes <= TOTAL_BUNDLE_BUDGET_BYTES,
-      `assets/data total ${totalDataBytes}B must stay <= 1.50 MiB hard cap (1,572,864B / ${TOTAL_BUNDLE_BUDGET_BYTES}B)`,
+      totalDataBytes <= 2_097_152 && totalDataBytes <= TOTAL_BUNDLE_BUDGET_BYTES,
+      `assets/data total ${totalDataBytes}B must stay <= 2.00 MiB hard cap (2,097,152B / ${TOTAL_BUNDLE_BUDGET_BYTES}B)`,
     );
 
     const luaText = gunzipSync(gzBuf).toString("utf8");

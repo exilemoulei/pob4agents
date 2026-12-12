@@ -77,9 +77,10 @@ describe("data-pipeline offline Trade2 fixtures & drift detector", () => {
     assert.ok(fp1.realms.cn.tabletBases.includes("裂隙石板"));
     assert.equal(fp1.realms.intl.defaultLeague, "Conquerors of Wraeclast");
     assert.equal(fp1.realms.tw.defaultLeague, "瓦爾克拉斯征服者");
+    assert.equal(fp1.realms.cn.defaultLeague, "瓦尔克拉斯征服者");
 
     const baseBundles = loadSnapshotBundles(BASE_FIXTURES_DIR);
-    for (const realm of ["intl", "tw"] as const) {
+    for (const realm of ["intl", "tw", "cn"] as const) {
       const ids = new Set(
         baseBundles[realm].stats.result.flatMap((g) => g.entries.map((e) => e.id)),
       );

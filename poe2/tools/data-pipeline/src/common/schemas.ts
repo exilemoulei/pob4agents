@@ -378,6 +378,9 @@ export const WegameCnStatPatchDocSchema = z.object({
   rejected_multi_hash_count: z.number().int().nonnegative(),
   templates: z.record(z.string().min(1), z.string().min(1)),
   zh_to_unique: z.record(z.string().min(1), z.string().min(1)),
+  static_en_to_cn: z.record(z.string().min(1), z.string().min(1)).optional(),
+  base_en_to_cn: z.record(z.string().min(1), z.string().min(1)).optional(),
+  cn_leagues: z.array(z.string().min(1)).optional(),
 });
 export type WegameCnStatPatchDoc = z.infer<typeof WegameCnStatPatchDocSchema>;
 

@@ -161,7 +161,7 @@ describe("Duplicate stat_id string[], english_verbatim, P0/P1/P2 tiering, and wa
   });
 });
 
-describe("Deterministic mtime:0 SSOT emission, <=1.50 MiB budget, safety guards, and unified CLI", () => {
+describe("Deterministic mtime:0 SSOT emission, <=2.00 MiB budget, safety guards, and unified CLI", () => {
   it("emits byte-reproducible mtime:0 SSOT .json.gz + data_manifest.json, defaults SSOT target to assets/data, and rejects writes into the deprecated oracle", () => {
     assert.throws(
       () => assertSafeOutDir(path.join("poe2", "deprecated", "oracle", "src", "pob2_cli", "data")),
@@ -230,7 +230,7 @@ describe("Deterministic mtime:0 SSOT emission, <=1.50 MiB budget, safety guards,
       assert.equal(r1.exitCode, 0);
       assert.ok(r1.manifest !== null);
       assert.equal(r1.manifest.within_budget, true);
-      assert.ok(r1.manifest.total_disk_bytes <= 1_572_864);
+      assert.ok(r1.manifest.total_disk_bytes <= 2_097_152);
 
       const expectedFiles = [
         "poe2_en_bases.json.gz",

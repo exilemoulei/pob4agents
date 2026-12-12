@@ -224,14 +224,27 @@ export async function fetchJson(
     const bytes = Buffer.byteLength(text, "utf8");
     let data: unknown = null;
     if (res.ok) {
-      data = parseJsonSafely(text, url, maxBytes, maxDepth);
+      try {
+        data = parseJsonSafely(text, url, maxBytes, maxDepth);
+      } catch (parseErr) {
+        const msg = parseErr instanceof Error ? parseErr.message : String(parseErr);
+        return {
+          ok: false,
+          status: res.status,
+          bytes,
+          data: null,
+          error: `HTTP ${res.status} invalid JSON: ${msg}`,
+          notModified: false,
+          lastModified,
+        };
+      }
     }
     return {
       ok: res.ok,
       status: res.status,
       bytes,
       data,
-      error: null,
+      error: res.ok ? null : `HTTP ${res.status}`,
       notModified: false,
       lastModified,
     };

@@ -20,9 +20,19 @@ import {
 } from "../src/index.js";
 
 describe("Trade2 CN dual-source alignment (static, items, instills, and 0/1-# stat patch)", () => {
-  it("aligns /static runes/soul cores/idols 1:1 by id with apostrophe normalization and skips DNT/sep", () => {
+  it("aligns /static 1.0 currencies, Forgemarks, Verisium, Wombgifts, and runes 1:1 by id while tracking unmatched and CN collisions", () => {
     const intlStatic: Trade2StaticDoc = {
       result: [
+        {
+          id: "Forgemarks",
+          label: "Forgemarks",
+          entries: [
+            { id: "crimson-iron", text: "Crimson Iron" },
+            { id: "verisium", text: "Verisium" },
+            { id: "ornate-wombgift", text: "Ornate Wombgift" },
+            { id: "intl-only-item", text: "Intl Only Unmatched" },
+          ],
+        },
         {
           id: "Runes",
           label: "Runes",
@@ -31,6 +41,8 @@ describe("Trade2 CN dual-source alignment (static, items, instills, and 0/1-# st
             { id: "iron-rune", text: "Iron Rune" },
             { id: "soul-core-of-ticaba", text: "Soul Core of Ticaba" },
             { id: "legacy-of-edyrns-tusks", text: "Legacy of Edyrn's Tusks" },
+            { id: "dup-a", text: "Duplicate Static A" },
+            { id: "dup-b", text: "Duplicate Static B" },
             { id: "dnt-rune", text: "[DNT] Playtest Rune" },
           ],
         },
@@ -39,6 +51,16 @@ describe("Trade2 CN dual-source alignment (static, items, instills, and 0/1-# st
     const cnStatic: Trade2StaticDoc = {
       result: [
         {
+          id: "Forgemarks",
+          label: "锻造印记",
+          entries: [
+            { id: "crimson-iron", text: "赤红之铁" },
+            { id: "verisium", text: "维金" },
+            { id: "ornate-wombgift", text: "华丽孕育赠礼" },
+            { id: "cn-only-item", text: "国服独有条目" },
+          ],
+        },
+        {
           id: "Runes",
           label: "符文",
           entries: [
@@ -46,6 +68,8 @@ describe("Trade2 CN dual-source alignment (static, items, instills, and 0/1-# st
             { id: "iron-rune", text: "钢铁符文" },
             { id: "soul-core-of-ticaba", text: "提卡巴的灵核" },
             { id: "legacy-of-edyrns-tusks", text: "艾丁的獠牙之遗产" },
+            { id: "dup-a", text: "重名碰撞通货" },
+            { id: "dup-b", text: "重名碰撞通货" },
             { id: "dnt-rune", text: "[DNT] 测试符文" },
           ],
         },
@@ -53,35 +77,60 @@ describe("Trade2 CN dual-source alignment (static, items, instills, and 0/1-# st
     };
 
     const aligned = alignTrade2StaticCnNames(intlStatic, cnStatic);
-    assert.equal(aligned.alignedCount, 3);
+    assert.equal(aligned.alignedCount, 8);
+    assert.equal(aligned.unmatchedIntlCount, 1);
+    assert.equal(aligned.unmatchedCnCount, 1);
+    assert.equal(aligned.cnCollisionCount, 1);
+    assert.equal(aligned.dntSkippedCount, 2);
+    assert.equal(lookupStaticCnName(aligned, "Crimson Iron"), "赤红之铁");
+    assert.equal(lookupStaticCnName(aligned, "Verisium"), "维金");
+    assert.equal(lookupStaticCnName(aligned, "Ornate Wombgift"), "华丽孕育赠礼");
     assert.equal(lookupStaticCnName(aligned, "Iron Rune"), "钢铁符文");
     assert.equal(lookupStaticCnName(aligned, "Soul Core of Ticaba"), "提卡巴的灵核");
     assert.equal(lookupStaticCnName(aligned, "Legacy of Edyrns Tusks"), "艾丁的獠牙之遗产");
     assert.equal(lookupStaticCnName(aligned, "[DNT] Playtest Rune"), undefined);
+    // Reverse map rejects colliding CN text instead of silently picking one EN target
+    assert.equal(aligned.cnToEn.get("赤红之铁"), "Crimson Iron");
+    assert.equal(aligned.cnToEn.has("重名碰撞通货"), false);
   });
 
-  it("aligns /items exact groups, quivers, active RF/RM shield families, and singleton uniques fail-closed", () => {
+  it("aligns /items strictly by verified anchors, RF/RM derivation, singleton/N-1 uniques, and NEVER zips unequal or reordered arrays", () => {
     const intlItems: Trade2ItemsInput = {
       result: [
         {
-          id: "flask",
-          label: "Flasks",
-          entries: [{ type: "Sapphire Charm" }, { type: "Antidote Charm" }],
+          id: "wombgift",
+          label: "Wombgifts",
+          entries: [{ type: "Ornate Wombgift" }, { type: "Lavish Wombgift" }],
+        },
+        {
+          id: "weapon",
+          label: "Weapons",
+          // Unequal lengths AND reversed order vs CN: must NEVER zip by index!
+          entries: [
+            { type: "Unanchored Sword A" },
+            { type: "Unanchored Sword B" },
+            { type: "Unanchored Sword C" },
+            { type: "Charred Shortsword", name: "INCOMPLETE", flags: { unique: true } },
+          ],
+        },
+        {
+          id: "jewel",
+          label: "Jewels",
+          // Equal length but reordered without anchors: must NEVER zip by index!
+          entries: [{ type: "Unknown Jewel Alpha" }, { type: "Unknown Jewel Beta" }],
         },
         {
           id: "armour",
           label: "Armour",
           entries: [
-            { type: "Broadhead Quiver" },
-            { type: "Fire Quiver" },
             { type: "Twig Focus" },
             { type: "Runeforged Twig Focus" },
             { type: "Runemastered Twig Focus" },
-            { type: "Wreath Focus" }, // Legacy inactive root (no RF/RM) -> skipped!
             { type: "Plated Buckler" },
             { type: "Runeforged Plated Buckler" },
-            { type: "Runemastered Plated Buckler" },
             { type: "Plated Buckler", name: "Rondel de Ezo", flags: { unique: true } },
+            { type: "Twig Focus", name: "Known Focus Unique", flags: { unique: true } },
+            { type: "Twig Focus", name: "Eliminated Focus Unique", flags: { unique: true } },
           ],
         },
       ],
@@ -89,37 +138,77 @@ describe("Trade2 CN dual-source alignment (static, items, instills, and 0/1-# st
     const cnItems: Trade2ItemsInput = {
       result: [
         {
-          id: "flask",
-          label: "药剂",
-          entries: [{ type: "蓝玉咒符" }, { type: "解毒咒符" }],
+          id: "wombgift",
+          label: "孕育赠礼",
+          entries: [{ type: "丰裕孕育赠礼" }, { type: "华丽孕育赠礼" }],
+        },
+        {
+          id: "weapon",
+          label: "武器",
+          entries: [
+            { type: "未锚定武器乙" },
+            { type: "焦痕短剑", name: "未完成", flags: { unique: true } },
+          ],
+        },
+        {
+          id: "jewel",
+          label: "珠宝",
+          entries: [{ type: "未知珠宝乙" }, { type: "未知珠宝甲" }],
         },
         {
           id: "armour",
           label: "护甲",
           entries: [
-            { type: "宽矢箭袋" },
-            { type: "火灵箭袋" },
-            { type: "枝条法器" },
-            { type: "符文枝条法器" },
             { type: "符文师匠枝条法器" },
-            { type: "嵌板轻盾" },
+            { type: "符文枝条法器" },
+            { type: "枝条法器" },
             { type: "符文嵌板轻盾" },
-            { type: "符文师匠嵌板轻盾" },
+            { type: "嵌板轻盾" },
             { type: "嵌板轻盾", name: "艾佐的诗篇", flags: { unique: true } },
+            { type: "枝条法器", name: "已知法器暗金", flags: { unique: true } },
+            { type: "枝条法器", name: "唯一排除法暗金", flags: { unique: true } },
           ],
         },
       ],
     };
 
-    const aligned = alignTrade2ItemsCnNames(intlItems, cnItems);
-    assert.equal(aligned.baseEnToCn.get("Sapphire Charm"), "蓝玉咒符");
-    assert.equal(aligned.baseEnToCn.get("Broadhead Quiver"), "宽矢箭袋");
+    const aligned = alignTrade2ItemsCnNames(intlItems, cnItems, {
+      staticEnToCn: new Map([
+        ["Ornate Wombgift", "华丽孕育赠礼"],
+        ["Lavish Wombgift", "丰裕孕育赠礼"],
+      ]),
+      knownCnBases: {
+        "Twig Focus": "枝条法器",
+        "Plated Buckler": "嵌板轻盾",
+      },
+      knownCnUniques: {
+        "Known Focus Unique": "已知法器暗金",
+      },
+    });
+    // Anchored wombgifts align accurately despite reversed array order
+    assert.equal(aligned.baseEnToCn.get("Ornate Wombgift"), "华丽孕育赠礼");
+    assert.equal(aligned.baseEnToCn.get("Lavish Wombgift"), "丰裕孕育赠礼");
+    // RF/RM derived from anchored roots despite scrambled order
     assert.equal(aligned.baseEnToCn.get("Twig Focus"), "枝条法器");
     assert.equal(aligned.baseEnToCn.get("Runeforged Twig Focus"), "符文枝条法器");
     assert.equal(aligned.baseEnToCn.get("Runemastered Twig Focus"), "符文师匠枝条法器");
-    assert.equal(aligned.baseEnToCn.has("Wreath Focus"), false);
-    assert.equal(aligned.baseEnToCn.get("Plated Buckler"), "嵌板轻盾");
+    assert.equal(aligned.baseEnToCn.get("Runeforged Plated Buckler"), "符文嵌板轻盾");
+    assert.equal(aligned.derivedBaseAligned, 3);
+    // Singleton-base unique + N-1 elimination unique
     assert.equal(aligned.uniqueEnToCn.get("Rondel de Ezo"), "艾佐的诗篇");
+    assert.equal(aligned.uniqueEnToCn.get("Known Focus Unique"), "已知法器暗金");
+    assert.equal(aligned.uniqueEnToCn.get("Eliminated Focus Unique"), "唯一排除法暗金");
+    assert.equal(aligned.singletonUniqueAligned, 1);
+    assert.equal(aligned.eliminationUniqueAligned, 1);
+    // Unequal-length AND equal-length unanchored groups NEVER zip by index
+    assert.equal(aligned.baseEnToCn.has("Unanchored Sword A"), false);
+    assert.equal(aligned.baseEnToCn.has("Unknown Jewel Alpha"), false);
+    assert.equal(aligned.baseEnToCn.has("Unknown Jewel Beta"), false);
+    assert.equal(aligned.unmatchedIntlBaseCount, 5);
+    assert.equal(aligned.unmatchedCnBaseCount, 3);
+    // Placeholder uniques INCOMPLETE / 未完成 are skipped cleanly
+    assert.equal(aligned.uniqueEnToCn.has("INCOMPLETE"), false);
+    assert.equal(aligned.skippedPlaceholderCount, 2);
   });
 
   it("aligns instills from Trade2 enchant stats including Lightning Storm and reports official CN homonyms", () => {
@@ -541,5 +630,190 @@ describe("Trade2 CN dual-source alignment (static, items, instills, and 0/1-# st
     } finally {
       fs.rmSync(tmpDir, { recursive: true, force: true });
     }
+  });
+
+  it("enforces polarity, sign-asymmetry, cross-group opposite, and range-paren hygiene in buildTrade2CnStatPatch", () => {
+    const intlStats: Trade2StatsDoc = {
+      result: [
+        {
+          id: "explicit",
+          label: "Explicit",
+          entries: [
+            { id: "explicit.stat_sign_bad", text: "-#% to Fire Resistance", type: "explicit" },
+            {
+              id: "explicit.stat_taken_bad",
+              text: "#% increased Fire Damage taken",
+              type: "explicit",
+            },
+            { id: "explicit.stat_no_non_bad", text: "Deal no Non-Fire Damage", type: "explicit" },
+            {
+              id: "explicit.stat_taken_mana_ok",
+              text: "#% of Damage is taken from Mana before Life",
+              type: "explicit",
+            },
+            {
+              id: "explicit.stat_range_and_qual",
+              text: "#% increased Damage (10-20) (Two-Handed Weapons)",
+              type: "explicit",
+            },
+            {
+              id: "explicit.stat_cross_group_inc",
+              text: "#% increased Armour",
+              type: "explicit",
+            },
+          ],
+        },
+        {
+          id: "rune",
+          label: "Rune",
+          entries: [
+            // Cross-group semantic opposite sharing exact same CN text -> MUST become AMBIGUOUS
+            { id: "rune.stat_cross_group_red", text: "#% reduced Armour", type: "rune" },
+          ],
+        },
+      ],
+    };
+    const cnStats: Trade2StatsDoc = {
+      result: [
+        {
+          id: "explicit",
+          label: "词缀",
+          entries: [
+            { id: "explicit.stat_sign_bad", text: "火焰抗性 +#%", type: "explicit" },
+            { id: "explicit.stat_taken_bad", text: "造成火焰伤害提高 #%", type: "explicit" },
+            { id: "explicit.stat_no_non_bad", text: "造成火焰伤害", type: "explicit" },
+            {
+              id: "explicit.stat_taken_mana_ok",
+              text: "#% 的伤害优先从魔力扣除",
+              type: "explicit",
+            },
+            {
+              id: "explicit.stat_range_and_qual",
+              text: "伤害提高 #%（10-20）（双手武器）",
+              type: "explicit",
+            },
+            { id: "explicit.stat_cross_group_inc", text: "冲突极性护甲 #%", type: "explicit" },
+          ],
+        },
+        {
+          id: "rune",
+          label: "符文",
+          entries: [{ id: "rune.stat_cross_group_red", text: "冲突极性护甲 #%", type: "rune" }],
+        },
+      ],
+    };
+
+    const patch = buildTrade2CnStatPatch(intlStats, cnStats);
+    assert.equal(patch.templates["火焰抗性 +#%"], undefined);
+    assert.equal(patch.templates["造成火焰伤害提高 #%"], undefined);
+    assert.equal(patch.templates.造成火焰伤害, undefined);
+    assert.equal(patch.templates["冲突极性护甲 #%"], undefined);
+    assert.ok(patch.rejectedPolarityConflictCount >= 4);
+    assert.equal(patch.rejectedAmbiguousCount, 1);
+    assert.equal(
+      patch.templates["#% 的伤害优先从魔力扣除"],
+      "#% of Damage is taken from Mana before Life",
+    );
+    // Numeric roll parens stripped, legitimate qualifiers preserved
+    assert.equal(
+      patch.templates["伤害提高 #%（双手武器）"],
+      "#% increased Damage (Two-Handed Weapons)",
+    );
+  });
+
+  it("blocks asymmetric missing uniques, known-anchor overwrites, and CN reverse-claim hijacking in singleton/elimination", () => {
+    const intlItems: Trade2ItemsInput = {
+      result: [
+        {
+          id: "weapon",
+          label: "Weapons",
+          entries: [
+            // Case 1: Singleton base where EN unique already has a known anchor NOT present on CN;
+            // CN has an unrelated legacy/exclusive unique on that same base -> MUST NOT mis-bind.
+            { type: "Asym Bow" },
+            { type: "Asym Bow", name: "Known Unlisted Bow", flags: { unique: true } },
+
+            // Case 2: Singleton base where CN unique name is already claimed by another EN unique
+            // in uniqueCandidates -> MUST NOT hijack.
+            { type: "Hijack Wand" },
+            { type: "Hijack Wand", name: "Brand New Wand", flags: { unique: true } },
+
+            // Case 3: N-1 elimination where one EN unique is already resolved to a CN name
+            // NOT present in this base's cnNames (asymmetric cross-base/unlisted shift) ->
+            // MUST NOT overwrite resolved EN unique and MUST skip elimination for the whole base.
+            { type: "Pair Sword" },
+            { type: "Pair Sword", name: "Anchored Cross Base", flags: { unique: true } },
+            { type: "Pair Sword", name: "Unanchored Pair Peer", flags: { unique: true } },
+
+            // Case 4: N-1 elimination where remaining CN unique is claimed by another EN unique ->
+            // MUST refuse to hijack.
+            { type: "Claimed Mace" },
+            { type: "Claimed Mace", name: "Matched Mace A", flags: { unique: true } },
+            { type: "Claimed Mace", name: "New Unanchored Mace B", flags: { unique: true } },
+
+            // Case 5: Anchor exists on a different base so Anchored Cross Base resolves in pass 1
+            { type: "Other Base" },
+            { type: "Other Base", name: "Anchored Cross Base", flags: { unique: true } },
+          ],
+        },
+      ],
+    };
+
+    const cnItems: Trade2ItemsInput = {
+      result: [
+        {
+          id: "weapon",
+          label: "武器",
+          entries: [
+            { type: "非对称弓" },
+            { type: "非对称弓", name: "国服独有遗产弓", flags: { unique: true } },
+
+            { type: "劫持法杖" },
+            { type: "劫持法杖", name: "已被他者认领法杖", flags: { unique: true } },
+
+            { type: "双剑底材" },
+            { type: "双剑底材", name: "未知剑甲一", flags: { unique: true } },
+            { type: "双剑底材", name: "未知剑甲二", flags: { unique: true } },
+
+            { type: "认领钉锤" },
+            { type: "认领钉锤", name: "已匹配钉锤甲", flags: { unique: true } },
+            { type: "认领钉锤", name: "已被他者认领钉锤", flags: { unique: true } },
+
+            { type: "另一底材" },
+            { type: "另一底材", name: "跨底材已知剑", flags: { unique: true } },
+          ],
+        },
+      ],
+    };
+
+    const aligned = alignTrade2ItemsCnNames(intlItems, cnItems, {
+      knownCnBases: {
+        "Asym Bow": "非对称弓",
+        "Hijack Wand": "劫持法杖",
+        "Pair Sword": "双剑底材",
+        "Claimed Mace": "认领钉锤",
+        "Other Base": "另一底材",
+      },
+      knownCnUniques: {
+        "Known Unlisted Bow": "未上架已知弓译名",
+        "Other Real Wand": "已被他者认领法杖",
+        "Anchored Cross Base": "跨底材已知剑",
+        "Matched Mace A": "已匹配钉锤甲",
+        "Other Real Mace": "已被他者认领钉锤",
+      },
+    });
+
+    // Case 1: known-anchor EN unique must NOT be bound to unrelated CN unique
+    assert.equal(aligned.uniqueEnToCn.get("Known Unlisted Bow"), undefined);
+    // Case 2: CN name claimed by Other Real Wand must NOT be hijacked by Brand New Wand
+    assert.equal(aligned.uniqueEnToCn.get("Brand New Wand"), undefined);
+    // Case 3: Anchored Cross Base keeps its verified anchor and is NOT overwritten; peer skipped
+    assert.equal(aligned.uniqueEnToCn.get("Anchored Cross Base"), "跨底材已知剑");
+    assert.equal(aligned.uniqueEnToCn.get("Unanchored Pair Peer"), undefined);
+    // Case 4: Matched Mace A aligns, but New Unanchored Mace B must NOT hijack claimed CN name
+    assert.equal(aligned.uniqueEnToCn.get("Matched Mace A"), "已匹配钉锤甲");
+    assert.equal(aligned.uniqueEnToCn.get("New Unanchored Mace B"), undefined);
+    assert.equal(aligned.singletonUniqueAligned, 0);
+    assert.equal(aligned.eliminationUniqueAligned, 0);
   });
 });

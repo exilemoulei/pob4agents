@@ -537,6 +537,7 @@ export function runRegeneratePipeline(options: RegenerateOptions): RegenerateRes
     options.trade2CnDir !== undefined
       ? loadTrade2CnOverlayDir(options.trade2CnDir, {
           knownCnBases: zhPack.cnItems,
+          knownCnUniques: zhPack.cnUniques,
           instills: luaData?.tree?.instills ?? [],
         })
       : null;

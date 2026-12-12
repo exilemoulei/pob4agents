@@ -5,6 +5,7 @@ export {
   type SyncAssetsManifestResult,
   syncAssetsManifestForDataDir,
 } from "./assets/assets_manifest.js";
+export { applyCnTrade2L10nRefresh } from "./assets/cn_refresh.js";
 export {
   type CompileModsviewResult,
   compileModsviewWeights,
@@ -186,6 +187,7 @@ export {
   type RegenerateResult,
   runRegeneratePipeline,
 } from "./pipeline_runner.js";
+export { runRefreshCnTrade2Cli } from "./refresh_cn_trade2_l10n.js";
 export {
   type ColumnValueType,
   ColumnValueTypeSchema,
@@ -273,6 +275,10 @@ export {
   loadTrade2CnOverlayDir,
   type Trade2CnOverlay,
 } from "./trade2/cn_overlay.js";
+export {
+  fetchLiveCnDualSourceSnapshots,
+  loadRawDualSourceTrade2Dir,
+} from "./trade2/cn_refresh_io.js";
 export {
   type BuildTrade2CnStatPatchOptions,
   buildTrade2CnStatPatch,

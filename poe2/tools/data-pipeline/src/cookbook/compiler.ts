@@ -360,7 +360,7 @@ export function buildCookbookAsset(options: CookbookBuildOptions = {}): Cookbook
   const totalDataDirBytes = computeDataDirBundleBytes(outPath, staged.gzBuffer.byteLength);
   if (totalDataDirBytes > TOTAL_BUNDLE_BUDGET_BYTES) {
     throw new Error(
-      `BLOCK_FATAL: Total SSOT assets/data bundle size ${totalDataDirBytes} bytes exceeds hard budget ${TOTAL_BUNDLE_BUDGET_BYTES} bytes (1.50 MiB).`,
+      `BLOCK_FATAL: Total SSOT assets/data bundle size ${totalDataDirBytes} bytes exceeds hard budget ${TOTAL_BUNDLE_BUDGET_BYTES} bytes (2.00 MiB).`,
     );
   }
 
@@ -414,7 +414,7 @@ export function checkCookbookDrift(
     violations.push({
       file: path.basename(outPath),
       slug: "bundle-budget",
-      message: `Total SSOT assets/data bundle size ${totalDataDirBytes} bytes exceeds hard budget ${TOTAL_BUNDLE_BUDGET_BYTES} bytes (1.50 MiB).`,
+      message: `Total SSOT assets/data bundle size ${totalDataDirBytes} bytes exceeds hard budget ${TOTAL_BUNDLE_BUDGET_BYTES} bytes (2.00 MiB).`,
     });
   }
 

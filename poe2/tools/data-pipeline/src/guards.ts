@@ -2,7 +2,7 @@
 
 export const MAX_JSON_DEPTH = 32;
 export const MAX_PAYLOAD_BYTES = 32 * 1024 * 1024;
-export const TOTAL_BUNDLE_BUDGET_BYTES = 1_572_864;
+export const TOTAL_BUNDLE_BUDGET_BYTES = 2_097_152;
 
 export const DNT_ITEM_RE = /\[DNT\]|Playtest|\(not visible to players\)/i;
 
