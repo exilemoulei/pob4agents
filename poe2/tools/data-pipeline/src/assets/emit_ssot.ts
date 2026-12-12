@@ -38,6 +38,10 @@ import {
 } from "../schemas.js";
 import { lookupStaticCnName } from "../trade2/cn_items_alignment.js";
 import { buildWegameCnStatPatchDoc, type Trade2CnOverlay } from "../trade2/cn_overlay.js";
+import {
+  collectCatalogCoveredStaticCn,
+  loadTraditionalHanCharSet,
+} from "../trade2/cn_patch_compact.js";
 import { syncAssetsManifestForDataDir } from "./assets_manifest.js";
 import { canonicalizeJson, deterministicGzip, writeGzipAtomic } from "./gzip_io.js";
 
@@ -444,6 +448,11 @@ export function compileSsotArtifacts(input: SsotCompileInput): CompiledSsotArtif
           zh,
           input.uniques ?? [],
           new Set(Object.keys(craftL10n.zh_stat_templates)),
+          {
+            craftZhToBase: craftL10n.zh_to_base,
+            coveredStaticEnToCn: collectCatalogCoveredStaticCn(runeInstillCatalog),
+            tradChars: loadTraditionalHanCharSet(resolveDefaultSsotDataDir()),
+          },
         )
       : null;
 

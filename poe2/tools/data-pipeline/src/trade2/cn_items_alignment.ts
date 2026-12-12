@@ -2,6 +2,7 @@
 import { TRI_REALM_TABLET_RELIC_DICT } from "../common/tablet_relic_dict.js";
 import { isDntItem } from "../guards.js";
 import type { Trade2StatsDoc } from "../types.js";
+import { alignGroupUniques, buildInitialClaimedCnMap } from "./cn_unique_alignment.js";
 
 export interface Trade2ItemsInput {
   readonly result: ReadonlyArray<{
@@ -357,84 +358,6 @@ function alignGroupBases(
   return { groupMap, anchorAligned, derivedAligned, ambiguous };
 }
 
-function alignGroupUniques(
-  iGrp: ParsedGroupItems,
-  cGrp: ParsedGroupItems,
-  resolveAnchoredBase: (enBase: string) => string | undefined,
-  uniqueCandidates: ReadonlyMap<string, ReadonlySet<string>>,
-  rawUniqueEnToCn: Map<string, string>,
-): {
-  readonly anchorAligned: number;
-  readonly singletonAligned: number;
-  readonly eliminationAligned: number;
-  readonly ambiguous: number;
-} {
-  let anchorAligned = 0;
-  let singletonAligned = 0;
-  let eliminationAligned = 0;
-  let ambiguous = 0;
-
-  for (const [enBase, enNames] of iGrp.uniqByBase) {
-    const cnBase = resolveAnchoredBase(enBase);
-    const cnNamesOnBase = cnBase !== undefined ? cGrp.uniqByBase.get(cnBase) : undefined;
-    for (const enU of enNames) {
-      if (rawUniqueEnToCn.has(enU)) continue;
-      const cands = uniqueCandidates.get(enU);
-      if (cands === undefined) continue;
-      const pool = cnNamesOnBase ?? cGrp.uniqNames;
-      const hits = [...cands].filter((c) => pool.has(c));
-      if (hits.length === 1 && hits[0] !== undefined) {
-        rawUniqueEnToCn.set(enU, hits[0]);
-        anchorAligned += 1;
-      } else if (hits.length > 1) {
-        ambiguous += 1;
-      }
-    }
-  }
-
-  for (const [enBase, enNames] of iGrp.uniqByBase) {
-    if (enNames.size !== 1) continue;
-    const enU = [...enNames][0];
-    if (enU === undefined || rawUniqueEnToCn.has(enU)) continue;
-    const cnBase = resolveAnchoredBase(enBase);
-    if (cnBase === undefined) continue;
-    const cnNames = cGrp.uniqByBase.get(cnBase);
-    if (cnNames === undefined || cnNames.size !== 1) continue;
-    const cnU = [...cnNames][0];
-    if (cnU !== undefined && CJK_CHAR_RE.test(cnU)) {
-      rawUniqueEnToCn.set(enU, cnU);
-      singletonAligned += 1;
-    }
-  }
-
-  for (const [enBase, enNames] of iGrp.uniqByBase) {
-    const cnBase = resolveAnchoredBase(enBase);
-    if (cnBase === undefined) continue;
-    const cnNames = cGrp.uniqByBase.get(cnBase);
-    if (cnNames === undefined || cnNames.size !== enNames.size) continue;
-    const matchedCn = new Set<string>();
-    const unmatchedEn: string[] = [];
-    for (const enU of enNames) {
-      const hit = rawUniqueEnToCn.get(enU);
-      if (hit !== undefined && cnNames.has(hit)) matchedCn.add(hit);
-      else unmatchedEn.push(enU);
-    }
-    const unmatchedCn = [...cnNames].filter((c) => !matchedCn.has(c));
-    if (
-      unmatchedEn.length === 1 &&
-      unmatchedCn.length === 1 &&
-      unmatchedEn[0] !== undefined &&
-      unmatchedCn[0] !== undefined &&
-      CJK_CHAR_RE.test(unmatchedCn[0])
-    ) {
-      rawUniqueEnToCn.set(unmatchedEn[0], unmatchedCn[0]);
-      eliminationAligned += 1;
-    }
-  }
-
-  return { anchorAligned, singletonAligned, eliminationAligned, ambiguous };
-}
-
 /**
  * Aligns official `intl` and `cn` Trade2 `/api/trade2/data/items` entries strictly via
  * deterministic structural keys and verified anchors — NEVER by positional array-index zipping.
@@ -466,6 +389,7 @@ export function alignTrade2ItemsCnNames(
 
   const rawBaseEnToCn = new Map<string, string>();
   const rawUniqueEnToCn = new Map<string, string>();
+  const claimedCnToEns = buildInitialClaimedCnMap(uniqueCandidates);
   const cnGroupById = new Map(cnItems.result.map((g) => [g.id, g]));
   const visitedCnGroups = new Set<string>();
 
@@ -506,6 +430,7 @@ export function alignTrade2ItemsCnNames(
       (enBase) => bRes.groupMap.get(enBase) ?? rawBaseEnToCn.get(enBase),
       uniqueCandidates,
       rawUniqueEnToCn,
+      claimedCnToEns,
     );
     anchorUniqueAligned += uRes.anchorAligned;
     singletonUniqueAligned += uRes.singletonAligned;

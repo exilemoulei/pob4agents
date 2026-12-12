@@ -521,9 +521,6 @@ export function createWeGameTranslatorFromStore(
     if (exactCn.length === 0) {
       continue;
     }
-    if (knownRuneNames.has(en)) {
-      extraRunes.push({ name: en, zhCn: exactCn });
-    }
     if ((validSet.size === 0 || validSet.has(en)) && !zhToBaseMap.has(exactCn)) {
       zhToBaseMap.set(exactCn, en);
     }

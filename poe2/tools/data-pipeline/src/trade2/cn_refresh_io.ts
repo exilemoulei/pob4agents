@@ -44,7 +44,9 @@ export interface RawDualSourceTrade2Docs {
 export interface FetchLiveCnDualSourceOptions {
   readonly timeoutMs?: number | undefined;
   readonly retries?: number | undefined;
+  readonly backoffMs?: number | undefined;
   readonly saveRawDir?: string | undefined;
+  readonly sleep?: ((ms: number) => Promise<void>) | undefined;
   readonly fetcher?:
     | ((url: string, options?: number | FetchJsonOptions) => Promise<FetchJsonResult>)
     | undefined;
@@ -71,6 +73,7 @@ export interface CnTrade2RefreshReport {
     readonly intlCount: number;
     readonly cnCount: number;
     readonly alignedCount: number;
+    readonly prunedCatalogCount: number;
     readonly unmatchedIntlCount: number;
     readonly unmatchedCnCount: number;
     readonly cnCollisionCount: number;
@@ -204,21 +207,43 @@ export function loadRawDualSourceTrade2Dir(rawDir: string): RawDualSourceTrade2D
   });
 }
 
+function isRetryableFetchStatus(status: number): boolean {
+  return status === 0 || status === 429 || status >= 500;
+}
+
+function defaultSleep(ms: number): Promise<void> {
+  return new Promise((resolve) => {
+    setTimeout(resolve, ms);
+  });
+}
+
 async function fetchEndpointWithRetry(
   url: string,
   fetcher: (url: string, options?: number | FetchJsonOptions) => Promise<FetchJsonResult>,
   timeoutMs: number,
   retries: number,
+  backoffMs: number,
+  sleepFn: (ms: number) => Promise<void>,
 ): Promise<unknown> {
   let lastReason = "unknown error";
+  let attemptsMade = 0;
   for (let attempt = 0; attempt <= retries; attempt += 1) {
+    attemptsMade = attempt + 1;
     const res = await fetcher(url, { timeoutMs });
     if (res.ok && res.data !== null) {
       return res.data;
     }
     lastReason = res.error ?? `HTTP ${res.status}`;
+    if (!isRetryableFetchStatus(res.status)) {
+      throw new Error(
+        `Failed to fetch '${url}' with non-retryable HTTP ${res.status}: ${lastReason}`,
+      );
+    }
+    if (attempt < retries && backoffMs > 0) {
+      await sleepFn(backoffMs * (attempt + 1));
+    }
   }
-  throw new Error(`Failed to fetch '${url}' after ${retries + 1} attempt(s): ${lastReason}`);
+  throw new Error(`Failed to fetch '${url}' after ${attemptsMade} attempt(s): ${lastReason}`);
 }
 
 export async function fetchLiveCnDualSourceSnapshots(
@@ -227,30 +252,27 @@ export async function fetchLiveCnDualSourceSnapshots(
   const fetcher = options.fetcher ?? fetchJson;
   const timeoutMs = options.timeoutMs ?? 30_000;
   const retries = options.retries ?? 2;
+  const backoffMs = options.backoffMs ?? 250;
+  const sleepFn = options.sleep ?? defaultSleep;
   const fetched = new Map<string, unknown>();
 
   for (const realm of ["intl", "cn"] as const) {
     const base = REALM_BASE_URLS[realm];
     for (const ep of RAW_ENDPOINTS) {
       const url = `${base}/api/trade2/data/${ep}`;
-      const data = await fetchEndpointWithRetry(url, fetcher, timeoutMs, retries);
+      const data = await fetchEndpointWithRetry(
+        url,
+        fetcher,
+        timeoutMs,
+        retries,
+        backoffMs,
+        sleepFn,
+      );
       fetched.set(`${realm}_${ep}`, data);
     }
   }
 
-  if (options.saveRawDir !== undefined && options.saveRawDir.trim().length > 0) {
-    const absSave = path.resolve(options.saveRawDir);
-    fs.mkdirSync(absSave, { recursive: true });
-    for (const [key, payload] of fetched) {
-      fs.writeFileSync(
-        path.join(absSave, `${key}.json`),
-        `${JSON.stringify(payload, null, 2)}\n`,
-        "utf8",
-      );
-    }
-  }
-
-  return parseRawDualSourceDocs({
+  const parsed = parseRawDualSourceDocs({
     intlLeagues: fetched.get("intl_leagues"),
     cnLeagues: fetched.get("cn_leagues"),
     intlStatic: fetched.get("intl_static"),
@@ -260,13 +282,71 @@ export async function fetchLiveCnDualSourceSnapshots(
     intlStats: fetched.get("intl_stats"),
     cnStats: fetched.get("cn_stats"),
   });
+
+  if (options.saveRawDir !== undefined && options.saveRawDir.trim().length > 0) {
+    const absSave = path.resolve(options.saveRawDir);
+    fs.mkdirSync(absSave, { recursive: true });
+    for (const [key, payload] of fetched) {
+      writeJsonAtomic(path.join(absSave, `${key}.json`), payload);
+    }
+  }
+
+  return parsed;
+}
+
+const WIN32_RETRYABLE_RENAME_CODES: ReadonlySet<string> = new Set(["EBUSY", "EPERM", "EACCES"]);
+
+function sleepSyncMs(ms: number): void {
+  const sab = new SharedArrayBuffer(4);
+  Atomics.wait(new Int32Array(sab), 0, 0, ms);
+}
+
+function getErrnoCode(err: unknown): string | undefined {
+  if (typeof err !== "object" || err === null || !("code" in err)) {
+    return undefined;
+  }
+  const code = Reflect.get(err, "code");
+  return typeof code === "string" ? code : undefined;
+}
+
+function renameWithWin32Backoff(tmpPath: string, targetPath: string): void {
+  const maxAttempts = 5;
+  for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
+    try {
+      fs.renameSync(tmpPath, targetPath);
+      return;
+    } catch (err) {
+      const code = getErrnoCode(err);
+      if (
+        attempt < maxAttempts - 1 &&
+        code !== undefined &&
+        WIN32_RETRYABLE_RENAME_CODES.has(code)
+      ) {
+        sleepSyncMs(20 * (attempt + 1));
+        continue;
+      }
+      throw err;
+    }
+  }
 }
 
 function writeJsonAtomic(filePath: string, payload: unknown): void {
   fs.mkdirSync(path.dirname(filePath), { recursive: true });
   const tmp = `${filePath}.tmp.${process.pid}`;
-  fs.writeFileSync(tmp, `${JSON.stringify(payload, null, 2)}\n`, "utf8");
-  fs.renameSync(tmp, filePath);
+  let renamed = false;
+  try {
+    fs.writeFileSync(tmp, `${JSON.stringify(payload, null, 2)}\n`, "utf8");
+    renameWithWin32Backoff(tmp, filePath);
+    renamed = true;
+  } finally {
+    if (!renamed) {
+      try {
+        if (fs.existsSync(tmp)) fs.unlinkSync(tmp);
+      } catch {
+        // Ignore best-effort tmp cleanup errors.
+      }
+    }
+  }
 }
 
 export function writeCnTrade2MetaFixtures(

@@ -1,6 +1,10 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import { describe, it } from "node:test";
+import zlib from "node:zlib";
 import {
   buildBasicSecurableQuery,
   GameDataStore,
@@ -47,7 +51,20 @@ describe("Trade2 CN 1.0 and WeGame 1.0 dual-source l10n runtime consumers", () =
       ["Ornate Wombgift", "华丽孕育赠礼"],
       ["Alloy Crossbow", "合金战弩"],
       ["Bladed Trap", "利刃陷阱"],
+      // Runes & distilled emotions pruned from static_en_to_cn must still resolve via catalog merge
+      ["Ancient Rune of Blades", "利刃之远古符文"],
+      ["Atziri's Soul Core of Vitality", "阿兹里的活力灵核"],
+      ["Diluted Liquid Greed", "稀释的液化贪婪"],
+      ["Liquid Envy", "液化嫉妒"],
+      // Pruned Legacy-of-Unique currency items resolve deterministically via zh_to_unique
+      ["Legacy of Bramblejack", "刺棘宝甲之遗产"],
     ];
+
+    const patch = new GameDataStore().getWegameCnStatPatch();
+    assert.equal(patch.staticEnToCn["Ancient Rune of Blades"], undefined);
+    assert.equal(patch.staticEnToCn["Diluted Liquid Greed"], undefined);
+    assert.equal(patch.baseEnToCn["Legacy of Bramblejack"], undefined);
+    assert.equal(patch.baseEnToCn["Abyss Tablet"], undefined);
 
     for (const [en, cn] of pairs) {
       const toCn = await localizeTrade2QueryForRealm(buildBasicSecurableQuery({ type: en }), {
@@ -74,6 +91,43 @@ describe("Trade2 CN 1.0 and WeGame 1.0 dual-source l10n runtime consumers", () =
     );
     assert.equal(twAlloy.query.query.type, "Alloy Crossbow");
     assert.equal(twAlloy.needsLiveMeta, true);
+
+    // P2-3: realm === "intl" reverse lookup works even when base_en_to_cn is present without static_en_to_cn
+    const tmpAssets = fs.mkdtempSync(path.join(os.tmpdir(), "pob2-intl-base-only-"));
+    try {
+      const luaDir = path.join(tmpAssets, "lua");
+      const dataDir = path.join(tmpAssets, "data");
+      fs.mkdirSync(luaDir, { recursive: true });
+      fs.mkdirSync(dataDir, { recursive: true });
+      fs.writeFileSync(path.join(luaDir, "headless_runner.lua"), "-- test sentinel\n", "utf8");
+      fs.writeFileSync(path.join(dataDir, "mechanics_facts.json"), "{}", "utf8");
+      const writeGz = (name: string, obj: unknown): void => {
+        fs.writeFileSync(path.join(dataDir, name), zlib.gzipSync(Buffer.from(JSON.stringify(obj))));
+      };
+      writeGz("modsview_weights.json.gz", {});
+      writeGz("wegame_cn_stat_patch.json.gz", {
+        schema_version: 1,
+        patch: "1.0.0",
+        max_placeholders: 1,
+        templates: {},
+        zh_to_unique: {},
+        base_en_to_cn: { "Decoupled Base": "解耦底材" },
+      });
+      writeGz("poe2_craft_l10n.json.gz", {
+        version: "1.0.0",
+        base_to_slug: { "Decoupled Base": "Decoupled_Base" },
+        zh_to_base: {},
+        zh_stat_templates: {},
+      });
+      writeGz("poe2_en_bases.json.gz", { "Decoupled Base": "Decoupled_Base" });
+      const resIntl = await localizeTrade2QueryForRealm(
+        buildBasicSecurableQuery({ type: "解耦底材" }),
+        { realm: "intl", offline: true, assetsDir: tmpAssets },
+      );
+      assert.equal(resIntl.query.query.type, "Decoupled Base");
+    } finally {
+      fs.rmSync(tmpAssets, { recursive: true, force: true });
+    }
   });
 
   it("prevents duplicate-name unique rows like Grand Spectrum from corrupting base mappings in alignTrade2MetaItems", () => {

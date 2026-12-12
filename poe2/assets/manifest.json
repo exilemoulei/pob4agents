@@ -234,8 +234,8 @@
     },
     {
       "file": "data/wegame_cn_stat_patch.json.gz",
-      "bytes": 89184,
-      "sha256": "a79dc8511bb0db2cf8f866e6aba4185d06f24754a02ce4c2dc8a3ffe2d2ff3cc"
+      "bytes": 86345,
+      "sha256": "9fde9ef6a8b2d063039658815d57872c38fb63fe90e5046be1d6a960ce97b3ab"
     },
     {
       "file": "data/wegame_runes_gems.json.gz",

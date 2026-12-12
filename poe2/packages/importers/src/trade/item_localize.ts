@@ -550,8 +550,23 @@ export function createTrade2ItemLocalizer(
 
   const localizeName = (rawName: string): LocalizedTrade2FieldResult =>
     localizeField(rawName, "unique", sources.realm, uniqueIndex);
-  const localizeType = (rawType: string): LocalizedTrade2FieldResult =>
-    localizeField(rawType, "base", sources.realm, baseIndex);
+  const localizeType = (rawType: string): LocalizedTrade2FieldResult => {
+    const direct = localizeField(rawType, "base", sources.realm, baseIndex);
+    if (direct.warning === undefined && !direct.needsLiveMeta) return direct;
+    const trimmed = rawType.trim();
+    if (sources.realm === "cn" && trimmed.startsWith("Legacy of ")) {
+      const inner = localizeName(trimmed.slice("Legacy of ".length));
+      if (inner.warning === undefined && !inner.needsLiveMeta && hasCjk(inner.value)) {
+        return { value: `${inner.value}之遗产`, changed: true, needsLiveMeta: false };
+      }
+    } else if (sources.realm === "intl" && trimmed.endsWith("之遗产") && trimmed.length > 3) {
+      const inner = localizeName(trimmed.slice(0, -3));
+      if (inner.warning === undefined && !inner.needsLiveMeta && !hasCjk(inner.value)) {
+        return { value: `Legacy of ${inner.value}`, changed: true, needsLiveMeta: false };
+      }
+    }
+    return direct;
+  };
 
   const localizeQuery = (body: Trade2QueryBody): LocalizedTrade2QueryResult => {
     const locked = lockSecurableQuery(body);

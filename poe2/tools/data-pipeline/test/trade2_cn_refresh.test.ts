@@ -1,12 +1,14 @@
 // SPDX-License-Identifier: GPL-3.0-only
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import http from "node:http";
 import os from "node:os";
 import path from "node:path";
 import { describe, it } from "node:test";
 import zlib from "node:zlib";
 import {
   applyCnTrade2L10nRefresh,
+  fetchJson,
   fetchLiveCnDualSourceSnapshots,
   loadRawDualSourceTrade2Dir,
   runRefreshCnTrade2Cli,
@@ -274,6 +276,7 @@ describe("CN Trade2 1.0 dual-source refresh pipeline", () => {
         write: true,
       });
       assert.equal(rep1.static.alignedCount, 4);
+      assert.equal(rep1.static.prunedCatalogCount, 1);
       assert.equal(rep1.stats.addedTemplatesVsBaseline, 1);
       assert.equal(rep1.stats.preservedLegacyTemplates, 1);
       assert.equal(rep1.instills.addedVsBaseline, 1);
@@ -300,6 +303,11 @@ describe("CN Trade2 1.0 dual-source refresh pipeline", () => {
         "赤红之铁",
       );
       assert.equal(Reflect.get(Reflect.get(parsedPatch, "static_en_to_cn"), "Verisium"), "维金");
+      // Rune already stored in rune_instill_catalog + wegame_runes_gems is pruned from static_en_to_cn
+      assert.equal(
+        Reflect.get(Reflect.get(parsedPatch, "static_en_to_cn"), "Ancient Rune of Blades"),
+        undefined,
+      );
       assert.equal(
         Reflect.get(Reflect.get(parsedPatch, "base_en_to_cn"), "Alloy Crossbow"),
         "合金战弩",
@@ -317,6 +325,99 @@ describe("CN Trade2 1.0 dual-source refresh pipeline", () => {
         Reflect.get(Reflect.get(parsedPatch, "zh_to_unique"), "阿兹里的蔑视"),
         "Atziri's Contempt",
       );
+    } finally {
+      fs.rmSync(tmpRoot, { recursive: true, force: true });
+    }
+  });
+
+  it("fails immediately on non-retryable HTTP 4xx, retries 429/503 with backoff spy, and preserves HTTP 200 invalid JSON status", async () => {
+    let calls403 = 0;
+    const sleep403: number[] = [];
+    await assert.rejects(
+      fetchLiveCnDualSourceSnapshots({
+        retries: 3,
+        backoffMs: 100,
+        sleep: async (ms) => {
+          sleep403.push(ms);
+        },
+        fetcher: async () => {
+          calls403 += 1;
+          return { ok: false, status: 403, bytes: 0, data: null, error: "HTTP 403" };
+        },
+      }),
+      /non-retryable HTTP 403/,
+    );
+    assert.equal(calls403, 1);
+    assert.deepEqual(sleep403, []);
+
+    const fixtures = buildDualSourceFixtures();
+    const attemptCounts = new Map<string, number>();
+    const sleepRetry: number[] = [];
+    const recovered = await fetchLiveCnDualSourceSnapshots({
+      retries: 2,
+      backoffMs: 50,
+      sleep: async (ms) => {
+        sleepRetry.push(ms);
+      },
+      fetcher: async (url) => {
+        const realm = url.includes("qq.com") ? "cn" : "intl";
+        const ep = url.split("/").pop() ?? "";
+        const key = `${realm}_${ep}`;
+        const n = (attemptCounts.get(key) ?? 0) + 1;
+        attemptCounts.set(key, n);
+        if (key === "intl_leagues" && n === 1) {
+          return { ok: false, status: 429, bytes: 0, data: null, error: "HTTP 429" };
+        }
+        if (key === "cn_stats" && n === 1) {
+          return { ok: false, status: 503, bytes: 0, data: null, error: "HTTP 503" };
+        }
+        return { ok: true, status: 200, bytes: 10, data: fixtures.get(key), error: null };
+      },
+    });
+    assert.equal(recovered.cnLeagues.result[0]?.id, "瓦尔克拉斯征服者");
+    assert.deepEqual(sleepRetry, [50, 50]);
+
+    const server = http.createServer((_req, res) => {
+      res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
+      res.end("<html><body>WAF challenge</body></html>");
+    });
+    await new Promise<void>((resolve) => {
+      server.listen(0, "127.0.0.1", () => resolve());
+    });
+    try {
+      const addr = server.address();
+      assert.ok(addr !== null && typeof addr === "object");
+      const res = await fetchJson(`http://127.0.0.1:${addr.port}/api/trade2/data/stats`, 5_000);
+      assert.equal(res.ok, false);
+      assert.equal(res.status, 200);
+      assert.match(res.error ?? "", /HTTP 200 invalid JSON/);
+    } finally {
+      await new Promise<void>((resolve) => server.close(() => resolve()));
+    }
+  });
+
+  it("throws BLOCK_FATAL and writes zero files when refreshed bundle exceeds TOTAL_BUNDLE_BUDGET_BYTES", () => {
+    const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), "pob2-cn-budget-test-"));
+    try {
+      const { dataDir, rawDir, fixtures } = seedCnRefreshSandbox(tmpRoot);
+      for (const [k, v] of fixtures) {
+        fs.writeFileSync(path.join(rawDir, `${k}.json`), JSON.stringify(v), "utf8");
+      }
+      const patchPath = path.join(dataDir, "wegame_cn_stat_patch.json.gz");
+      const beforeBytes = fs.readFileSync(patchPath);
+      const docs = loadRawDualSourceTrade2Dir(rawDir);
+
+      assert.throws(
+        () =>
+          applyCnTrade2L10nRefresh({
+            docs,
+            assetsDataDir: dataDir,
+            write: true,
+            bundleBudgetBytes: 64,
+          }),
+        /BLOCK_FATAL:.*exceeds 1\.50 MiB SEA budget/,
+      );
+      assert.equal(Buffer.compare(beforeBytes, fs.readFileSync(patchPath)), 0);
     } finally {
       fs.rmSync(tmpRoot, { recursive: true, force: true });
     }

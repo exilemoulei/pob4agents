@@ -300,7 +300,7 @@ function hasNonElementMismatch(cn: string, enLower: string): boolean {
   return !CN_NON_MARKER_RE.test(cn);
 }
 
-function buildCompactNumericSkeleton(text: string): {
+export function buildCompactNumericSkeleton(text: string): {
   readonly skeleton: string;
   readonly hasDigits: boolean;
 } {

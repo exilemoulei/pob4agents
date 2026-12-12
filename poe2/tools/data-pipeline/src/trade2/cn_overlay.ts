@@ -24,11 +24,18 @@ import {
   type Trade2StaticEntry,
   type Trade2StaticGroup,
 } from "./cn_items_alignment.js";
+import {
+  buildMinimalCnBaseOverlay,
+  collectNonGemBaseSet,
+  mergeUniqueEnToCnSafe,
+  pruneStaticEnToCnCoveredByCatalog,
+} from "./cn_patch_compact.js";
 import { buildTrade2CnStatPatch, type Trade2CnStatPatchResult } from "./cn_stat_patch.js";
 
 export interface Trade2CnOverlay {
   readonly staticCn?: StaticCnAlignmentResult | undefined;
   readonly itemsCn?: ItemsCnAlignmentResult | undefined;
+  readonly nonGemIntlBases?: ReadonlySet<string> | undefined;
   readonly instillsCn?: InstillsCnAlignmentResult | undefined;
   readonly statPatch?: Trade2CnStatPatchResult | undefined;
   readonly cnLeagues?: readonly string[] | undefined;
@@ -131,6 +138,7 @@ export function loadTrade2CnOverlayDir(
     cnItems,
     itemAlignOpts,
   );
+  const nonGemIntlBases = collectNonGemBaseSet(intlItems);
 
   const intlStats: Trade2StatsDoc = parseWithSchema(
     Trade2StatsDocSchema,
@@ -175,10 +183,17 @@ export function loadTrade2CnOverlayDir(
   return {
     staticCn,
     itemsCn,
+    nonGemIntlBases,
     ...(instillsCn !== undefined ? { instillsCn } : {}),
     statPatch,
     ...(cnLeagues !== undefined ? { cnLeagues } : {}),
   };
+}
+
+export interface BuildWegameCnStatPatchOptions {
+  readonly craftZhToBase?: Readonly<Record<string, string>> | undefined;
+  readonly coveredStaticEnToCn?: ReadonlyMap<string, string> | undefined;
+  readonly tradChars?: ReadonlySet<string> | undefined;
 }
 
 /**
@@ -193,6 +208,7 @@ export function buildWegameCnStatPatchDoc(
   zh: PobToolsZhPack,
   pob2Uniques: readonly Pob2UniqueItem[],
   excludeCnStatKeys?: ReadonlySet<string>,
+  compactOptions: BuildWegameCnStatPatchOptions = {},
 ): WegameCnStatPatchDoc | null {
   if (overlay.statPatch === undefined) {
     return null;
@@ -212,37 +228,55 @@ export function buildWegameCnStatPatchDoc(
     }
   }
 
-  const zhToUniqueMap = new Map<string, string>();
+  const baseUniqueMap = new Map<string, string>();
   const uniqueNames = new Set(pob2Uniques.map((u) => u.name.trim()).filter((n) => n.length > 0));
   const twUniques = zh.twUniques ?? {};
   const cnUniques = zh.cnUniques ?? {};
 
-  // Populate TW first, then CN, then official Trade2 CN unique alignment (CN wins).
+  // Populate TW first, then CN, then collision-safe official Trade2 CN unique alignment (CN wins).
   for (const [en, tw] of Object.entries(twUniques)) {
     if ((uniqueNames.size === 0 || uniqueNames.has(en)) && tw.length > 0) {
-      zhToUniqueMap.set(tw, en);
+      baseUniqueMap.set(tw, en);
     }
   }
   for (const [en, cn] of Object.entries(cnUniques)) {
     if ((uniqueNames.size === 0 || uniqueNames.has(en)) && cn.length > 0) {
-      zhToUniqueMap.set(cn, en);
+      baseUniqueMap.set(cn, en);
     }
   }
-  if (overlay.itemsCn !== undefined) {
-    for (const [en, cn] of overlay.itemsCn.uniqueEnToCn) {
-      if ((uniqueNames.size === 0 || uniqueNames.has(en)) && cn.length > 0) {
-        zhToUniqueMap.set(cn, en);
-      }
-    }
-  }
+  const mergedUniques =
+    overlay.itemsCn !== undefined
+      ? mergeUniqueEnToCnSafe(
+          Object.fromEntries(baseUniqueMap),
+          overlay.itemsCn.uniqueEnToCn,
+          uniqueNames,
+        ).zhToUnique
+      : baseUniqueMap;
 
-  const staticEnToCn =
-    overlay.staticCn !== undefined && overlay.staticCn.enToCn.size > 0
-      ? Object.fromEntries(overlay.staticCn.enToCn)
-      : undefined;
-  const baseEnToCn =
+  const fullStaticEnToCn = overlay.staticCn?.enToCn ?? new Map<string, string>();
+  const compactStaticMap =
+    compactOptions.coveredStaticEnToCn !== undefined
+      ? pruneStaticEnToCnCoveredByCatalog(fullStaticEnToCn, compactOptions.coveredStaticEnToCn)
+          .pruned
+      : fullStaticEnToCn;
+  const staticEnToCn = compactStaticMap.size > 0 ? Object.fromEntries(compactStaticMap) : undefined;
+
+  const minimalBaseOverlay =
     overlay.itemsCn !== undefined && overlay.itemsCn.baseEnToCn.size > 0
-      ? Object.fromEntries(overlay.itemsCn.baseEnToCn)
+      ? buildMinimalCnBaseOverlay(
+          overlay.itemsCn.baseEnToCn,
+          overlay.nonGemIntlBases ?? new Set<string>(),
+          fullStaticEnToCn,
+          compactOptions.craftZhToBase ?? {},
+          compactOptions.tradChars ?? new Set<string>(),
+          mergedUniques,
+        )
+      : new Map<string, string>();
+  const baseEnToCn =
+    minimalBaseOverlay.size > 0
+      ? Object.fromEntries(
+          [...minimalBaseOverlay.keys()].sort().map((k) => [k, minimalBaseOverlay.get(k) ?? ""]),
+        )
       : undefined;
 
   return parseWithSchema(
@@ -257,7 +291,9 @@ export function buildWegameCnStatPatchDoc(
       multiline_count: multilineCount,
       rejected_multi_hash_count: overlay.statPatch.rejectedMultiHashCount,
       templates: Object.fromEntries(templatesMap),
-      zh_to_unique: Object.fromEntries(zhToUniqueMap),
+      zh_to_unique: Object.fromEntries(
+        [...mergedUniques.keys()].sort().map((k) => [k, mergedUniques.get(k) ?? ""]),
+      ),
       ...(staticEnToCn !== undefined ? { static_en_to_cn: staticEnToCn } : {}),
       ...(baseEnToCn !== undefined ? { base_en_to_cn: baseEnToCn } : {}),
       ...(overlay.cnLeagues !== undefined && overlay.cnLeagues.length > 0

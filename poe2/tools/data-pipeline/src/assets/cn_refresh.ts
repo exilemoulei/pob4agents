@@ -29,16 +29,22 @@ import {
   type StaticCnAlignmentResult,
 } from "../trade2/cn_items_alignment.js";
 import {
+  buildMinimalCnBaseOverlay,
+  collectCatalogCoveredStaticCn,
+  collectNonGemBaseSet,
+  loadTraditionalHanCharSet,
+  type MergedTemplatesOutcome,
+  mergeTemplatesNonRegressively,
+  mergeUniqueEnToCnSafe,
+  pruneStaticEnToCnCoveredByCatalog,
+} from "../trade2/cn_patch_compact.js";
+import {
   type ApplyCnTrade2RefreshOptions,
   type CnTrade2RefreshReport,
   writeCnTrade2MetaFixtures,
 } from "../trade2/cn_refresh_io.js";
-import {
-  buildTrade2CnStatPatch,
-  countHashChars,
-  type Trade2CnStatPatchResult,
-} from "../trade2/cn_stat_patch.js";
-import type { Trade2ItemsDoc, Trade2LeaguesDoc } from "../types.js";
+import { buildTrade2CnStatPatch, type Trade2CnStatPatchResult } from "../trade2/cn_stat_patch.js";
+import type { Trade2LeaguesDoc } from "../types.js";
 import { syncAssetsManifestForDataDir } from "./assets_manifest.js";
 import { assertSafeOutDir, deterministicGzip, writeGzipAtomic } from "./emit_ssot.js";
 
@@ -47,37 +53,6 @@ const CJK_CHAR_RE = /[\u3400-\u9fff\uf900-\ufaff]/;
 function readGzJsonFile(filePath: string): unknown {
   const text = gunzipSync(fs.readFileSync(filePath)).toString("utf8");
   return parseJsonSafely(text, filePath);
-}
-
-function buildCompactNumericSkeleton(text: string): {
-  readonly skeleton: string;
-  readonly hasDigits: boolean;
-} {
-  let out = "";
-  let hasDigits = false;
-  let i = 0;
-  while (i < text.length) {
-    const ch = text.charAt(i);
-    if (ch === " " || ch === "\t" || ch === "\u00a0" || ch === "\u3000" || ch === "+") {
-      i += 1;
-      continue;
-    }
-    const code = text.charCodeAt(i);
-    if (code >= 48 && code <= 57) {
-      hasDigits = true;
-      i += 1;
-      while (i < text.length) {
-        const c2 = text.charCodeAt(i);
-        if ((c2 >= 48 && c2 <= 57) || c2 === 46) i += 1;
-        else break;
-      }
-      out += "#";
-      continue;
-    }
-    out += ch.toLowerCase();
-    i += 1;
-  }
-  return { skeleton: out, hasDigits };
 }
 
 function pushAnchor(map: Map<string, Set<string>>, en: string, zh: string): void {
@@ -117,75 +92,6 @@ function extractPoe2LeagueIds(doc: Trade2LeaguesDoc): string[] {
   return ids;
 }
 
-function collectNonGemBaseSet(itemsDoc: Trade2ItemsDoc): Set<string> {
-  const out = new Set<string>();
-  for (const grp of itemsDoc.result) {
-    if (grp.id === "gem") continue;
-    for (const entry of grp.entries) {
-      if (entry.flags?.unique !== true && entry.type.trim().length > 0) {
-        out.add(entry.type.trim());
-      }
-    }
-  }
-  return out;
-}
-
-function loadTraditionalHanCharSet(absDataDir: string): ReadonlySet<string> {
-  const hanPath = path.join(absDataDir, "han_fold.json");
-  if (!fs.existsSync(hanPath) || !fs.statSync(hanPath).isFile()) {
-    return new Set();
-  }
-  const raw = parseJsonSafely(fs.readFileSync(hanPath, "utf8"), hanPath);
-  if (typeof raw !== "object" || raw === null || !("entries" in raw)) {
-    return new Set();
-  }
-  const entries = Reflect.get(raw, "entries");
-  if (typeof entries !== "object" || entries === null || Array.isArray(entries)) {
-    return new Set();
-  }
-  return new Set(Object.keys(entries));
-}
-
-function hasTraditionalHanChar(text: string, tradChars: ReadonlySet<string>): boolean {
-  for (const ch of text) {
-    if (tradChars.has(ch)) return true;
-  }
-  return false;
-}
-
-function buildMinimalCnBaseOverlay(
-  alignedBases: ReadonlyMap<string, string>,
-  nonGemIntlBases: ReadonlySet<string>,
-  staticEnToCn: ReadonlyMap<string, string>,
-  craftZhToBase: Readonly<Record<string, string>>,
-  tradChars: ReadonlySet<string>,
-): Map<string, string> {
-  const candsByEn = new Map<string, string[]>();
-  for (const [zh, en] of Object.entries(craftZhToBase)) {
-    const list = candsByEn.get(en);
-    if (list === undefined) candsByEn.set(en, [zh]);
-    else if (!list.includes(zh)) list.push(zh);
-  }
-  const out = new Map<string, string>();
-  for (const [en, cn] of alignedBases) {
-    if (!nonGemIntlBases.has(en) || staticEnToCn.has(en)) continue;
-    const list = candsByEn.get(en) ?? [];
-    let resolvedOffline: string | undefined;
-    if (list.length === 1 && list[0] !== undefined && !hasTraditionalHanChar(list[0], tradChars)) {
-      resolvedOffline = list[0];
-    } else if (list.length === 2 && list[0] !== undefined && list[1] !== undefined) {
-      const aTrad = hasTraditionalHanChar(list[0], tradChars);
-      const bTrad = hasTraditionalHanChar(list[1], tradChars);
-      if (aTrad && !bTrad) resolvedOffline = list[1];
-      else if (bTrad && !aTrad) resolvedOffline = list[0];
-    }
-    if (resolvedOffline !== cn) {
-      out.set(en, cn);
-    }
-  }
-  return out;
-}
-
 function computeTotalDataDirBytes(
   absDataDir: string,
   stagedSizes: ReadonlyMap<string, number>,
@@ -206,6 +112,7 @@ function computeTotalDataDirBytes(
 function buildBaselineAnchors(
   curCraft: CraftL10nDoc,
   curPatch: WegameCnStatPatchDoc,
+  curCatalog: RuneInstillCatalogDoc,
   curWegameRg: WegameRunesGemsDoc,
   zhPack: PobToolsZhPack,
 ): {
@@ -220,6 +127,15 @@ function buildBaselineAnchors(
   }
   for (const [en, cn] of Object.entries(zhPack.cnItems)) pushAnchor(baseMap, en, cn);
   for (const [en, cn] of Object.entries(zhPack.cnGems)) pushAnchor(baseMap, en, cn);
+  for (const r of curCatalog.runes) {
+    if (r.zh_cn.length > 0) pushAnchor(baseMap, r.name, r.zh_cn);
+  }
+  for (const em of curCatalog.emotions) {
+    if (em.zh_cn.length > 0) {
+      pushAnchor(baseMap, em.live_name, em.zh_cn);
+      pushAnchor(baseMap, em.legacy_name, em.zh_cn);
+    }
+  }
   for (const row of curWegameRg.gems) {
     if (row[6].length > 0) pushAnchor(baseMap, row[0], row[6]);
   }
@@ -235,57 +151,6 @@ function buildBaselineAnchors(
     knownCnBases: anchorMapToRecord(baseMap),
     knownCnUniques: anchorMapToRecord(uniqueMap),
   };
-}
-
-interface MergedTemplatesOutcome {
-  readonly sortedEntries: ReadonlyArray<readonly [string, string]>;
-  readonly multilineCount: number;
-  readonly addedTemplatesVsBaseline: number;
-  readonly preservedLegacyTemplates: number;
-}
-
-function mergeTemplatesNonRegressively(
-  liveTemplates: Readonly<Record<string, string>>,
-  baselineTemplates: Readonly<Record<string, string>>,
-  excludeCraftKeys: ReadonlySet<string>,
-): MergedTemplatesOutcome {
-  const liveMap = new Map<string, string>(Object.entries(liveTemplates));
-  const paramSkeletons = new Set<string>();
-  for (const cnKey of liveMap.keys()) {
-    if (countHashChars(cnKey) === 1) {
-      paramSkeletons.add(buildCompactNumericSkeleton(cnKey).skeleton);
-    }
-  }
-
-  const merged = new Map<string, string>(liveMap);
-  let preservedLegacyTemplates = 0;
-  for (const [cnKey, enVal] of Object.entries(baselineTemplates)) {
-    if (merged.has(cnKey) || excludeCraftKeys.has(cnKey)) continue;
-    const cnH = countHashChars(cnKey);
-    const enH = countHashChars(enVal);
-    if (cnH > 1 || enH > 1 || cnH !== enH) continue;
-    if (cnH === 0) {
-      const sk = buildCompactNumericSkeleton(cnKey);
-      if (sk.hasDigits && paramSkeletons.has(sk.skeleton)) continue;
-    } else {
-      paramSkeletons.add(buildCompactNumericSkeleton(cnKey).skeleton);
-    }
-    merged.set(cnKey, enVal);
-    preservedLegacyTemplates += 1;
-  }
-
-  const addedTemplatesVsBaseline = [...liveMap.keys()].filter(
-    (k) => !Object.hasOwn(baselineTemplates, k),
-  ).length;
-  const sortedEntries: Array<readonly [string, string]> = [];
-  let multilineCount = 0;
-  for (const key of [...merged.keys()].sort()) {
-    const val = merged.get(key);
-    if (val === undefined) continue;
-    sortedEntries.push([key, val]);
-    if (key.includes("\n")) multilineCount += 1;
-  }
-  return { sortedEntries, multilineCount, addedTemplatesVsBaseline, preservedLegacyTemplates };
 }
 
 interface CatalogUpdateOutcome {
@@ -351,12 +216,53 @@ function buildUpdatedCatalogAndRunes(
   return { nextCatalog, nextWegameRg, runesBefore, runesAfter, instillsBefore, instillsAfter };
 }
 
+interface StagedAssetWrite {
+  readonly fileName: string;
+  readonly destPath: string;
+  readonly payload: unknown;
+}
+
+function stageAndPersistAssets(params: {
+  readonly absDataDir: string;
+  readonly stagedPayloads: readonly StagedAssetWrite[];
+  readonly budgetBytes: number;
+  readonly write: boolean;
+  readonly trade2MetaDir: string | undefined;
+  readonly docs: ApplyCnTrade2RefreshOptions["docs"];
+}): { readonly totalAssetsDataBytes: number; readonly writtenFiles: readonly string[] } {
+  const stagedSizes = new Map<string, number>();
+  for (const item of params.stagedPayloads) {
+    stagedSizes.set(item.fileName, deterministicGzip(item.payload).gzBuffer.byteLength);
+  }
+  const totalAssetsDataBytes = computeTotalDataDirBytes(params.absDataDir, stagedSizes);
+  if (totalAssetsDataBytes > params.budgetBytes) {
+    throw new Error(
+      `BLOCK_FATAL: Refreshed assets/data total (${totalAssetsDataBytes} B) exceeds 1.50 MiB SEA budget (${params.budgetBytes} B).`,
+    );
+  }
+
+  const writtenFiles: string[] = [];
+  if (params.write) {
+    for (const item of params.stagedPayloads) {
+      writeGzipAtomic(item.destPath, item.payload);
+      writtenFiles.push(item.destPath);
+    }
+    const manifestSync = syncAssetsManifestForDataDir(params.absDataDir);
+    if (manifestSync !== null) writtenFiles.push(manifestSync.manifestPath);
+    if (params.trade2MetaDir !== undefined && params.trade2MetaDir.trim().length > 0) {
+      writtenFiles.push(...writeCnTrade2MetaFixtures(params.trade2MetaDir, params.docs));
+    }
+  }
+  return { totalAssetsDataBytes, writtenFiles };
+}
+
 function buildRefreshReport(params: {
   readonly patch: string;
   readonly wroteFiles: boolean;
   readonly intlLeagueIds: readonly string[];
   readonly cnLeagueIds: readonly string[];
   readonly staticCn: StaticCnAlignmentResult;
+  readonly prunedStaticCatalogCount: number;
   readonly statPatch: Trade2CnStatPatchResult;
   readonly mergedStats: MergedTemplatesOutcome;
   readonly itemsCn: ItemsCnAlignmentResult;
@@ -378,6 +284,7 @@ function buildRefreshReport(params: {
       intlCount: params.staticCn.intlCount,
       cnCount: params.staticCn.cnCount,
       alignedCount: params.staticCn.alignedCount,
+      prunedCatalogCount: params.prunedStaticCatalogCount,
       unmatchedIntlCount: params.staticCn.unmatchedIntlCount,
       unmatchedCnCount: params.staticCn.unmatchedCnCount,
       cnCollisionCount: params.staticCn.cnCollisionCount,
@@ -481,7 +388,7 @@ export function applyCnTrade2L10nRefresh(
   );
   const zhPack =
     options.zhDir !== undefined ? loadPobToolsZhDir(options.zhDir) : EMPTY_POBTOOLS_ZH_PACK;
-  const anchors = buildBaselineAnchors(curCraft, curPatch, curWegameRg, zhPack);
+  const anchors = buildBaselineAnchors(curCraft, curPatch, curCatalog, curWegameRg, zhPack);
 
   const staticCn = alignTrade2StaticCnNames(options.docs.intlStatic, options.docs.cnStatic);
   const itemsCn = alignTrade2ItemsCnNames(options.docs.intlItems, options.docs.cnItems, {
@@ -502,22 +409,22 @@ export function applyCnTrade2L10nRefresh(
     curPatch.templates,
     excludeCraftKeys,
   );
+  const { zhToUnique: zhToUniqueMap, addedCount: addedUniquesVsBaseline } = mergeUniqueEnToCnSafe(
+    curPatch.zh_to_unique,
+    itemsCn.uniqueEnToCn,
+  );
 
-  const cnToUniqueEns = new Map<string, Set<string>>();
-  for (const [en, cn] of itemsCn.uniqueEnToCn) {
-    const ens = cnToUniqueEns.get(cn) ?? new Set<string>();
-    ens.add(en);
-    cnToUniqueEns.set(cn, ens);
-  }
-  const zhToUniqueMap = new Map<string, string>(Object.entries(curPatch.zh_to_unique));
-  let addedUniquesVsBaseline = 0;
-  for (const [cn, ens] of cnToUniqueEns) {
-    if (ens.size !== 1) continue;
-    const onlyEn = [...ens][0];
-    if (onlyEn === undefined) continue;
-    if (!zhToUniqueMap.has(cn)) addedUniquesVsBaseline += 1;
-    zhToUniqueMap.set(cn, onlyEn);
-  }
+  const catUpdate = buildUpdatedCatalogAndRunes(
+    patch,
+    curCatalog,
+    curWegameRg,
+    staticCn,
+    instillsCn,
+  );
+  const coveredCatalogCn = collectCatalogCoveredStaticCn(catUpdate.nextCatalog);
+  const { pruned: compactStaticEnToCn, prunedCount: prunedStaticCatalogCount } =
+    pruneStaticEnToCnCoveredByCatalog(staticCn.enToCn, coveredCatalogCn);
+
   const nonGemIntlBases = collectNonGemBaseSet(options.docs.intlItems);
   const nextZhToBase = new Map<string, string>(Object.entries(curCraft.zh_to_base));
   let addedBasesVsBaseline = 0;
@@ -539,6 +446,7 @@ export function applyCnTrade2L10nRefresh(
     staticCn.enToCn,
     nextZhToBaseRecord,
     loadTraditionalHanCharSet(absDataDir),
+    zhToUniqueMap,
   );
   const intlLeagueIds = extractPoe2LeagueIds(options.docs.intlLeagues);
   const cnLeagueIds = extractPoe2LeagueIds(options.docs.cnLeagues);
@@ -558,7 +466,7 @@ export function applyCnTrade2L10nRefresh(
       zh_to_unique: Object.fromEntries(
         [...zhToUniqueMap.keys()].sort().map((k) => [k, zhToUniqueMap.get(k) ?? ""]),
       ),
-      static_en_to_cn: Object.fromEntries(staticCn.enToCn),
+      static_en_to_cn: Object.fromEntries(compactStaticEnToCn),
       ...(baseEnToCnMap.size > 0
         ? {
             base_en_to_cn: Object.fromEntries(
@@ -575,50 +483,28 @@ export function applyCnTrade2L10nRefresh(
     { ...curCraft, version: patch, zh_to_base: nextZhToBaseRecord },
     "poe2_craft_l10n.json",
   );
-  const catUpdate = buildUpdatedCatalogAndRunes(
-    patch,
-    curCatalog,
-    curWegameRg,
-    staticCn,
-    instillsCn,
-  );
-  const stagedPayloads = [
-    { fileName: "wegame_cn_stat_patch.json.gz", destPath: statPatchPath, payload: nextStatPatch },
-    { fileName: "poe2_craft_l10n.json.gz", destPath: craftPath, payload: nextCraft },
-    {
-      fileName: "rune_instill_catalog.json.gz",
-      destPath: catalogPath,
-      payload: catUpdate.nextCatalog,
-    },
-    {
-      fileName: "wegame_runes_gems.json.gz",
-      destPath: wegameRgPath,
-      payload: catUpdate.nextWegameRg,
-    },
-  ] as const;
-  const stagedSizes = new Map<string, number>();
-  for (const item of stagedPayloads) {
-    stagedSizes.set(item.fileName, deterministicGzip(item.payload).gzBuffer.byteLength);
-  }
-  const totalAssetsDataBytes = computeTotalDataDirBytes(absDataDir, stagedSizes);
-  if (totalAssetsDataBytes > budgetBytes) {
-    throw new Error(
-      `BLOCK_FATAL: Refreshed assets/data total (${totalAssetsDataBytes} B) exceeds 1.50 MiB SEA budget (${budgetBytes} B).`,
-    );
-  }
 
-  const writtenFiles: string[] = [];
-  if (write) {
-    for (const item of stagedPayloads) {
-      writeGzipAtomic(item.destPath, item.payload);
-      writtenFiles.push(item.destPath);
-    }
-    const manifestSync = syncAssetsManifestForDataDir(absDataDir);
-    if (manifestSync !== null) writtenFiles.push(manifestSync.manifestPath);
-    if (options.trade2MetaDir !== undefined && options.trade2MetaDir.trim().length > 0) {
-      writtenFiles.push(...writeCnTrade2MetaFixtures(options.trade2MetaDir, options.docs));
-    }
-  }
+  const { totalAssetsDataBytes, writtenFiles } = stageAndPersistAssets({
+    absDataDir,
+    stagedPayloads: [
+      { fileName: "wegame_cn_stat_patch.json.gz", destPath: statPatchPath, payload: nextStatPatch },
+      { fileName: "poe2_craft_l10n.json.gz", destPath: craftPath, payload: nextCraft },
+      {
+        fileName: "rune_instill_catalog.json.gz",
+        destPath: catalogPath,
+        payload: catUpdate.nextCatalog,
+      },
+      {
+        fileName: "wegame_runes_gems.json.gz",
+        destPath: wegameRgPath,
+        payload: catUpdate.nextWegameRg,
+      },
+    ],
+    budgetBytes,
+    write,
+    trade2MetaDir: options.trade2MetaDir,
+    docs: options.docs,
+  });
 
   return buildRefreshReport({
     patch,
@@ -626,6 +512,7 @@ export function applyCnTrade2L10nRefresh(
     intlLeagueIds,
     cnLeagueIds,
     staticCn,
+    prunedStaticCatalogCount,
     statPatch,
     mergedStats,
     itemsCn,

@@ -256,14 +256,12 @@ export {
   TriRealmTabletRelicDictSchema,
 } from "./schemas.js";
 export {
-  type AlignTrade2ItemsOptions,
   alignTrade2InstillsCnNames,
   alignTrade2ItemsCnNames,
   alignTrade2StaticCnNames,
   type InstillDuplicateCnGroup,
   type InstillsCnAlignmentResult,
   type ItemsCnAlignmentResult,
-  type KnownAnchorMap,
   lookupStaticCnName,
   normalizeStaticLookupKey,
   type StaticCnAlignmentResult,
@@ -278,12 +276,8 @@ export {
   type Trade2CnOverlay,
 } from "./trade2/cn_overlay.js";
 export {
-  type ApplyCnTrade2RefreshOptions,
-  type CnTrade2RefreshReport,
-  type FetchLiveCnDualSourceOptions,
   fetchLiveCnDualSourceSnapshots,
   loadRawDualSourceTrade2Dir,
-  type RawDualSourceTrade2Docs,
 } from "./trade2/cn_refresh_io.js";
 export {
   type BuildTrade2CnStatPatchOptions,

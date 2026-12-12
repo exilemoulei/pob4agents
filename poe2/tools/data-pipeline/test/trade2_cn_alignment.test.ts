@@ -720,4 +720,100 @@ describe("Trade2 CN dual-source alignment (static, items, instills, and 0/1-# st
       "#% increased Damage (Two-Handed Weapons)",
     );
   });
+
+  it("blocks asymmetric missing uniques, known-anchor overwrites, and CN reverse-claim hijacking in singleton/elimination", () => {
+    const intlItems: Trade2ItemsInput = {
+      result: [
+        {
+          id: "weapon",
+          label: "Weapons",
+          entries: [
+            // Case 1: Singleton base where EN unique already has a known anchor NOT present on CN;
+            // CN has an unrelated legacy/exclusive unique on that same base -> MUST NOT mis-bind.
+            { type: "Asym Bow" },
+            { type: "Asym Bow", name: "Known Unlisted Bow", flags: { unique: true } },
+
+            // Case 2: Singleton base where CN unique name is already claimed by another EN unique
+            // in uniqueCandidates -> MUST NOT hijack.
+            { type: "Hijack Wand" },
+            { type: "Hijack Wand", name: "Brand New Wand", flags: { unique: true } },
+
+            // Case 3: N-1 elimination where one EN unique is already resolved to a CN name
+            // NOT present in this base's cnNames (asymmetric cross-base/unlisted shift) ->
+            // MUST NOT overwrite resolved EN unique and MUST skip elimination for the whole base.
+            { type: "Pair Sword" },
+            { type: "Pair Sword", name: "Anchored Cross Base", flags: { unique: true } },
+            { type: "Pair Sword", name: "Unanchored Pair Peer", flags: { unique: true } },
+
+            // Case 4: N-1 elimination where remaining CN unique is claimed by another EN unique ->
+            // MUST refuse to hijack.
+            { type: "Claimed Mace" },
+            { type: "Claimed Mace", name: "Matched Mace A", flags: { unique: true } },
+            { type: "Claimed Mace", name: "New Unanchored Mace B", flags: { unique: true } },
+
+            // Case 5: Anchor exists on a different base so Anchored Cross Base resolves in pass 1
+            { type: "Other Base" },
+            { type: "Other Base", name: "Anchored Cross Base", flags: { unique: true } },
+          ],
+        },
+      ],
+    };
+
+    const cnItems: Trade2ItemsInput = {
+      result: [
+        {
+          id: "weapon",
+          label: "武器",
+          entries: [
+            { type: "非对称弓" },
+            { type: "非对称弓", name: "国服独有遗产弓", flags: { unique: true } },
+
+            { type: "劫持法杖" },
+            { type: "劫持法杖", name: "已被他者认领法杖", flags: { unique: true } },
+
+            { type: "双剑底材" },
+            { type: "双剑底材", name: "未知剑甲一", flags: { unique: true } },
+            { type: "双剑底材", name: "未知剑甲二", flags: { unique: true } },
+
+            { type: "认领钉锤" },
+            { type: "认领钉锤", name: "已匹配钉锤甲", flags: { unique: true } },
+            { type: "认领钉锤", name: "已被他者认领钉锤", flags: { unique: true } },
+
+            { type: "另一底材" },
+            { type: "另一底材", name: "跨底材已知剑", flags: { unique: true } },
+          ],
+        },
+      ],
+    };
+
+    const aligned = alignTrade2ItemsCnNames(intlItems, cnItems, {
+      knownCnBases: {
+        "Asym Bow": "非对称弓",
+        "Hijack Wand": "劫持法杖",
+        "Pair Sword": "双剑底材",
+        "Claimed Mace": "认领钉锤",
+        "Other Base": "另一底材",
+      },
+      knownCnUniques: {
+        "Known Unlisted Bow": "未上架已知弓译名",
+        "Other Real Wand": "已被他者认领法杖",
+        "Anchored Cross Base": "跨底材已知剑",
+        "Matched Mace A": "已匹配钉锤甲",
+        "Other Real Mace": "已被他者认领钉锤",
+      },
+    });
+
+    // Case 1: known-anchor EN unique must NOT be bound to unrelated CN unique
+    assert.equal(aligned.uniqueEnToCn.get("Known Unlisted Bow"), undefined);
+    // Case 2: CN name claimed by Other Real Wand must NOT be hijacked by Brand New Wand
+    assert.equal(aligned.uniqueEnToCn.get("Brand New Wand"), undefined);
+    // Case 3: Anchored Cross Base keeps its verified anchor and is NOT overwritten; peer skipped
+    assert.equal(aligned.uniqueEnToCn.get("Anchored Cross Base"), "跨底材已知剑");
+    assert.equal(aligned.uniqueEnToCn.get("Unanchored Pair Peer"), undefined);
+    // Case 4: Matched Mace A aligns, but New Unanchored Mace B must NOT hijack claimed CN name
+    assert.equal(aligned.uniqueEnToCn.get("Matched Mace A"), "已匹配钉锤甲");
+    assert.equal(aligned.uniqueEnToCn.get("New Unanchored Mace B"), undefined);
+    assert.equal(aligned.singletonUniqueAligned, 0);
+    assert.equal(aligned.eliminationUniqueAligned, 0);
+  });
 });

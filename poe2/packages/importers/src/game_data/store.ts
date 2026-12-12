@@ -69,6 +69,8 @@ export interface CatalogEmotionEntry {
   readonly liveName: string;
   readonly metadataId: string;
   readonly tier: number;
+  readonly zhCn: string;
+  readonly zhTw: string;
 }
 
 export interface CatalogInstillEntry {

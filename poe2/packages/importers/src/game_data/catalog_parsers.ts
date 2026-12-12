@@ -83,6 +83,8 @@ export function parseRuneInstillJson(raw: unknown): RuneInstillData {
         liveName: readOptionalString(item, "live_name") ?? `Liquid ${short}`,
         metadataId: readOptionalString(item, "metadata_id") ?? "",
         tier: readOptionalNumber(item, "tier") ?? 0,
+        zhCn: readOptionalString(item, "zh_cn") ?? "",
+        zhTw: readOptionalString(item, "zh_tw") ?? "",
       });
     }
   }
