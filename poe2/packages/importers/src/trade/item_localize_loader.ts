@@ -125,9 +125,14 @@ function collectOfflineLocalizerSources(
   let zhToUnique: Readonly<Record<string, string>> | undefined;
   let zhToBase: Readonly<Record<string, string>> | undefined;
   let enBases: Readonly<Record<string, string>> | undefined;
+  let cnPatchStaticEnToCn: Readonly<Record<string, string>> | undefined;
+  let cnPatchBaseEnToCn: Readonly<Record<string, string>> | undefined;
   try {
     const store = getGameDataStore({ assetsDir: options.assetsDir });
-    zhToUnique = store.getWegameCnStatPatch().zhToUnique;
+    const cnPatch = store.getWegameCnStatPatch();
+    zhToUnique = cnPatch.zhToUnique;
+    cnPatchStaticEnToCn = cnPatch.staticEnToCn;
+    cnPatchBaseEnToCn = cnPatch.baseEnToCn;
     zhToBase = store.getCraftL10n().zhToBase;
     enBases = store.getEnBases();
   } catch {
@@ -138,10 +143,46 @@ function collectOfflineLocalizerSources(
     options.realm === "intl"
       ? undefined
       : readOptionalLocaleEnToLocal(env, options.realm, "uniques.json");
-  const localEnToTargetBase =
+  const diskLocalEnToTargetBase =
     options.realm === "intl"
       ? undefined
       : readOptionalLocaleEnToLocal(env, options.realm, "items.json");
+
+  let localEnToTargetBase: ReadonlyMap<string, string> | undefined = diskLocalEnToTargetBase;
+  if (options.realm === "cn") {
+    const mergedCnBase = new Map<string, string>();
+    if (diskLocalEnToTargetBase !== undefined) {
+      for (const [en, loc] of diskLocalEnToTargetBase) {
+        mergedCnBase.set(en, loc);
+      }
+    }
+    for (const [en, cn] of Object.entries(cnPatchStaticEnToCn ?? {})) {
+      if (!mergedCnBase.has(en)) {
+        mergedCnBase.set(en, cn);
+      }
+    }
+    for (const [en, cn] of Object.entries(cnPatchBaseEnToCn ?? {})) {
+      if (!mergedCnBase.has(en)) {
+        mergedCnBase.set(en, cn);
+      }
+    }
+    if (mergedCnBase.size > 0) {
+      localEnToTargetBase = mergedCnBase;
+    }
+  } else if (options.realm === "intl" && cnPatchStaticEnToCn !== undefined) {
+    const mergedZhToBase = new Map<string, string>(Object.entries(zhToBase ?? {}));
+    for (const [en, cn] of Object.entries(cnPatchStaticEnToCn)) {
+      if (!mergedZhToBase.has(cn)) {
+        mergedZhToBase.set(cn, en);
+      }
+    }
+    for (const [en, cn] of Object.entries(cnPatchBaseEnToCn ?? {})) {
+      if (!mergedZhToBase.has(cn)) {
+        mergedZhToBase.set(cn, en);
+      }
+    }
+    zhToBase = Object.fromEntries(mergedZhToBase);
+  }
 
   return {
     realm: options.realm,

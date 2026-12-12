@@ -28,4 +28,7 @@ node tools/data-pipeline/dist/src/check_drift.js \
 node tools/data-pipeline/dist/src/regenerate.js \
   --baseline-fp tools/data-pipeline/fixtures/schema_fingerprints.json \
   --json
+
+# Refresh CN 1.0 dual-source Trade2 l10n overlay (online opt-in; use --from-dir <dir> offline)
+pnpm trade2:refresh-cn -- --live --write
 ```

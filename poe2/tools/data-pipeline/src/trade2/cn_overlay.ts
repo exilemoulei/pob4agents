@@ -12,11 +12,13 @@ import {
 } from "../schemas.js";
 import { isRecord, isUnknownArray, type Trade2StatsDoc } from "../types.js";
 import {
+  type AlignTrade2ItemsOptions,
   alignTrade2InstillsCnNames,
   alignTrade2ItemsCnNames,
   alignTrade2StaticCnNames,
   type InstillsCnAlignmentResult,
   type ItemsCnAlignmentResult,
+  type KnownAnchorMap,
   type StaticCnAlignmentResult,
   type Trade2StaticDoc,
   type Trade2StaticEntry,
@@ -29,9 +31,10 @@ export interface Trade2CnOverlay {
   readonly itemsCn?: ItemsCnAlignmentResult | undefined;
   readonly instillsCn?: InstillsCnAlignmentResult | undefined;
   readonly statPatch?: Trade2CnStatPatchResult | undefined;
+  readonly cnLeagues?: readonly string[] | undefined;
 }
 
-function parseTrade2StaticDoc(raw: unknown): Trade2StaticDoc {
+export function parseTrade2StaticDoc(raw: unknown): Trade2StaticDoc {
   if (!isRecord(raw) || !isUnknownArray(raw.result)) {
     throw new Error("Invalid Trade2 static payload: missing result array");
   }
@@ -82,7 +85,8 @@ function readRequiredJson(dir: string, fileName: string): unknown {
 export function loadTrade2CnOverlayDir(
   trade2CnDir: string,
   options: {
-    readonly knownCnBases?: Readonly<Record<string, string>> | undefined;
+    readonly knownCnBases?: KnownAnchorMap | undefined;
+    readonly knownCnUniques?: KnownAnchorMap | undefined;
     readonly instills?:
       | ReadonlyArray<{ readonly nodeId: number; readonly name: string }>
       | undefined;
@@ -117,10 +121,15 @@ export function loadTrade2CnOverlayDir(
     readRequiredJson(absDir, "cn_items.json"),
     "cn_items.json",
   );
+  const itemAlignOpts: AlignTrade2ItemsOptions = {
+    knownCnBases: options.knownCnBases,
+    knownCnUniques: options.knownCnUniques,
+    staticEnToCn: staticCn.enToCn,
+  };
   const itemsCn: ItemsCnAlignmentResult = alignTrade2ItemsCnNames(
     intlItems,
     cnItems,
-    options.knownCnBases,
+    itemAlignOpts,
   );
 
   const intlStats: Trade2StatsDoc = parseWithSchema(
@@ -139,11 +148,36 @@ export function loadTrade2CnOverlayDir(
       : undefined;
   const statPatch: Trade2CnStatPatchResult = buildTrade2CnStatPatch(intlStats, cnStats);
 
+  const cnLeaguesPath = path.join(absDir, "cn_leagues.json");
+  let cnLeagues: string[] | undefined;
+  if (fs.existsSync(cnLeaguesPath) && fs.statSync(cnLeaguesPath).isFile()) {
+    const rawLeagues = parseJsonSafely(fs.readFileSync(cnLeaguesPath, "utf8"), cnLeaguesPath);
+    if (isRecord(rawLeagues) && isUnknownArray(rawLeagues.result)) {
+      const ids: string[] = [];
+      for (const row of rawLeagues.result) {
+        if (!isRecord(row) || typeof row.id !== "string") {
+          continue;
+        }
+        const realm = typeof row.realm === "string" ? row.realm : undefined;
+        if (realm === undefined || realm === "poe2") {
+          const clean = row.id.trim();
+          if (clean.length > 0 && !ids.includes(clean)) {
+            ids.push(clean);
+          }
+        }
+      }
+      if (ids.length > 0) {
+        cnLeagues = ids;
+      }
+    }
+  }
+
   return {
     staticCn,
     itemsCn,
     ...(instillsCn !== undefined ? { instillsCn } : {}),
     statPatch,
+    ...(cnLeagues !== undefined ? { cnLeagues } : {}),
   };
 }
 
@@ -202,19 +236,33 @@ export function buildWegameCnStatPatchDoc(
     }
   }
 
+  const staticEnToCn =
+    overlay.staticCn !== undefined && overlay.staticCn.enToCn.size > 0
+      ? Object.fromEntries(overlay.staticCn.enToCn)
+      : undefined;
+  const baseEnToCn =
+    overlay.itemsCn !== undefined && overlay.itemsCn.baseEnToCn.size > 0
+      ? Object.fromEntries(overlay.itemsCn.baseEnToCn)
+      : undefined;
+
   return parseWithSchema(
     WegameCnStatPatchDocSchema,
     {
       schema_version: 1,
       patch,
       source:
-        "Official Trade2 CN/INTL /api/trade2/data/{stats,items,static} + PobTools-zh (0/1-# only)",
+        "Official Trade2 CN/INTL /api/trade2/data/{leagues,stats,items,static} + PobTools-zh (0/1-# only)",
       max_placeholders: 1,
       stat_count: statCount,
       multiline_count: multilineCount,
       rejected_multi_hash_count: overlay.statPatch.rejectedMultiHashCount,
       templates: Object.fromEntries(templatesMap),
       zh_to_unique: Object.fromEntries(zhToUniqueMap),
+      ...(staticEnToCn !== undefined ? { static_en_to_cn: staticEnToCn } : {}),
+      ...(baseEnToCn !== undefined ? { base_en_to_cn: baseEnToCn } : {}),
+      ...(overlay.cnLeagues !== undefined && overlay.cnLeagues.length > 0
+        ? { cn_leagues: [...overlay.cnLeagues] }
+        : {}),
     },
     "wegame_cn_stat_patch.json",
   );

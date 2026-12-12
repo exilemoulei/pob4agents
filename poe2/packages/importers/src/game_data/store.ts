@@ -130,6 +130,9 @@ export interface WegameCnStatPatchCatalog {
   readonly maxPlaceholders: number;
   readonly templates: Readonly<Record<string, string>>;
   readonly zhToUnique: Readonly<Record<string, string>>;
+  readonly staticEnToCn: Readonly<Record<string, string>>;
+  readonly baseEnToCn: Readonly<Record<string, string>>;
+  readonly cnLeagues: readonly string[];
 }
 
 export interface MissingTranslationEntry {

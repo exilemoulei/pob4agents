@@ -131,6 +131,7 @@ describe("Gate 2 (#25) Map Device Tablet Pure Kernel", () => {
       assert.equal(bundle.value.targetMeta.normalBases.length, 8);
       assert.equal(bundle.value.targetMeta.uniqueToLocal.size, 10);
       if (realm === "cn") {
+        assert.equal(bundle.value.targetMeta.league, "瓦尔克拉斯征服者");
         assert.equal(bundle.value.targetMeta.canonicalToLocal.get("Ritual Tablet"), "驱灵仪式石板");
       } else {
         assert.equal(bundle.value.targetMeta.league, "瓦爾克拉斯征服者");

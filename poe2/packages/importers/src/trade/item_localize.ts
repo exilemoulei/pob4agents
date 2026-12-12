@@ -115,6 +115,14 @@ export function alignTrade2MetaItems(
       }
     }
     if (intlGrp.uniques.length > 0 && intlGrp.uniques.length === targetGrp.uniques.length) {
+      const intlNameCounts = new Map<string, number>();
+      const targetNameCounts = new Map<string, number>();
+      for (const [name] of intlGrp.uniques) {
+        intlNameCounts.set(name, (intlNameCounts.get(name) ?? 0) + 1);
+      }
+      for (const [name] of targetGrp.uniques) {
+        targetNameCounts.set(name, (targetNameCounts.get(name) ?? 0) + 1);
+      }
       for (let i = 0; i < intlGrp.uniques.length; i += 1) {
         const enU = intlGrp.uniques[i];
         const locU = targetGrp.uniques[i];
@@ -122,7 +130,13 @@ export function alignTrade2MetaItems(
           if (!uniqueEnToLocal.has(enU[0])) {
             uniqueEnToLocal.set(enU[0], locU[0]);
           }
-          if (!baseEnToLocal.has(enU[1])) {
+          // Only derive base mapping from a unique row when that unique name is distinct in both
+          // realms (avoids corrupting Ruby/Emerald/Sapphire via reordered Grand Spectrum rows).
+          if (
+            intlNameCounts.get(enU[0]) === 1 &&
+            targetNameCounts.get(locU[0]) === 1 &&
+            !baseEnToLocal.has(enU[1])
+          ) {
             baseEnToLocal.set(enU[1], locU[1]);
           }
         }

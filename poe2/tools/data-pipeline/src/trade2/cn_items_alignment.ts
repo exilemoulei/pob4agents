@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
+import { TRI_REALM_TABLET_RELIC_DICT } from "../common/tablet_relic_dict.js";
 import { isDntItem } from "../guards.js";
 import type { Trade2StatsDoc } from "../types.js";
 
@@ -17,52 +18,7 @@ export interface Trade2ItemsInput {
 
 const CJK_CHAR_RE = /[\u3400-\u9fff\uf900-\ufaff]/;
 const ALLOCATES_PREFIX_RE = /^配置\s*/;
-
-const EXACT_LENGTH_BASE_GROUPS: readonly string[] = [
-  "accessory",
-  "flask",
-  "jewel",
-  "sanctum",
-  "wombgift",
-];
-
-const ARMOUR_FAMILY_SPECS: ReadonlyArray<{
-  readonly label: string;
-  readonly enSuffix: string;
-  readonly cnSuffix: string;
-  readonly cnRuneRootExceptions: ReadonlySet<string>;
-}> = [
-  {
-    label: "Foci",
-    enSuffix: "Focus",
-    cnSuffix: "法器",
-    cnRuneRootExceptions: new Set(["符文法器"]),
-  },
-  {
-    label: "Bucklers",
-    enSuffix: "Buckler",
-    cnSuffix: "轻盾",
-    cnRuneRootExceptions: new Set(),
-  },
-  {
-    label: "Targes",
-    enSuffix: "Targe",
-    cnSuffix: "圆盾",
-    cnRuneRootExceptions: new Set(),
-  },
-  {
-    label: "Crest Shields",
-    enSuffix: "Crest Shield",
-    cnSuffix: "纹章盾",
-    cnRuneRootExceptions: new Set(),
-  },
-  {
-    label: "Tower Shields",
-    enSuffix: "Tower Shield",
-    cnSuffix: "塔盾",
-    cnRuneRootExceptions: new Set(),
-  },
-];
+const PLACEHOLDER_UNIQUE_NAMES: ReadonlySet<string> = new Set(["INCOMPLETE", "未完成"]);
 
 export interface Trade2StaticEntry {
   readonly id: string;
@@ -83,16 +39,45 @@ export interface Trade2StaticDoc {
 export interface StaticCnAlignmentResult {
   readonly enToCn: ReadonlyMap<string, string>;
   readonly normEnToCn: ReadonlyMap<string, string>;
+  readonly cnToEn: ReadonlyMap<string, string>;
+  readonly intlCount: number;
+  readonly cnCount: number;
   readonly alignedCount: number;
+  readonly unmatchedIntlCount: number;
+  readonly unmatchedCnCount: number;
+  readonly dntSkippedCount: number;
+  readonly cnCollisionCount: number;
+}
+
+export type KnownAnchorMap = Readonly<Record<string, string | readonly string[]>>;
+
+export interface AlignTrade2ItemsOptions {
+  readonly knownCnBases?: KnownAnchorMap | undefined;
+  readonly knownCnUniques?: KnownAnchorMap | undefined;
+  readonly staticEnToCn?: ReadonlyMap<string, string> | undefined;
 }
 
 export interface ItemsCnAlignmentResult {
   readonly baseEnToCn: ReadonlyMap<string, string>;
   readonly uniqueEnToCn: ReadonlyMap<string, string>;
-  readonly exactGroupAligned: number;
-  readonly familyAligned: number;
-  readonly quiverAligned: number;
-  readonly uniqueAligned: number;
+  readonly intlBaseCount: number;
+  readonly cnBaseCount: number;
+  readonly alignedBaseCount: number;
+  readonly anchorBaseAligned: number;
+  readonly derivedBaseAligned: number;
+  readonly unmatchedIntlBaseCount: number;
+  readonly unmatchedCnBaseCount: number;
+  readonly ambiguousBaseCount: number;
+  readonly intlUniqueCount: number;
+  readonly cnUniqueCount: number;
+  readonly alignedUniqueCount: number;
+  readonly anchorUniqueAligned: number;
+  readonly singletonUniqueAligned: number;
+  readonly eliminationUniqueAligned: number;
+  readonly unmatchedIntlUniqueCount: number;
+  readonly unmatchedCnUniqueCount: number;
+  readonly ambiguousUniqueCount: number;
+  readonly skippedPlaceholderCount: number;
 }
 
 export interface InstillDuplicateCnGroup {
@@ -118,238 +103,448 @@ export function lookupStaticCnName(
   return alignment.enToCn.get(enName) ?? alignment.normEnToCn.get(normalizeStaticLookupKey(enName));
 }
 
+function isPlaceholderItem(entry: {
+  readonly type: string;
+  readonly text?: string | undefined;
+  readonly name?: string | undefined;
+}): boolean {
+  if (isDntItem(entry)) {
+    return true;
+  }
+  const nm = entry.name?.trim();
+  return nm !== undefined && PLACEHOLDER_UNIQUE_NAMES.has(nm);
+}
+
 /**
- * Aligns official `intl` and `cn` Trade2 `/api/trade2/data/static` entries 1:1 by `entry.id`.
- * Gives exact Tencent CN names for runes, soul cores, idols, currencies, and fragments.
+ * Aligns official `intl` and `cn` Trade2 `/api/trade2/data/static` entries strictly 1:1 by
+ * `entry.id` (currencies, Forgemarks, Verisium, runes, soul cores, wombgifts, omens, waystones).
  */
 export function alignTrade2StaticCnNames(
   intlStatic: Trade2StaticDoc,
   cnStatic: Trade2StaticDoc,
 ): StaticCnAlignmentResult {
   const cnById = new Map<string, string>();
+  const intlById = new Map<string, string>();
+  let dntSkippedCount = 0;
+
   for (const group of cnStatic.result) {
     for (const entry of group.entries) {
-      if (entry.id === "sep" || isDntItem({ text: entry.text })) {
+      if (entry.id === "sep") continue;
+      if (isDntItem({ text: entry.text })) {
+        dntSkippedCount += 1;
         continue;
       }
       const trimmed = entry.text.trim();
-      if (trimmed.length > 0 && CJK_CHAR_RE.test(trimmed)) {
+      if (trimmed.length > 0 && CJK_CHAR_RE.test(trimmed) && !cnById.has(entry.id)) {
         cnById.set(entry.id, trimmed);
       }
     }
   }
-
-  const enToCn = new Map<string, string>();
-  const normEnToCn = new Map<string, string>();
-  let alignedCount = 0;
-
   for (const group of intlStatic.result) {
     for (const entry of group.entries) {
-      if (entry.id === "sep" || isDntItem({ text: entry.text })) {
+      if (entry.id === "sep") continue;
+      if (isDntItem({ text: entry.text })) {
+        dntSkippedCount += 1;
         continue;
       }
       const enText = entry.text.trim();
-      const cnText = cnById.get(entry.id);
-      if (enText.length === 0 || cnText === undefined) {
-        continue;
-      }
-      if (!enToCn.has(enText)) {
-        enToCn.set(enText, cnText);
-        alignedCount += 1;
-      }
-      const normKey = normalizeStaticLookupKey(enText);
-      if (!normEnToCn.has(normKey)) {
-        normEnToCn.set(normKey, cnText);
+      if (enText.length > 0 && !intlById.has(entry.id)) {
+        intlById.set(entry.id, enText);
       }
     }
   }
 
-  return { enToCn, normEnToCn, alignedCount };
-}
+  const rawEnToCn = new Map<string, string>();
+  const cnToEns = new Map<string, Set<string>>();
+  let matchedIds = 0;
 
-function isUniqueItemEntry(entry: {
-  readonly flags?: { readonly unique?: boolean | undefined } | undefined;
-}): boolean {
-  return entry.flags?.unique === true;
-}
-
-function alignArmourBaseFamilies(
-  intlArmourBases: readonly string[],
-  cnArmourBases: readonly string[],
-  baseEnToCn: Map<string, string>,
-): { readonly familyAligned: number; readonly quiverAligned: number } {
-  let quiverAligned = 0;
-  const intlQuivers = intlArmourBases.filter((t) => t.endsWith("Quiver"));
-  const cnQuivers = cnArmourBases.filter((t) => t.endsWith("箭袋"));
-  if (intlQuivers.length > 0 && intlQuivers.length === cnQuivers.length) {
-    for (let i = 0; i < intlQuivers.length; i += 1) {
-      const en = intlQuivers[i];
-      const cn = cnQuivers[i];
-      if (en !== undefined && cn !== undefined && CJK_CHAR_RE.test(cn)) {
-        baseEnToCn.set(en, cn);
-        quiverAligned += 1;
-      }
-    }
+  for (const [id, enText] of intlById) {
+    const cnText = cnById.get(id);
+    if (cnText === undefined) continue;
+    matchedIds += 1;
+    if (!rawEnToCn.has(enText)) rawEnToCn.set(enText, cnText);
+    const bucket = cnToEns.get(cnText) ?? new Set<string>();
+    bucket.add(enText);
+    cnToEns.set(cnText, bucket);
   }
 
-  let familyAligned = 0;
-  for (const spec of ARMOUR_FAMILY_SPECS) {
-    const intlFamily = intlArmourBases.filter((t) => t.endsWith(spec.enSuffix));
-    const cnFamily = cnArmourBases.filter((t) => t.endsWith(spec.cnSuffix));
-    const intlSet = new Set(intlFamily);
-    const cnSet = new Set(cnFamily);
-
-    const intlActiveRoots = intlFamily
-      .filter((t) => !t.startsWith("Runeforged ") && !t.startsWith("Runemastered "))
-      .filter((t) => intlSet.has(`Runeforged ${t}`) || intlSet.has(`Runemastered ${t}`));
-    const cnRoots = cnFamily.filter(
-      (t) =>
-        !t.startsWith("符文师匠") && (!t.startsWith("符文") || spec.cnRuneRootExceptions.has(t)),
-    );
-
-    if (intlActiveRoots.length === 0 || intlActiveRoots.length !== cnRoots.length) {
-      continue;
-    }
-
-    for (let i = 0; i < intlActiveRoots.length; i += 1) {
-      const enRoot = intlActiveRoots[i];
-      const cnRoot = cnRoots[i];
-      if (enRoot === undefined || cnRoot === undefined || !CJK_CHAR_RE.test(cnRoot)) {
-        continue;
-      }
-      baseEnToCn.set(enRoot, cnRoot);
-      familyAligned += 1;
-
-      const enRf = `Runeforged ${enRoot}`;
-      const cnRf = `符文${cnRoot}`;
-      if (intlSet.has(enRf) && cnSet.has(cnRf)) {
-        baseEnToCn.set(enRf, cnRf);
-        familyAligned += 1;
-      }
-
-      const enRm = `Runemastered ${enRoot}`;
-      const cnRm = `符文师匠${cnRoot}`;
-      if (intlSet.has(enRm) && cnSet.has(cnRm)) {
-        baseEnToCn.set(enRm, cnRm);
-        familyAligned += 1;
-      }
-    }
+  const enToCn = toSortedMap(rawEnToCn);
+  const normEnToCn = new Map<string, string>();
+  for (const [en, cn] of enToCn) {
+    const normKey = normalizeStaticLookupKey(en);
+    if (!normEnToCn.has(normKey)) normEnToCn.set(normKey, cn);
   }
 
-  return { familyAligned, quiverAligned };
-}
-
-/**
- * Aligns official `intl` and `cn` Trade2 `/api/trade2/data/items` entries using fail-closed
- * structural invariants: exact-length base groups, 11-for-11 quivers, active RF/RM shield/focus
- * families, and singleton-base unique pairs.
- */
-export function alignTrade2ItemsCnNames(
-  intlItems: Trade2ItemsInput,
-  cnItems: Trade2ItemsInput,
-  knownCnBases: Readonly<Record<string, string>> = {},
-): ItemsCnAlignmentResult {
-  const baseEnToCn = new Map<string, string>();
-  const uniqueEnToCn = new Map<string, string>();
-
-  const cnGroupById = new Map(cnItems.result.map((g) => [g.id, g]));
-  let exactGroupAligned = 0;
-
-  for (const groupId of EXACT_LENGTH_BASE_GROUPS) {
-    const ig = intlItems.result.find((g) => g.id === groupId);
-    const cg = cnGroupById.get(groupId);
-    if (ig === undefined || cg === undefined) {
-      continue;
-    }
-    const iBases = ig.entries
-      .filter((e) => !isUniqueItemEntry(e) && !isDntItem(e))
-      .map((e) => e.type.trim());
-    const cBases = cg.entries
-      .filter((e) => !isUniqueItemEntry(e) && !isDntItem(e))
-      .map((e) => e.type.trim());
-    if (iBases.length > 0 && iBases.length === cBases.length) {
-      for (let i = 0; i < iBases.length; i += 1) {
-        const en = iBases[i];
-        const cn = cBases[i];
-        if (en !== undefined && cn !== undefined && CJK_CHAR_RE.test(cn)) {
-          baseEnToCn.set(en, cn);
-          exactGroupAligned += 1;
-        }
-      }
-    }
-  }
-
-  const intlArmour = intlItems.result.find((g) => g.id === "armour");
-  const cnArmour = cnGroupById.get("armour");
-  let familyAligned = 0;
-  let quiverAligned = 0;
-  if (intlArmour !== undefined && cnArmour !== undefined) {
-    const iArmBases = intlArmour.entries
-      .filter((e) => !isUniqueItemEntry(e) && !isDntItem(e))
-      .map((e) => e.type.trim());
-    const cArmBases = cnArmour.entries
-      .filter((e) => !isUniqueItemEntry(e) && !isDntItem(e))
-      .map((e) => e.type.trim());
-    const res = alignArmourBaseFamilies(iArmBases, cArmBases, baseEnToCn);
-    familyAligned = res.familyAligned;
-    quiverAligned = res.quiverAligned;
-  }
-
-  const enBaseLookup = new Map<string, string>(Object.entries(knownCnBases));
-  for (const [en, cn] of baseEnToCn) {
-    enBaseLookup.set(en, cn);
-  }
-  const intlUniquesByBase = new Map<string, Set<string>>();
-  for (const g of intlItems.result) {
-    for (const e of g.entries) {
-      if (!isUniqueItemEntry(e) || isDntItem(e) || e.name === undefined) {
-        continue;
-      }
-      const set = intlUniquesByBase.get(e.type) ?? new Set<string>();
-      set.add(e.name.trim());
-      intlUniquesByBase.set(e.type, set);
-    }
-  }
-  const cnUniquesByBase = new Map<string, Set<string>>();
-  for (const g of cnItems.result) {
-    for (const e of g.entries) {
-      if (!isUniqueItemEntry(e) || isDntItem(e) || e.name === undefined) {
-        continue;
-      }
-      const set = cnUniquesByBase.get(e.type) ?? new Set<string>();
-      set.add(e.name.trim());
-      cnUniquesByBase.set(e.type, set);
-    }
-  }
-
-  let uniqueAligned = 0;
-  for (const [enBase, enUniques] of intlUniquesByBase) {
-    if (enUniques.size !== 1) {
-      continue;
-    }
-    const cnBase = enBaseLookup.get(enBase);
-    if (cnBase === undefined) {
-      continue;
-    }
-    const cnUniques = cnUniquesByBase.get(cnBase);
-    if (cnUniques === undefined || cnUniques.size !== 1) {
-      continue;
-    }
-    const enU = [...enUniques][0];
-    const cnU = [...cnUniques][0];
-    if (enU !== undefined && cnU !== undefined && CJK_CHAR_RE.test(cnU)) {
-      uniqueEnToCn.set(enU, cnU);
-      uniqueAligned += 1;
+  const cnToEn = new Map<string, string>();
+  let cnCollisionCount = 0;
+  for (const cn of [...cnToEns.keys()].sort()) {
+    const ens = cnToEns.get(cn);
+    if (ens === undefined) continue;
+    if (ens.size === 1) {
+      const only = [...ens][0];
+      if (only !== undefined) cnToEn.set(cn, only);
+    } else if (ens.size > 1) {
+      cnCollisionCount += 1;
     }
   }
 
   return {
+    enToCn,
+    normEnToCn,
+    cnToEn,
+    intlCount: intlById.size,
+    cnCount: cnById.size,
+    alignedCount: enToCn.size,
+    unmatchedIntlCount: intlById.size - matchedIds,
+    unmatchedCnCount: cnById.size - matchedIds,
+    dntSkippedCount,
+    cnCollisionCount,
+  };
+}
+
+function addCandidate(map: Map<string, Set<string>>, en: string, cn: string): void {
+  const cleanEn = en.trim();
+  const cleanCn = cn.trim();
+  if (cleanEn.length === 0 || cleanCn.length === 0 || !CJK_CHAR_RE.test(cleanCn)) {
+    return;
+  }
+  const set = map.get(cleanEn) ?? new Set<string>();
+  set.add(cleanCn);
+  map.set(cleanEn, set);
+}
+
+function buildCandidateSetMap(input?: KnownAnchorMap): Map<string, Set<string>> {
+  const out = new Map<string, Set<string>>();
+  if (input === undefined) return out;
+  for (const [en, rawVal] of Object.entries(input)) {
+    if (typeof rawVal === "string") {
+      addCandidate(out, en, rawVal);
+    } else {
+      for (const item of rawVal) addCandidate(out, en, item);
+    }
+  }
+  return out;
+}
+
+function toSortedMap(source: ReadonlyMap<string, string>): Map<string, string> {
+  const out = new Map<string, string>();
+  for (const key of [...source.keys()].sort()) {
+    const val = source.get(key);
+    if (val !== undefined) out.set(key, val);
+  }
+  return out;
+}
+
+function isAlignTrade2ItemsOptions(
+  val: KnownAnchorMap | AlignTrade2ItemsOptions,
+): val is AlignTrade2ItemsOptions {
+  if (Object.hasOwn(val, "knownCnBases") || Object.hasOwn(val, "knownCnUniques")) {
+    return true;
+  }
+  if (Object.hasOwn(val, "staticEnToCn")) {
+    const candidate = Reflect.get(val, "staticEnToCn");
+    return candidate === undefined || candidate instanceof Map;
+  }
+  return false;
+}
+
+interface ParsedGroupItems {
+  readonly norms: ReadonlySet<string>;
+  readonly uniqByBase: ReadonlyMap<string, ReadonlySet<string>>;
+  readonly uniqNames: ReadonlySet<string>;
+  readonly skippedPlaceholders: number;
+}
+
+function extractGroupItems(
+  group: Trade2ItemsInput["result"][number] | undefined,
+): ParsedGroupItems {
+  const norms = new Set<string>();
+  const uniqByBase = new Map<string, Set<string>>();
+  const uniqNames = new Set<string>();
+  let skippedPlaceholders = 0;
+
+  if (group === undefined) {
+    return { norms, uniqByBase, uniqNames, skippedPlaceholders };
+  }
+  for (const e of group.entries) {
+    if (isPlaceholderItem(e)) {
+      skippedPlaceholders += 1;
+      continue;
+    }
+    const tp = e.type.trim();
+    if (tp.length === 0) continue;
+    if (e.flags?.unique === true) {
+      const nm = e.name?.trim();
+      if (nm !== undefined && nm.length > 0) {
+        uniqNames.add(nm);
+        const set = uniqByBase.get(tp) ?? new Set<string>();
+        set.add(nm);
+        uniqByBase.set(tp, set);
+      }
+    } else {
+      norms.add(tp);
+    }
+  }
+  return { norms, uniqByBase, uniqNames, skippedPlaceholders };
+}
+
+function alignGroupBases(
+  iNorms: ReadonlySet<string>,
+  cNorms: ReadonlySet<string>,
+  baseCandidates: ReadonlyMap<string, ReadonlySet<string>>,
+  rawBaseEnToCn: Map<string, string>,
+): {
+  readonly groupMap: Map<string, string>;
+  readonly anchorAligned: number;
+  readonly derivedAligned: number;
+  readonly ambiguous: number;
+} {
+  const groupMap = new Map<string, string>();
+  let anchorAligned = 0;
+  let derivedAligned = 0;
+  let ambiguous = 0;
+
+  for (const en of iNorms) {
+    const cands = baseCandidates.get(en);
+    if (cands === undefined) continue;
+    const hits = [...cands].filter((c) => cNorms.has(c));
+    if (hits.length === 1 && hits[0] !== undefined) {
+      groupMap.set(en, hits[0]);
+      if (!rawBaseEnToCn.has(en)) {
+        rawBaseEnToCn.set(en, hits[0]);
+        anchorAligned += 1;
+      }
+    } else if (hits.length > 1) {
+      ambiguous += 1;
+    }
+  }
+
+  const recordDerived = (en: string, cn: string): void => {
+    groupMap.set(en, cn);
+    if (!rawBaseEnToCn.has(en)) {
+      rawBaseEnToCn.set(en, cn);
+      derivedAligned += 1;
+    }
+  };
+
+  for (const en of iNorms) {
+    if (groupMap.has(en)) continue;
+    if (en.startsWith("Runeforged ")) {
+      const rootCn = groupMap.get(en.slice("Runeforged ".length));
+      if (rootCn !== undefined && cNorms.has(`符文${rootCn}`)) {
+        recordDerived(en, `符文${rootCn}`);
+      }
+    } else if (en.startsWith("Runemastered ")) {
+      const rootCn = groupMap.get(en.slice("Runemastered ".length));
+      if (rootCn !== undefined && cNorms.has(`符文师匠${rootCn}`)) {
+        recordDerived(en, `符文师匠${rootCn}`);
+      }
+    }
+  }
+  for (const en of iNorms) {
+    if (groupMap.has(en)) continue;
+    const rfCn = groupMap.get(`Runeforged ${en}`);
+    if (rfCn?.startsWith("符文") && cNorms.has(rfCn.slice(2))) {
+      recordDerived(en, rfCn.slice(2));
+      continue;
+    }
+    const rmCn = groupMap.get(`Runemastered ${en}`);
+    if (rmCn?.startsWith("符文师匠") && cNorms.has(rmCn.slice(4))) {
+      recordDerived(en, rmCn.slice(4));
+    }
+  }
+
+  return { groupMap, anchorAligned, derivedAligned, ambiguous };
+}
+
+function alignGroupUniques(
+  iGrp: ParsedGroupItems,
+  cGrp: ParsedGroupItems,
+  resolveAnchoredBase: (enBase: string) => string | undefined,
+  uniqueCandidates: ReadonlyMap<string, ReadonlySet<string>>,
+  rawUniqueEnToCn: Map<string, string>,
+): {
+  readonly anchorAligned: number;
+  readonly singletonAligned: number;
+  readonly eliminationAligned: number;
+  readonly ambiguous: number;
+} {
+  let anchorAligned = 0;
+  let singletonAligned = 0;
+  let eliminationAligned = 0;
+  let ambiguous = 0;
+
+  for (const [enBase, enNames] of iGrp.uniqByBase) {
+    const cnBase = resolveAnchoredBase(enBase);
+    const cnNamesOnBase = cnBase !== undefined ? cGrp.uniqByBase.get(cnBase) : undefined;
+    for (const enU of enNames) {
+      if (rawUniqueEnToCn.has(enU)) continue;
+      const cands = uniqueCandidates.get(enU);
+      if (cands === undefined) continue;
+      const pool = cnNamesOnBase ?? cGrp.uniqNames;
+      const hits = [...cands].filter((c) => pool.has(c));
+      if (hits.length === 1 && hits[0] !== undefined) {
+        rawUniqueEnToCn.set(enU, hits[0]);
+        anchorAligned += 1;
+      } else if (hits.length > 1) {
+        ambiguous += 1;
+      }
+    }
+  }
+
+  for (const [enBase, enNames] of iGrp.uniqByBase) {
+    if (enNames.size !== 1) continue;
+    const enU = [...enNames][0];
+    if (enU === undefined || rawUniqueEnToCn.has(enU)) continue;
+    const cnBase = resolveAnchoredBase(enBase);
+    if (cnBase === undefined) continue;
+    const cnNames = cGrp.uniqByBase.get(cnBase);
+    if (cnNames === undefined || cnNames.size !== 1) continue;
+    const cnU = [...cnNames][0];
+    if (cnU !== undefined && CJK_CHAR_RE.test(cnU)) {
+      rawUniqueEnToCn.set(enU, cnU);
+      singletonAligned += 1;
+    }
+  }
+
+  for (const [enBase, enNames] of iGrp.uniqByBase) {
+    const cnBase = resolveAnchoredBase(enBase);
+    if (cnBase === undefined) continue;
+    const cnNames = cGrp.uniqByBase.get(cnBase);
+    if (cnNames === undefined || cnNames.size !== enNames.size) continue;
+    const matchedCn = new Set<string>();
+    const unmatchedEn: string[] = [];
+    for (const enU of enNames) {
+      const hit = rawUniqueEnToCn.get(enU);
+      if (hit !== undefined && cnNames.has(hit)) matchedCn.add(hit);
+      else unmatchedEn.push(enU);
+    }
+    const unmatchedCn = [...cnNames].filter((c) => !matchedCn.has(c));
+    if (
+      unmatchedEn.length === 1 &&
+      unmatchedCn.length === 1 &&
+      unmatchedEn[0] !== undefined &&
+      unmatchedCn[0] !== undefined &&
+      CJK_CHAR_RE.test(unmatchedCn[0])
+    ) {
+      rawUniqueEnToCn.set(unmatchedEn[0], unmatchedCn[0]);
+      eliminationAligned += 1;
+    }
+  }
+
+  return { anchorAligned, singletonAligned, eliminationAligned, ambiguous };
+}
+
+/**
+ * Aligns official `intl` and `cn` Trade2 `/api/trade2/data/items` entries strictly via
+ * deterministic structural keys and verified anchors — NEVER by positional array-index zipping.
+ */
+export function alignTrade2ItemsCnNames(
+  intlItems: Trade2ItemsInput,
+  cnItems: Trade2ItemsInput,
+  optionsOrKnownBases: KnownAnchorMap | AlignTrade2ItemsOptions = {},
+): ItemsCnAlignmentResult {
+  const opts: AlignTrade2ItemsOptions = isAlignTrade2ItemsOptions(optionsOrKnownBases)
+    ? optionsOrKnownBases
+    : { knownCnBases: optionsOrKnownBases };
+
+  const baseCandidates = buildCandidateSetMap(opts.knownCnBases);
+  const uniqueCandidates = buildCandidateSetMap(opts.knownCnUniques);
+
+  if (opts.staticEnToCn !== undefined) {
+    for (const [en, cn] of opts.staticEnToCn) addCandidate(baseCandidates, en, cn);
+  }
+  for (const tb of TRI_REALM_TABLET_RELIC_DICT.tabletBases) {
+    addCandidate(baseCandidates, tb.canonicalEn, tb.realmNames.cn);
+  }
+  for (const rb of TRI_REALM_TABLET_RELIC_DICT.relicBases) {
+    addCandidate(baseCandidates, rb.canonicalEn, rb.realmNames.cn);
+  }
+  for (const tu of TRI_REALM_TABLET_RELIC_DICT.tabletUniques) {
+    addCandidate(uniqueCandidates, tu.canonicalEn, tu.realmNames.cn);
+  }
+
+  const rawBaseEnToCn = new Map<string, string>();
+  const rawUniqueEnToCn = new Map<string, string>();
+  const cnGroupById = new Map(cnItems.result.map((g) => [g.id, g]));
+  const visitedCnGroups = new Set<string>();
+
+  let intlBaseCount = 0;
+  let cnBaseCount = 0;
+  let anchorBaseAligned = 0;
+  let derivedBaseAligned = 0;
+  let ambiguousBaseCount = 0;
+  let intlUniqueCount = 0;
+  let cnUniqueCount = 0;
+  let anchorUniqueAligned = 0;
+  let singletonUniqueAligned = 0;
+  let eliminationUniqueAligned = 0;
+  let ambiguousUniqueCount = 0;
+  let skippedPlaceholderCount = 0;
+
+  for (const ig of intlItems.result) {
+    const cg = cnGroupById.get(ig.id);
+    if (cg !== undefined) visitedCnGroups.add(cg.id);
+
+    const iGrp = extractGroupItems(ig);
+    const cGrp = extractGroupItems(cg);
+    intlBaseCount += iGrp.norms.size;
+    cnBaseCount += cGrp.norms.size;
+    intlUniqueCount += iGrp.uniqNames.size;
+    cnUniqueCount += cGrp.uniqNames.size;
+    skippedPlaceholderCount += iGrp.skippedPlaceholders + cGrp.skippedPlaceholders;
+    if (cg === undefined) continue;
+
+    const bRes = alignGroupBases(iGrp.norms, cGrp.norms, baseCandidates, rawBaseEnToCn);
+    anchorBaseAligned += bRes.anchorAligned;
+    derivedBaseAligned += bRes.derivedAligned;
+    ambiguousBaseCount += bRes.ambiguous;
+
+    const uRes = alignGroupUniques(
+      iGrp,
+      cGrp,
+      (enBase) => bRes.groupMap.get(enBase) ?? rawBaseEnToCn.get(enBase),
+      uniqueCandidates,
+      rawUniqueEnToCn,
+    );
+    anchorUniqueAligned += uRes.anchorAligned;
+    singletonUniqueAligned += uRes.singletonAligned;
+    eliminationUniqueAligned += uRes.eliminationAligned;
+    ambiguousUniqueCount += uRes.ambiguous;
+  }
+
+  for (const cg of cnItems.result) {
+    if (visitedCnGroups.has(cg.id)) continue;
+    const extra = extractGroupItems(cg);
+    cnBaseCount += extra.norms.size;
+    cnUniqueCount += extra.uniqNames.size;
+    skippedPlaceholderCount += extra.skippedPlaceholders;
+  }
+
+  const baseEnToCn = toSortedMap(rawBaseEnToCn);
+  const uniqueEnToCn = toSortedMap(rawUniqueEnToCn);
+
+  return {
     baseEnToCn,
     uniqueEnToCn,
-    exactGroupAligned,
-    familyAligned,
-    quiverAligned,
-    uniqueAligned,
+    intlBaseCount,
+    cnBaseCount,
+    alignedBaseCount: baseEnToCn.size,
+    anchorBaseAligned,
+    derivedBaseAligned,
+    unmatchedIntlBaseCount: Math.max(0, intlBaseCount - baseEnToCn.size),
+    unmatchedCnBaseCount: Math.max(0, cnBaseCount - baseEnToCn.size),
+    ambiguousBaseCount,
+    intlUniqueCount,
+    cnUniqueCount,
+    alignedUniqueCount: uniqueEnToCn.size,
+    anchorUniqueAligned,
+    singletonUniqueAligned,
+    eliminationUniqueAligned,
+    unmatchedIntlUniqueCount: Math.max(0, intlUniqueCount - uniqueEnToCn.size),
+    unmatchedCnUniqueCount: Math.max(0, cnUniqueCount - uniqueEnToCn.size),
+    ambiguousUniqueCount,
+    skippedPlaceholderCount,
   };
 }
 
@@ -367,23 +562,14 @@ export function alignTrade2InstillsCnNames(
   for (const group of cnStats.result) {
     for (const entry of group.entries) {
       const pipeIdx = entry.id.indexOf("stat_2954116742|");
-      if (pipeIdx < 0) {
-        continue;
-      }
+      if (pipeIdx < 0) continue;
       const idStr = entry.id.slice(pipeIdx + "stat_2954116742|".length);
       const nodeId = Number.parseInt(idStr, 10);
-      if (!Number.isInteger(nodeId) || nodeId < 0) {
-        continue;
-      }
+      if (!Number.isInteger(nodeId) || nodeId < 0) continue;
       const stripped = entry.text.trim().replace(ALLOCATES_PREFIX_RE, "").trim();
-      if (stripped.length === 0 || !CJK_CHAR_RE.test(stripped)) {
-        continue;
-      }
-      if (group.id === "enchant") {
-        enchantByNode.set(nodeId, stripped);
-      } else {
-        explicitByNode.set(nodeId, stripped);
-      }
+      if (stripped.length === 0 || !CJK_CHAR_RE.test(stripped)) continue;
+      if (group.id === "enchant") enchantByNode.set(nodeId, stripped);
+      else explicitByNode.set(nodeId, stripped);
     }
   }
 
@@ -393,9 +579,7 @@ export function alignTrade2InstillsCnNames(
 
   for (const ins of instills) {
     const cn = enchantByNode.get(ins.nodeId) ?? explicitByNode.get(ins.nodeId);
-    if (cn === undefined) {
-      continue;
-    }
+    if (cn === undefined) continue;
     nodeIdToCn.set(ins.nodeId, cn);
     alignedCount += 1;
     const bucket = byZhCn.get(cn) ?? { names: new Set<string>(), nodeIds: [] };

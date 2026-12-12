@@ -15,6 +15,7 @@
     "arch-lint": "tsc -b tools/arch-lint && pnpm --filter @pob4agents/arch-lint run arch-lint",
     "test": "tsc -b && pnpm -r --if-present test",
     "data-pipeline": "tsc -b tools/data-pipeline && pnpm --filter @pob4agents/data-pipeline run check-drift && pnpm --filter @pob4agents/data-pipeline run cookbook:check",
+    "trade2:refresh-cn": "tsc -b tools/data-pipeline && pnpm --filter @pob4agents/data-pipeline run refresh-cn-l10n",
     "cookbook:build": "tsc -b tools/data-pipeline && pnpm --filter @pob4agents/data-pipeline run cookbook:build",
     "cookbook:check": "tsc -b tools/data-pipeline && pnpm --filter @pob4agents/data-pipeline run cookbook:check",
     "patch-notes:check": "node tools/patch-notes/check-pn.mjs",

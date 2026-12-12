@@ -46,11 +46,6 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3981240776",
-          "text": "# 精魂",
-          "type": "explicit"
-        },
-        {
           "id": "explicit.stat_3325883026",
           "text": "生命每秒再生 #",
           "type": "explicit"
@@ -66,6 +61,11 @@
           "type": "explicit"
         },
         {
+          "id": "explicit.stat_2482852589",
+          "text": "能量护盾上限提高 #%",
+          "type": "explicit"
+        },
+        {
           "id": "explicit.stat_587431675",
           "text": "暴击率提高 #%",
           "type": "explicit"
@@ -76,18 +76,8 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_124859000",
-          "text": "闪避值提高 #% (区域)",
-          "type": "explicit"
-        },
-        {
           "id": "explicit.stat_3556824919",
           "text": "暴击伤害加成提高 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_1999113824",
-          "text": "闪避与能量护盾提高 #%",
           "type": "explicit"
         },
         {
@@ -106,11 +96,6 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3033371881",
-          "text": "获得相当于闪避值 #% 的偏转值",
-          "type": "explicit"
-        },
-        {
           "id": "explicit.stat_2144192055",
           "text": "# 点闪避值",
           "type": "explicit"
@@ -118,6 +103,11 @@
         {
           "id": "explicit.stat_2106365538",
           "text": "闪避值提高 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_274716455",
+          "text": "法术暴击伤害加成提高 #%",
           "type": "explicit"
         },
         {
@@ -131,18 +121,8 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_274716455",
-          "text": "法术暴击伤害加成提高 #%",
-          "type": "explicit"
-        },
-        {
           "id": "explicit.stat_2065500219",
           "text": "怪物的效能提高 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_1062208444",
-          "text": "护甲提高 #% (区域)",
           "type": "explicit"
         },
         {
@@ -151,8 +131,8 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_4142653832",
-          "text": "地图上的怪物稀有度提高 #%",
+          "id": "explicit.stat_1379411836",
+          "text": "# 全属性",
           "type": "explicit"
         },
         {
@@ -161,23 +141,8 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_1379411836",
-          "text": "# 全属性",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_57434274",
-          "text": "获得的经验值提高 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_57434274",
-          "text": "地图内的经验值获取提高 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_518292764",
-          "text": "暴击几率 #%",
+          "id": "explicit.stat_4142653832",
+          "text": "地图上的怪物稀有度提高 #%",
           "type": "explicit"
         },
         {
@@ -186,13 +151,13 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3873704640",
-          "text": "地图内魔法怪物数量提高 #%",
+          "id": "explicit.stat_3015669065",
+          "text": "获得等同于#%伤害的额外火焰伤害",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3015669065",
-          "text": "获得相当于伤害 #% 的额外火焰伤害",
+          "id": "explicit.stat_3873704640",
+          "text": "地图内魔法怪物数量提高 #%",
           "type": "explicit"
         },
         {
@@ -201,18 +166,13 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3909654181",
-          "text": "怪物的攻击，施法，移动速度提高 #%",
+          "id": "explicit.stat_770672621",
+          "text": "召唤生物的生命上限提高 #%",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3278136794",
-          "text": "获得相当于伤害 #% 的额外闪电伤害",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2451402625",
-          "text": "护甲与闪避提高 #%",
+          "id": "explicit.stat_2505884597",
+          "text": "获得等同于#%伤害的额外冰霜伤害",
           "type": "explicit"
         },
         {
@@ -221,23 +181,18 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2753083623",
-          "text": "怪物暴击率提高 #%",
-          "type": "explicit"
-        },
-        {
           "id": "explicit.stat_57326096",
           "text": "#% 怪物暴击伤害加成",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_95249895",
-          "text": "怪物生命总增 #%",
+          "id": "explicit.stat_2753083623",
+          "text": "怪物暴击率提高 #%",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2505884597",
-          "text": "获得相当于伤害 #% 的额外冰霜伤害",
+          "id": "explicit.stat_95249895",
+          "text": "怪物生命总增 #%",
           "type": "explicit"
         },
         {
@@ -261,18 +216,8 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_115425161",
-          "text": "怪物的晕眩积蓄提高 #%",
-          "type": "explicit"
-        },
-        {
           "id": "explicit.stat_491450213",
           "text": "召唤生物的暴击率提高 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2506820610",
-          "text": "怪物的击中有 #% 的几率造成流血",
           "type": "explicit"
         },
         {
@@ -281,8 +226,13 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_95221307",
-          "text": "怪物的击中有 #% 的几率造成中毒",
+          "id": "explicit.stat_115425161",
+          "text": "怪物的晕眩积蓄提高 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2506820610",
+          "text": "怪物的击中有 #% 的几率造成流血",
           "type": "explicit"
         },
         {
@@ -291,8 +241,8 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_1054098949",
-          "text": "+#% 怪物的元素抗性",
+          "id": "explicit.stat_1854213750",
+          "text": "召唤生物的暴击伤害加成提高 #%",
           "type": "explicit"
         },
         {
@@ -306,38 +256,8 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3714003708",
-          "text": "攻击伤害的暴击伤害加成 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2881298780",
-          "text": "# - # 物理荆棘伤害",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_1854213750",
-          "text": "召唤生物的暴击伤害加成提高 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_689816330",
-          "text": "区域包含神龛的几率提高 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_689816330",
-          "text": "地图包含神龛的几率提高 #%",
-          "type": "explicit"
-        },
-        {
           "id": "explicit.stat_2887760183",
           "text": "怪物将生命上限的 #% 转化为额外能量护盾上限",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_3877264671",
-          "text": "怪物的元素异常状态应用提高 #%",
           "type": "explicit"
         },
         {
@@ -346,8 +266,8 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_133340941",
-          "text": "区域内有点燃地面",
+          "id": "explicit.stat_124859000",
+          "text": "闪避值提高 #% (区域)",
           "type": "explicit"
         },
         {
@@ -357,7 +277,7 @@
         },
         {
           "id": "explicit.stat_92381065",
-          "text": "怪物造成相当于伤害 #% 的额外火焰伤害",
+          "text": "怪物造成等同于 #% 伤害的额外火焰伤害",
           "type": "explicit"
         },
         {
@@ -376,28 +296,8 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3417711605",
-          "text": "伤害穿透 #% 冰霜抗性",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_211727",
-          "text": "怪物造成相当于伤害 #% 的额外冰霜伤害",
-          "type": "explicit"
-        },
-        {
           "id": "explicit.stat_2200661314",
-          "text": "怪物造成相当于伤害 #% 的额外混沌伤害",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_1879340377",
-          "text": "怪物粉碎护甲，相当于造成物理伤害的 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_809229260",
-          "text": "# 护甲",
+          "text": "怪物造成等同于 #% 伤害的额外混沌伤害",
           "type": "explicit"
         },
         {
@@ -406,13 +306,13 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_55876295",
-          "text": "物理伤害的 #% 转化为生命偷取",
+          "id": "explicit.stat_681332047",
+          "text": "攻击速度提高 #%",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3376488707",
-          "text": "玩家的抗性上限 #%",
+          "id": "explicit.stat_1879340377",
+          "text": "怪物粉碎护甲，相当于造成物理伤害的 #%",
           "type": "explicit"
         },
         {
@@ -421,8 +321,8 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_512071314",
-          "text": "怪物造成相当于伤害 #% 的额外闪电伤害",
+          "id": "explicit.stat_1999113824",
+          "text": "闪避与能量护盾提高 #%",
           "type": "explicit"
         },
         {
@@ -437,12 +337,7 @@
         },
         {
           "id": "explicit.stat_1898978455",
-          "text": "召唤生物的伤害穿透 #% 元素抗性",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_1588049749",
-          "text": "怪物的命中值提高 #%",
+          "text": "怪物伤害穿透 #% 元素抗性",
           "type": "explicit"
         },
         {
@@ -451,8 +346,8 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2843214518",
-          "text": "攻击伤害提高 #%",
+          "id": "explicit.stat_1588049749",
+          "text": "怪物的命中值提高 #%",
           "type": "explicit"
         },
         {
@@ -501,23 +396,13 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_267210597",
-          "text": "区域包含召唤法阵的几率提高 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_267210597",
-          "text": "地图包含召唤法阵的几率提高 #%",
+          "id": "explicit.stat_3033371881",
+          "text": "获得相当于闪避值 #% 的偏转值",
           "type": "explicit"
         },
         {
           "id": "explicit.stat_2029171424",
           "text": "玩家周期性受到衰弱诅咒",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_4188894176",
-          "text": "弓类伤害提高 #%",
           "type": "explicit"
         },
         {
@@ -531,13 +416,23 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3398301358",
-          "text": "获得额外异常状态阈值，相当于能量护盾上限的 #%",
+          "id": "explicit.stat_472520716",
+          "text": "将所受伤害的#%吸纳为魔力",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3714003708",
+          "text": "攻击伤害的暴击伤害加成提高 #%",
           "type": "explicit"
         },
         {
           "id": "explicit.stat_1629357380",
           "text": "玩家周期性受到时空锁链诅咒",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_554690751",
+          "text": "玩家周期性受到元素要害诅咒",
           "type": "explicit"
         },
         {
@@ -552,12 +447,17 @@
         },
         {
           "id": "explicit.stat_3398787959",
-          "text": "获得相当于伤害 #% 的额外混沌伤害",
+          "text": "获得等同于#%伤害的额外混沌伤害",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_554690751",
-          "text": "玩家周期性受到元素要害诅咒",
+          "id": "explicit.stat_1062208444",
+          "text": "护甲提高 #% (区域)",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_1054098949",
+          "text": "+#% 怪物的元素抗性",
           "type": "explicit"
         },
         {
@@ -571,18 +471,18 @@
           "type": "explicit"
         },
         {
+          "id": "explicit.stat_1165163804",
+          "text": "战矛的攻击速度提高 #%",
+          "type": "explicit"
+        },
+        {
           "id": "explicit.stat_3523867985",
           "text": "护甲、闪避和能量护盾提高 #%",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_44972811",
-          "text": "生命再生率提高 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_4236566306",
-          "text": "非凡技能获得的能量提高 #%",
+          "id": "explicit.stat_3278136794",
+          "text": "获得等同于#%伤害的额外闪电伤害",
           "type": "explicit"
         },
         {
@@ -601,16 +501,6 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3668351662",
-          "text": "感电持续时间提高 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_3520418269",
-          "text": "维金残片生成的怪物掉落的维金数量提高 #%",
-          "type": "explicit"
-        },
-        {
           "id": "explicit.stat_1640965354",
           "text": "区域内符文怪物之印的数量提高 #%",
           "type": "explicit"
@@ -621,13 +511,13 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3039133122",
-          "text": "地图内先祖秘藏爆炸范围提高 #%",
+          "id": "explicit.stat_3520418269",
+          "text": "维金残片生成的怪物掉落的维金数量提高 #%",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_1177404658",
-          "text": "全局护甲，闪避与能量护盾提高 #%",
+          "id": "explicit.stat_3039133122",
+          "text": "地图内先祖秘藏爆炸范围提高 #%",
           "type": "explicit"
         },
         {
@@ -636,28 +526,8 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_440490623",
-          "text": "你的暴击造成的伤害性异常状态强度提高 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_588512487",
-          "text": "地图拥有 # 个额外的随机词缀",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_3465791711",
-          "text": "区域内惊悸迷雾怪物的怪物群规模提高 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_3465791711",
-          "text": "地图内惊悸迷雾怪物的怪物群规模提高 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_3824372849",
-          "text": "诅咒持续时间提高 #%",
+          "id": "explicit.stat_1177404658",
+          "text": "全局护甲，闪避与能量护盾提高 #%",
           "type": "explicit"
         },
         {
@@ -671,8 +541,38 @@
           "type": "explicit"
         },
         {
+          "id": "explicit.stat_3465791711",
+          "text": "区域内惊悸迷雾怪物的怪物群规模提高 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3465791711",
+          "text": "地图内惊悸迷雾怪物的怪物群规模提高 #%",
+          "type": "explicit"
+        },
+        {
           "id": "explicit.stat_1004011302",
           "text": "冷却回复速度提高 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_588512487",
+          "text": "地图拥有 # 个额外的随机词缀",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_518292764",
+          "text": "暴击几率 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3544800472",
+          "text": "元素异常状态阈值提高 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2451402625",
+          "text": "护甲与闪避提高 #%",
           "type": "explicit"
         },
         {
@@ -686,18 +586,8 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3544800472",
-          "text": "元素异常状态阈值提高 #%",
-          "type": "explicit"
-        },
-        {
           "id": "explicit.stat_2353576063",
           "text": "诅咒强度提高 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2456523742",
-          "text": "战矛的暴击伤害加成提高 #%",
           "type": "explicit"
         },
         {
@@ -711,11 +601,6 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3762913035",
-          "text": "地图中的不稳定裂隙在稳定时会生成一个额外的稀有怪物",
-          "type": "explicit"
-        },
-        {
           "id": "explicit.stat_1352729973",
           "text": "区域有盗贼流放者的几率提高 #%",
           "type": "explicit"
@@ -723,6 +608,11 @@
         {
           "id": "explicit.stat_1352729973",
           "text": "地图有盗贼流放者的几率提高 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3762913035",
+          "text": "地图中的不稳定裂隙在稳定时会生成一个额外的稀有怪物",
           "type": "explicit"
         },
         {
@@ -746,28 +636,8 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3240183538",
-          "text": "区域内有一个额外的保险箱",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_3240183538",
-          "text": "地图包含 # 个额外的保险箱",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_378817135",
-          "text": "#% 火焰与混沌抗性",
-          "type": "explicit"
-        },
-        {
           "id": "explicit.stat_3371085671",
-          "text": "传奇怪物额外具有 # 个词缀",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_821241191",
-          "text": "药剂的生命回复提高 #%",
+          "text": "传奇怪物额外具有 # 个稀有词缀",
           "type": "explicit"
         },
         {
@@ -781,28 +651,13 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_4219853180",
-          "text": "区域内的驱灵祭坛恩典为预兆的几率提高 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_4219853180",
-          "text": "地图内驱灵恩典为预兆的几率提高 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_1468737867",
-          "text": "该区域包含一个额外的神龛",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_1468737867",
-          "text": "地图包含一个额外的神龛",
-          "type": "explicit"
-        },
-        {
           "id": "explicit.stat_3393628375",
           "text": "#% 冰霜与混沌抗性",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_1998951374",
+          "text": "在场的友军的攻击速度提高 #%",
           "type": "explicit"
         },
         {
@@ -811,18 +666,18 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_1366840608",
-          "text": "充能次数提高 #%",
+          "id": "explicit.stat_2480498143",
+          "text": "技能的魔力消耗的 #% 转化为生命消耗",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2739148464",
-          "text": "穿戴对人物属性无需求",
+          "id": "explicit.stat_1250712710",
+          "text": "在场的友军的暴击几率提高 #%",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3057012405",
-          "text": "在场的友军的暴击伤害加成提高 #%",
+          "id": "explicit.stat_4147897060",
+          "text": "格挡几率提高 #%",
           "type": "explicit"
         },
         {
@@ -833,16 +688,6 @@
         {
           "id": "explicit.stat_551040294",
           "text": "地图内的惊悸迷雾生成的破溃之镜数量提高 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_1250712710",
-          "text": "在场的友军的暴击几率提高 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_1574590649",
-          "text": "在场的友军附加 # - # 攻击物理伤害",
           "type": "explicit"
         },
         {
@@ -861,8 +706,18 @@
           "type": "explicit"
         },
         {
+          "id": "explicit.stat_3417711605",
+          "text": "伤害穿透 #% 冰霜抗性",
+          "type": "explicit"
+        },
+        {
           "id": "explicit.stat_4255069232",
           "text": "地图首领掉落的物品稀有度提高 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3196823591",
+          "text": "获得的充能提高 #%",
           "type": "explicit"
         },
         {
@@ -871,33 +726,13 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_4095671657",
-          "text": "#% 火焰抗性上限",
-          "type": "explicit"
-        },
-        {
           "id": "explicit.stat_2653955271",
           "text": "伤害穿透 #% 火焰抗性",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2778285247",
-          "text": "地图中虫巢之血的掉落数量提高 #%",
-          "type": "explicit"
-        },
-        {
           "id": "explicit.stat_2222186378",
           "text": "药剂的魔力回复提高 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_3226351972",
-          "text": "区域内的惊悸迷雾在消散前额外持续 # 秒",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_3226351972",
-          "text": "地图内的惊悸迷雾在消散前额外持续 # 秒",
           "type": "explicit"
         },
         {
@@ -911,6 +746,21 @@
           "type": "explicit"
         },
         {
+          "id": "explicit.stat_2778285247",
+          "text": "地图中虫巢之血的掉落数量提高 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3226351972",
+          "text": "区域内的惊悸迷雾在消散前额外持续 # 秒",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3226351972",
+          "text": "地图内的惊悸迷雾在消散前额外持续 # 秒",
+          "type": "explicit"
+        },
+        {
           "id": "explicit.stat_1345835998",
           "text": "区域内在驱灵祭坛延时恩典消耗的贡品提高 #%",
           "type": "explicit"
@@ -918,6 +768,11 @@
         {
           "id": "explicit.stat_1345835998",
           "text": "地图内在驱灵祭坛延时恩典消耗的贡品提高 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_565784293",
+          "text": "击退距离提高 #%",
           "type": "explicit"
         },
         {
@@ -931,23 +786,23 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_28208665",
-          "text": "区域内的驱灵祭坛上延时的恩典重现速度加快 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_28208665",
-          "text": "地图内驱灵祭坛上延时的恩典重现速度加快 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2523933828",
-          "text": "已装备盾牌获得的护甲，闪避与能量护盾提高 #%",
-          "type": "explicit"
-        },
-        {
           "id": "explicit.stat_586037801",
           "text": "渎灵词缀强度提高 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_57434274",
+          "text": "获得的经验值提高 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_57434274",
+          "text": "地图内的经验值获取提高 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3787436548",
+          "text": "史实",
           "type": "explicit"
         },
         {
@@ -956,8 +811,8 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_4104094246",
-          "text": "地图中的不稳定裂隙在计时器填满后，会额外延迟一秒塌缩",
+          "id": "explicit.stat_809229260",
+          "text": "# 护甲",
           "type": "explicit"
         },
         {
@@ -976,28 +831,18 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_1183698646",
-          "text": "地图内的先祖秘藏额外包含 1 个被坚冰包裹的首领",
-          "type": "explicit"
-        },
-        {
           "id": "explicit.stat_472809816",
           "text": "地图中孕育赠礼的掉落数量提高 #%",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2734787892",
-          "text": "地图中的裂隙巢穴拥有一个额外的裂隙虫群怪物波次",
+          "id": "explicit.stat_3918757604",
+          "text": "受到偏转命中伤害的 #% 在你承受之前，由你的可承伤伙伴的生命承受",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3979184174",
-          "text": "区域内的驱灵祭坛再生怪物为稀有怪物的几率提高 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_3979184174",
-          "text": "地图内的驱灵祭坛再生怪物为稀有怪物的几率提高 #%",
+          "id": "explicit.stat_1183698646",
+          "text": "地图内的先祖秘藏额外包含 1 个被坚冰包裹的首领",
           "type": "explicit"
         },
         {
@@ -1026,28 +871,18 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_693180608",
-          "text": "当你的伙伴在场时，伤害提高 #%",
-          "type": "explicit"
-        },
-        {
           "id": "explicit.stat_1978899297",
           "text": "#% 元素抗性上限",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3837707023",
-          "text": "召唤生物有 #% 混沌抗性",
+          "id": "explicit.stat_1631928082",
+          "text": "召唤生物伤害提高或降低，将同样作用于自身",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_1158842087",
-          "text": "获得相当于元素伤害 #% 的额外冰霜伤害",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_4139681126",
-          "text": "敏捷提高 #%",
+          "id": "explicit.stat_1104825894",
+          "text": "诅咒激活速度加快 #%",
           "type": "explicit"
         },
         {
@@ -1061,18 +896,13 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_1104825894",
-          "text": "诅咒激活速度加快 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_3509362078",
-          "text": "来自你身体护甲的闪避值提高 #%",
-          "type": "explicit"
-        },
-        {
           "id": "explicit.stat_2433436306",
           "text": "地图中的不稳定裂隙包含薛斯的元帅弗伦的几率提高 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2301718443",
+          "text": "对护甲完全破损的敌人造成的伤害提高 #%",
           "type": "explicit"
         },
         {
@@ -1082,27 +912,17 @@
         },
         {
           "id": "explicit.stat_1083387327",
-          "text": "地图内符文怪物掉落的先祖秘藏日志数量提高 #%",
+          "text": "地图内的符文怪物掉落的先祖秘藏日志数量提高 #%",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2593651571",
-          "text": "每个镶嵌的插槽使所有元素抗性 +#%",
+          "id": "explicit.stat_3473929743",
+          "text": "定身积蓄值提高 #%",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2301718443",
-          "text": "对护甲完全破损的敌人造成的伤害提高 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_3249412463",
-          "text": "召唤生物的打击造成近战溅射伤害",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_1451444093",
-          "text": "双重分叉造成暴击",
+          "id": "explicit.stat_3891355829|1",
+          "text": "将范围升级为中型",
           "type": "explicit"
         },
         {
@@ -1136,13 +956,23 @@
           "type": "explicit"
         },
         {
+          "id": "explicit.stat_1123023256",
+          "text": "每个镶嵌的插槽使混沌抗性 #%",
+          "type": "explicit"
+        },
+        {
           "id": "explicit.stat_3482326075",
           "text": "残片收集距离延长 #%",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_1123023256",
-          "text": "每个镶嵌的插槽使混沌抗性 #%",
+          "id": "explicit.stat_4258251165",
+          "text": "在场的友军获得等同于#%伤害的额外混沌伤害",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_44972811",
+          "text": "生命再生率提高 #%",
           "type": "explicit"
         },
         {
@@ -1156,28 +986,28 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_4258251165",
-          "text": "在场的友军获得相当于伤害 #% 的额外混沌伤害",
-          "type": "explicit"
-        },
-        {
           "id": "explicit.stat_3871299443",
           "text": "地图内的维金残片有 +#% 的几率添加一个额外的符文词缀",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_1776411443",
-          "text": "粉碎的护甲提高 #%",
+          "id": "explicit.stat_821241191",
+          "text": "药剂的生命回复提高 #%",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_1457896329",
-          "text": "地图首领掉落的引路石数量提高 #%",
+          "id": "explicit.stat_3909654181",
+          "text": "怪物的攻击，施法，移动速度提高 #%",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_933768533",
-          "text": "每个镶嵌的插槽全局护甲，闪避与能量护盾提高 #%",
+          "id": "explicit.stat_378817135",
+          "text": "#% 火焰与混沌抗性",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3855016469",
+          "text": "对你的击中的暴击伤害加成降低 #%",
           "type": "explicit"
         },
         {
@@ -1192,27 +1022,12 @@
         },
         {
           "id": "explicit.stat_1224838456",
-          "text": "在场的敌人获得相当于伤害 #% 的额外混沌伤害",
+          "text": "在场的敌人获得等同于#%伤害的额外混沌伤害",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_4256531808",
-          "text": "区域内的深渊巨坑有双倍几率有奖励",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_4256531808",
-          "text": "地图中的深渊巨坑有双倍几率有奖励",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_3855016469",
-          "text": "对你的击中的暴击伤害加成降低 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2789248444",
-          "text": "地图中的深渊怪物带有深渊词缀的几率提高 #%",
+          "id": "explicit.stat_95221307",
+          "text": "怪物的击中有 #% 的几率造成中毒",
           "type": "explicit"
         },
         {
@@ -1226,28 +1041,23 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_4287671144",
-          "text": "基础生命再生的 #% 对在场的友军生效",
+          "id": "explicit.stat_440490623",
+          "text": "你的暴击造成的伤害性异常状态强度提高 #%",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2626360934",
-          "text": "可被元素地面效果加持的风系技能视作\n被冰缓地面加持",
+          "id": "explicit.stat_689816330",
+          "text": "区域包含神龛的几率提高 #%",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3474271079",
-          "text": "每个镶嵌的插槽使所有属性 #",
+          "id": "explicit.stat_689816330",
+          "text": "地图包含神龛的几率提高 #%",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3240073117",
-          "text": "生命回复率提高 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2676834156",
-          "text": "同时获得 # 防卫",
+          "id": "explicit.stat_2789248444",
+          "text": "地图中的深渊怪物带有深渊词缀的几率提高 #%",
           "type": "explicit"
         },
         {
@@ -1256,23 +1066,13 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_944630113",
-          "text": "深渊生成的怪物数量提高 #%",
+          "id": "explicit.stat_211727",
+          "text": "怪物造成等同于 #% 伤害的额外冰霜伤害",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_944630113",
-          "text": "地图中的深渊生成的怪物数量提高 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_890040946",
-          "text": "地图中的瓦尔灯塔附近的怪物群落规模提高 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2535267021",
-          "text": "与在场的友军分享能量球",
+          "id": "explicit.stat_2456523742",
+          "text": "战矛的暴击伤害加成提高 #%",
           "type": "explicit"
         },
         {
@@ -1281,68 +1081,28 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_170426423",
-          "text": "每 100 生命上限使非吟唱法术的暴击率提高 #%",
+          "id": "explicit.stat_3824372849",
+          "text": "诅咒持续时间延长 #%",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2500154144",
-          "text": "你地图中的驱灵祭坛可以重置恩典的次数变为两倍",
+          "id": "explicit.stat_512071314",
+          "text": "怪物造成等同于 #% 伤害的额外闪电伤害",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_1228222525",
-          "text": "区域内的驱灵祭坛恩典消耗的贡品提高 #%",
+          "id": "explicit.stat_1697951953",
+          "text": "危害伤害提高 #%",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_632698321",
-          "text": "地图中的瓦尔灯塔召唤额外怪物的几率提高 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2359002191",
-          "text": "范围内的核心天赋同时提供 暴击伤害加成提高 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_3625518318",
-          "text": "当召唤生物被击败时，获得秘术增强",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_1710200734",
-          "text": "地图中的深渊掉落渎灵通货的几率提高 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_1459321413",
-          "text": "流血持续时间提高 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_1359775981",
-          "text": "地图中的瓦尔灯塔附近有 #% 的几率出现一个额外怪物群落",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_1256719186",
-          "text": "持续时间提高 #% (药剂)",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_4043376133",
-          "text": "你施加的深渊损耗强度提高 #%",
+          "id": "explicit.stat_3891355829|2",
+          "text": "将范围升级为大型",
           "type": "explicit"
         },
         {
           "id": "explicit.stat_1015576579",
           "text": "装备身体护甲的护甲提高 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_3108672983",
-          "text": "每一种伤害类型只能重置伤害的下限或上限",
           "type": "explicit"
         },
         {
@@ -1356,23 +1116,13 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_1200347828",
-          "text": "低血时使用生命药剂立即回复",
-          "type": "explicit"
-        },
-        {
           "id": "explicit.stat_1839832419",
           "text": "低魔时使用魔力药剂立即回复",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2722831300",
-          "text": "区域内的深渊通往绝望深渊的几率提高 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2722831300",
-          "text": "地图中的深渊通往绝望深渊的几率提高 #%",
+          "id": "explicit.stat_3877264671",
+          "text": "怪物的元素异常状态应用提高 #%",
           "type": "explicit"
         },
         {
@@ -1386,33 +1136,13 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_664606484",
-          "text": "每关闭一个巨坑，深渊怪物的效能提高 #%，最高可达 100%",
-          "type": "explicit"
-        },
-        {
           "id": "explicit.stat_1458461453",
           "text": "地图首领额外具有 # 个词缀",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3653794255",
-          "text": "先祖秘藏有 +#% 的溢出几率包含一个额外的维金残片",
-          "type": "explicit"
-        },
-        {
           "id": "explicit.stat_2760643568",
           "text": "对受到深渊损耗影响的敌人施加异常状态的几率提高 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_332337290",
-          "text": "每个镶嵌的插槽每秒再生 # 生命",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_21824003",
-          "text": "暴击击败敌人时物品稀有度提高 #%",
           "type": "explicit"
         },
         {
@@ -1426,28 +1156,23 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_632761194",
-          "text": "不再获得生命回复，将其回复效果作用于能量护盾",
+          "id": "explicit.stat_332337290",
+          "text": "每个镶嵌的插槽每秒再生 # 生命",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3057012405",
+          "text": "在场的友军的暴击伤害加成提高 #%",
           "type": "explicit"
         },
         {
           "id": "explicit.stat_2173791158",
-          "text": "在场的友军获得相当于伤害 #% 的额外火焰伤害",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2786852525",
-          "text": "在场的敌人根据最低的抗性抵抗元素伤害",
+          "text": "在场的友军获得等同于#%伤害的额外火焰伤害",
           "type": "explicit"
         },
         {
           "id": "explicit.stat_3081479811",
           "text": "在场的友军每秒再生生命上限 #% 的生命",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_3891355829|3",
-          "text": "将范围升级为极大型",
           "type": "explicit"
         },
         {
@@ -1457,17 +1182,7 @@
         },
         {
           "id": "explicit.stat_1327522346",
-          "text": "当移动时，魔力回复速度提高 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_1382805233",
-          "text": "移动时偏转值提高 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2466785537",
-          "text": "范围内的核心天赋同时提供 法术暴击伤害加成提高 #%",
+          "text": "当移动时，魔力再生速度提高 #%",
           "type": "explicit"
         },
         {
@@ -1476,23 +1191,13 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_1094937621",
-          "text": "造成暴击时无视目标的元素抗性",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_4294267596",
-          "text": "不会受到暴击所造成的额外暴击伤害",
+          "id": "explicit.stat_133340941",
+          "text": "区域内有点燃地面",
           "type": "explicit"
         },
         {
           "id": "explicit.stat_1352561456",
-          "text": "范围内的核心天赋同时提供 攻击伤害的暴击伤害加成 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2503377690",
-          "text": "立即回复#% 回复量",
+          "text": "范围内的核心天赋同时提供 攻击伤害的暴击伤害加成提高 #%",
           "type": "explicit"
         },
         {
@@ -1501,28 +1206,13 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_1373860425",
-          "text": "消耗生命的法术造成的法术伤害提高 #%",
+          "id": "explicit.stat_2503377690",
+          "text": "立即回复#% 回复量",
           "type": "explicit"
         },
         {
           "id": "explicit.stat_2637470878",
-          "text": "护甲破损持续时间提高 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_830161081",
-          "text": "符文结界提高 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_3865605585",
-          "text": "范围内的核心天赋同时提供 攻击暴击率提高 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_3407300125",
-          "text": "魔力再生率的增幅与减益也作用于\n能量护盾充能速度",
+          "text": "护甲破损持续时间延长 #%",
           "type": "explicit"
         },
         {
@@ -1531,8 +1221,13 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2833226514",
-          "text": "# 力量需求",
+          "id": "explicit.stat_830161081",
+          "text": "符文结界提高 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_4097102799",
+          "text": "受到你施加的深渊损耗影响的目标陷入缓速状态",
           "type": "explicit"
         },
         {
@@ -1546,26 +1241,6 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_4097102799",
-          "text": "受到你施加的深渊耗散影响的目标陷入缓速状态",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_1580426064",
-          "text": "无法使用生命药剂\n非传奇生命药剂的效果持续生效\n生命药剂的回复效果无法瞬间完成\n你的生命药剂回复效果仅对你自己生效",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_1972661424",
-          "text": "生命药剂回复总增 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_648019518",
-          "text": "使用时会移除魔力，等同于生命回复值的 #%",
-          "type": "explicit"
-        },
-        {
           "id": "explicit.stat_1458880585",
           "text": "若你近期未造成过暴击，无法再生魔力",
           "type": "explicit"
@@ -1576,38 +1251,13 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_775597083",
-          "text": "具有地图首领的区域包含一个额外的阿兹莫里之灵",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_775597083",
-          "text": "地图包含一个额外的阿兹莫里之灵",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2479683456",
-          "text": "召唤生物每秒回复 #% 生命",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2378065031",
-          "text": "诅咒技能的施法速度提高 #%",
-          "type": "explicit"
-        },
-        {
           "id": "explicit.stat_3751072557",
           "text": "诅咒没有激活延迟",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2593644209",
-          "text": "每个暴击球使所有元素抗性 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_826162720",
-          "text": "施放法术时触发灰烬连射技能",
+          "id": "explicit.stat_1972661424",
+          "text": "生命药剂回复总增 #%",
           "type": "explicit"
         },
         {
@@ -1621,58 +1271,18 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2518598473",
-          "text": "每点燃 1 个敌人，则受到 # 火焰伤害",
+          "id": "explicit.stat_775597083",
+          "text": "具有地图首领的区域包含一个额外的阿兹莫里之灵",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_4245256219",
-          "text": "技能宝石对属性无需求",
+          "id": "explicit.stat_775597083",
+          "text": "地图包含一个额外的阿兹莫里之灵",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3963171183",
-          "text": "受到你施加的深渊耗散影响的目标陷入致盲状态",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_1404134612",
-          "text": "你和在场的友军混沌抗性 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_1776968075",
-          "text": "你不具有元素抗性",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_1972391381",
-          "text": "外延抗性词缀增幅提高 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_3550887155",
-          "text": "获得相当于元素伤害 #% 的额外闪电伤害",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_701564564",
-          "text": "获得相当于元素伤害 #% 的额外火焰伤害",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_1679776108",
-          "text": "你施加的深渊损耗具有无限持续时间",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_905072977",
-          "text": "击中造成的物理伤害作用于冰缓强度和冻结积蓄",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2371108370",
-          "text": "若地图之前未受能量辐照，完成地图时改为增加能量辐照",
+          "id": "explicit.stat_4032352472",
+          "text": "范围内的核心天赋同时提供 在场范围提高 #%",
           "type": "explicit"
         },
         {
@@ -1686,53 +1296,53 @@
           "type": "explicit"
         },
         {
+          "id": "explicit.stat_2593644209",
+          "text": "每个暴击球使所有元素抗性 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3418580811|22",
+          "text": "纪念 # 件梅德维德世系值得传唱的事迹\n范围内的天赋被卡古兰抑制",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_1404134612",
+          "text": "你和在场的友军混沌抗性 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3376488707",
+          "text": "玩家的抗性上限 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_4245256219",
+          "text": "技能宝石对属性无需求",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_1679776108",
+          "text": "你施加的深渊损耗具有无限持续时间",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3222482040",
+          "text": "怪物击中时有 #% 的几率偷取暴击球、狂怒球、耐力球",
+          "type": "explicit"
+        },
+        {
           "id": "explicit.stat_4058681894",
           "text": "你没有暴击伤害加成",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_1301765461",
-          "text": "#% 混沌抗性上限",
+          "id": "explicit.stat_40154188",
+          "text": "元素伤害的 #% 转化为火焰伤害",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_999436592",
-          "text": "偷取的溢出生命回复效果作用于能量护盾",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_3893409915",
-          "text": "受到深渊耗散影响的敌人的不可移动积蓄提高 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2257118425",
-          "text": "瓦尔冥约",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2913235441",
-          "text": "当你击败稀有怪物时，获得它的词缀，持续 60 秒",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_1228337241",
-          "text": "获得等同生命上限 #% 的额外能量护盾",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_1272938854",
-          "text": "若你近期没有被击中，闪避值翻倍",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_3613173483",
-          "text": "徒手近战攻击暴击率 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2480151124",
-          "text": "装备对属性无需求",
+          "id": "explicit.stat_905072977",
+          "text": "击中造成的物理伤害作用于冰缓强度和冻结积蓄",
           "type": "explicit"
         },
         {
@@ -1746,48 +1356,58 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2363593824",
-          "text": "吸纳效果的速度提高 #%",
+          "id": "explicit.stat_1301765461",
+          "text": "#% 混沌抗性上限",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_1087787187",
-          "text": "此物品可作为胸甲获得镶嵌物的加成",
+          "id": "explicit.stat_3418580811|23",
+          "text": "纪念 # 件欧罗什世系值得传唱的事迹\n范围内的天赋被卡古兰抑制",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3222482040",
-          "text": "怪物击中时有 #% 的几率偷取暴击球，狂暴球，耐力球",
+          "id": "explicit.stat_999436592",
+          "text": "偷取的溢出生命回复效果作用于能量护盾",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_1070816711",
-          "text": "区域额外包含一个深渊",
+          "id": "explicit.stat_1972391381",
+          "text": "外延抗性词缀增幅提高 #%",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_1070816711",
-          "text": "地图额外包含一个深渊",
+          "id": "explicit.stat_3509362078",
+          "text": "来自你身体护甲的闪避值提高 #%",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_1546604934",
-          "text": "获得 #%的闪避值作为额外护甲",
+          "id": "explicit.stat_3613173483",
+          "text": "徒手近战攻击暴击率 #%",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_4019237939",
-          "text": "获得相当于伤害 #% 的额外物理伤害",
+          "id": "explicit.stat_1272938854",
+          "text": "若你近期没有被击中，闪避值翻倍",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3917429943",
-          "text": "获得导引陨星神龛的效果",
+          "id": "explicit.stat_1228337241",
+          "text": "获得等同生命上限 #% 的额外能量护盾",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3947672598",
-          "text": "生命回复无效",
+          "id": "explicit.stat_4095671657",
+          "text": "#% 火焰抗性上限",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2371108370",
+          "text": "若地图之前未受能量辐照，完成地图时改为增加能量辐照",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2480151124",
+          "text": "装备对属性无需求",
           "type": "explicit"
         },
         {
@@ -1801,13 +1421,18 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_1994296038",
-          "text": "范围内的小型天赋同时提供 闪避值提高 #%",
+          "id": "explicit.stat_4019237939",
+          "text": "获得等同于#%伤害的额外物理伤害",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_1457411584",
-          "text": "每隔 4 秒，恢复中每有 # 点每秒生命回复，为你回复 1 点生命",
+          "id": "explicit.stat_3837707023",
+          "text": "召唤生物有 #% 混沌抗性",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2363593824",
+          "text": "吸纳效果的速度提高 #%",
           "type": "explicit"
         },
         {
@@ -1821,13 +1446,58 @@
           "type": "explicit"
         },
         {
+          "id": "explicit.stat_1457896329",
+          "text": "地图首领掉落的引路石数量提高 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_945774314",
+          "text": "范围内的小型天赋同时提供 弓类伤害提高 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2913235441",
+          "text": "当你击败稀有怪物时，获得它的词缀，持续 60 秒",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_1309819744",
+          "text": "怪物可以发射 # 个额外投射物",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3418580811|21",
+          "text": "纪念 # 件沃拉娜世系值得传唱的事迹\n范围内的天赋被卡古兰抑制",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_1994296038",
+          "text": "范围内的小型天赋同时提供 闪避值提高 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3917429943",
+          "text": "获得导引陨星神龛的效果",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_1087787187",
+          "text": "此物品可作为胸甲获得镶嵌物的加成",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_1776968075",
+          "text": "你不具有元素抗性",
+          "type": "explicit"
+        },
+        {
           "id": "explicit.stat_752930724",
           "text": "装备和技能宝石的属性需求提高 #%",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_854225133",
-          "text": "无法回复生命",
+          "id": "explicit.stat_2971398565",
+          "text": "神圣斗魄",
           "type": "explicit"
         },
         {
@@ -1836,23 +1506,8 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2886108529",
-          "text": "持续伤害无法穿透你的能量护盾",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_4274637468",
-          "text": "每有高于 0% 的 1% 混沌抗性上限，将生命上限的 #% 转化为双倍的护甲",
-          "type": "explicit"
-        },
-        {
           "id": "explicit.stat_2800412928",
           "text": "获得导引风暴神龛的效果",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_3891350097",
-          "text": "使用时回复等于生命药剂回复量的 #% 的魔力",
           "type": "explicit"
         },
         {
@@ -1861,43 +1516,23 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_234657505",
-          "text": "获得导引霜寒神龛的效果",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_83011992",
-          "text": "在场的敌人没有元素抗性",
-          "type": "explicit"
-        },
-        {
           "id": "explicit.stat_2310741722",
           "text": "药剂的生命和魔力回复提高 #%",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_1509533589",
-          "text": "敌人每受到一种你施加的元素异常状态类型影响，\n其受到的伤害提高 #%",
+          "id": "explicit.stat_3891350097",
+          "text": "使用时回复等于生命药剂回复量的 #% 的魔力",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_1896066427",
-          "text": "范围内的小型天赋同时提供 伤害穿透 #% 冰霜抗性",
+          "id": "explicit.stat_267210597",
+          "text": "区域包含召唤法阵的几率提高 #%",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_1367119630",
-          "text": "你的诅咒可以影响无咒的敌人",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_1752419596",
-          "text": "获得相当于护甲 #% 的偏转值",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_3294218801",
-          "text": "地图中的瓦尔灯塔附近出现 # 个额外怪物群落",
+          "id": "explicit.stat_267210597",
+          "text": "地图包含召唤法阵的几率提高 #%",
           "type": "explicit"
         },
         {
@@ -1906,13 +1541,23 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3937291366",
-          "text": "有 #% 的几率为地图增加一个瓦尔灯塔传奇怪物",
+          "id": "explicit.stat_4256531808",
+          "text": "区域内的深渊巨坑有双倍几率有奖励",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_1309819744",
-          "text": "怪物可以发射 # 个额外投射物",
+          "id": "explicit.stat_4256531808",
+          "text": "地图中的深渊巨坑有双倍几率有奖励",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_83011992",
+          "text": "在场的敌人没有元素抗性",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_1367119630",
+          "text": "你的诅咒可以影响无咒的敌人",
           "type": "explicit"
         },
         {
@@ -1926,6 +1571,31 @@
           "type": "explicit"
         },
         {
+          "id": "explicit.stat_2440265466",
+          "text": "包含裂隙的区域有 #% 几率包含三个额外的裂隙",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2440265466",
+          "text": "地图有 #% 的几率包含三个额外的裂隙",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3294218801",
+          "text": "地图中的瓦尔灯塔附近出现 # 个额外怪物群落",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_1776411443",
+          "text": "粉碎的护甲提高 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3937291366",
+          "text": "有 #% 的几率为地图增加一个瓦尔灯塔传奇怪物",
+          "type": "explicit"
+        },
+        {
           "id": "explicit.stat_19819865",
           "text": "击败受到深渊耗散影响的敌人时\n有 #% 的几率复活一名永久性召唤生物",
           "type": "explicit"
@@ -1936,8 +1606,8 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_593241812",
-          "text": "范围内的核心天赋同时提供 召唤生物的暴击伤害加成提高 #%",
+          "id": "explicit.stat_2104359366",
+          "text": "能量护盾上限无法被转化",
           "type": "explicit"
         },
         {
@@ -1946,23 +1616,18 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3891922348",
-          "text": "每支射出的箭都是渐强、裂片、回转、金刚、贪婪或钝击箭矢",
+          "id": "explicit.stat_2359002191",
+          "text": "范围内的核心天赋同时提供 暴击伤害加成提高 #%",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2929867083",
-          "text": "低血时物品稀有度提高 #%",
+          "id": "explicit.stat_593241812",
+          "text": "范围内的核心天赋同时提供 召唤生物的暴击伤害加成提高 #%",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2516303866",
-          "text": "你的暴击伤害加成为 250%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_3998863698",
-          "text": "怪物的冻结积蓄提高 #%",
+          "id": "explicit.stat_3389184522",
+          "text": "暴击的偷取立即生效",
           "type": "explicit"
         },
         {
@@ -1976,8 +1641,18 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2668499289",
-          "text": "受到你施加的深渊耗散影响的目标陷入疲惫状态",
+          "id": "explicit.stat_3998863698",
+          "text": "怪物的冻结积蓄提高 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_1266413530",
+          "text": "范围内的核心天赋同时提供 战矛的攻击速度提高 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2523933828",
+          "text": "已装备盾牌获得的护甲，闪避与能量护盾提高 #%",
           "type": "explicit"
         },
         {
@@ -1986,38 +1661,13 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2440265466",
-          "text": "包含裂隙的区域有 #% 几率包含三个额外的裂隙",
+          "id": "explicit.stat_2668499289",
+          "text": "受到你施加的深渊损耗影响的目标陷入疲惫状态",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2440265466",
-          "text": "地图有 #% 的几率包含三个额外的裂隙",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_1147913864",
-          "text": "效果期间没有符文结界时，每秒损失 #% 的生命",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_3628935286",
-          "text": "范围内的核心天赋同时提供 召唤生物的暴击率提高 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_4100842845",
-          "text": "效果期间来自药剂的魔力回复可溢出魔力上限",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2715190555",
-          "text": "荆棘暴击几率 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2952939159",
-          "text": "击败受到深渊耗散影响的敌人时获得 # 点无常",
+          "id": "explicit.stat_3891922348",
+          "text": "每支射出的箭都是渐强、裂片、回转、金刚、贪婪或钝击箭矢",
           "type": "explicit"
         },
         {
@@ -2026,48 +1676,23 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_740421489",
-          "text": "每有 5% 冰霜抗性，冰晶生命上限提高 #%",
+          "id": "explicit.stat_1060572482",
+          "text": "范围内的小型天赋效果提高 #%",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3175722882",
-          "text": "每次脆弱重生都每秒回复生命上限的 #%",
+          "id": "explicit.stat_2516303866",
+          "text": "你的暴击伤害加成为 250%",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_344174146",
-          "text": "每层脆弱重生使魔力回复速度提高 #%",
+          "id": "explicit.stat_2378065031",
+          "text": "诅咒技能的施法速度提高 #%",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2949096603",
-          "text": "击中造成的火焰伤害作用于感电几率，而非易燃和点燃强度",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2726713579",
-          "text": "范围内的核心天赋同时提供 生命在击败敌人时恢复 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_1261612903",
-          "text": "击中造成的冰霜伤害作用于易燃和点燃强度，而非冰缓强度或冻结积蓄",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_1011772129",
-          "text": "击中造成的闪电伤害作用于冻结积蓄，而非感电几率",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_4149923257",
-          "text": "你施加的深渊耗散同样使目标无法施加元素异常状态",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_774059442",
-          "text": "# 符文结界上限",
+          "id": "explicit.stat_2952939159",
+          "text": "击败受到深渊耗散影响的敌人时获得 # 点无常",
           "type": "explicit"
         },
         {
@@ -2076,13 +1701,28 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_1163615092",
-          "text": "投射物每穿透一次，暴击几率提高 #%",
+          "id": "explicit.stat_4100842845",
+          "text": "效果期间来自药剂的魔力回复可溢出魔力上限",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_4159551976",
-          "text": "你的暴击率不能被重置",
+          "id": "explicit.stat_1011772129",
+          "text": "击中造成的闪电伤害作用于冻结积蓄，而非感电几率",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2949096603",
+          "text": "击中造成的火焰伤害作用于感电几率，而非易燃和点燃强度",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_4149923257",
+          "text": "你施加的深渊损耗同样使目标无法施加元素异常状态",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_774059442",
+          "text": "# 符文结界上限",
           "type": "explicit"
         },
         {
@@ -2091,8 +1731,13 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3027830452",
-          "text": "获得等同魔力上限 #% 的额外能量护盾",
+          "id": "explicit.stat_1163615092",
+          "text": "投射物每穿透一次，暴击几率提高 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_868556494",
+          "text": "范围内的小型天赋同时提供 伤害穿透 #% 的闪电抗性",
           "type": "explicit"
         },
         {
@@ -2106,6 +1751,11 @@
           "type": "explicit"
         },
         {
+          "id": "explicit.stat_1017648537",
+          "text": "击中造成的闪电伤害作用于触电积蓄",
+          "type": "explicit"
+        },
+        {
           "id": "explicit.stat_3040603554",
           "text": "具有地图首领的区域包含一个额外的保险箱",
           "type": "explicit"
@@ -2116,33 +1766,18 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2777675751",
-          "text": "使用魔力药剂时，获得等同于药剂回复量 #% 的防卫，持续 4 秒",
-          "type": "explicit"
-        },
-        {
           "id": "explicit.stat_2101383955",
           "text": "伤害穿透 #% 元素抗性",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_264262054|5",
-          "text": "黄金 继承",
+          "id": "explicit.stat_3544050945",
+          "text": "法术魔力消耗的 #% 转化为生命消耗",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_1986082444",
-          "text": "你施加的深渊耗散同样使目标无法造成暴击",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_1017648537",
-          "text": "击中造成的闪电伤害作用于触电积蓄",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_868556494",
-          "text": "范围内的小型天赋同时提供 伤害穿透 #% 的闪电抗性",
+          "id": "explicit.stat_185580205",
+          "text": "咒符每秒获得 # 次充能",
           "type": "explicit"
         },
         {
@@ -2151,18 +1786,33 @@
           "type": "explicit"
         },
         {
+          "id": "explicit.stat_2739148464",
+          "text": "穿戴对人物属性无需求",
+          "type": "explicit"
+        },
+        {
           "id": "explicit.stat_3225608889",
           "text": "范围内的小型天赋同时提供 召唤生物有 #% 元素抗性",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_302024054",
-          "text": "被点燃时，每秒再生生命上限的 #%",
+          "id": "explicit.stat_632698321",
+          "text": "地图中的瓦尔灯塔召唤额外怪物的几率提高 #%",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2415497478",
-          "text": "被击中时有 #% 的几率避免物理伤害",
+          "id": "explicit.stat_4159551976",
+          "text": "你的暴击率不能被重置",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_720908147",
+          "text": "每 20 敏捷使攻击速度提高 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_1094937621",
+          "text": "造成暴击时无视目标的元素抗性",
           "type": "explicit"
         },
         {
@@ -2176,13 +1826,13 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3389184522",
-          "text": "暴击的偷取立即生效",
+          "id": "explicit.stat_2504358770",
+          "text": "裂隙打开和关闭的速度加快#%",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2915988346",
-          "text": "#% 火焰与冰霜抗性",
+          "id": "explicit.stat_2504358770",
+          "text": "地图内裂隙开合速度加快 #%",
           "type": "explicit"
         },
         {
@@ -2191,8 +1841,8 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_1291285202",
-          "text": "中毒时受到的所有击中伤害作用于你受到的冰缓强度",
+          "id": "explicit.stat_2567751411",
+          "text": "战吼技能的效果范围提高 #%",
           "type": "explicit"
         },
         {
@@ -2206,33 +1856,8 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2918129907",
-          "text": "当你的图腾被击败时对你施加一个随机诅咒，无视诅咒上限",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2511217560",
-          "text": "晕眩回复提高 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_3160511599",
-          "text": "地图也视为草原地图",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_3058238353",
-          "text": "暴击造成穿刺",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_864099561",
-          "text": "地图也视为森林地图",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_3414998042",
-          "text": "暴击无法提取穿刺",
+          "id": "explicit.stat_2915988346",
+          "text": "#% 火焰与冰霜抗性",
           "type": "explicit"
         },
         {
@@ -2246,28 +1871,43 @@
           "type": "explicit"
         },
         {
+          "id": "explicit.stat_429867172",
+          "text": "# 召唤图腾数量上限",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3160511599",
+          "text": "地图也视为草原地图",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_170426423",
+          "text": "每 100 点生命上限使非吟唱技能的法术暴击率提高 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_264262054|5",
+          "text": "黄金 继承",
+          "type": "explicit"
+        },
+        {
           "id": "explicit.stat_3161573445",
           "text": "生命在你过去 10 秒内使用过生命药剂的情况下每秒再生 #%",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2504358770",
-          "text": "裂隙打开和关闭的速度加快#%",
+          "id": "explicit.stat_1451444093",
+          "text": "双重分叉造成暴击",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2504358770",
-          "text": "地图内裂隙开合速度加快 #%",
+          "id": "explicit.stat_2466785537",
+          "text": "范围内的核心天赋同时提供 法术暴击伤害加成提高 #%",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_139889694",
-          "text": "范围内的小型天赋同时提供 火焰伤害提高 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_842299438",
-          "text": "若你近期内装填过弹药则获得\n战弩攻击有 #% 几率不消耗弹药",
+          "id": "explicit.stat_4043376133",
+          "text": "你施加的深渊损耗强度提高 #%",
           "type": "explicit"
         },
         {
@@ -2276,33 +1916,8 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3972229254",
-          "text": "#% 的护甲同样作用于混沌伤害",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_4164870816",
-          "text": "每个暴击球使暴击伤害加成提高 #%",
-          "type": "explicit"
-        },
-        {
           "id": "explicit.stat_3308030688",
           "text": "静止时魔力回复速度提高 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_1040569494",
-          "text": "若你近期使用过闪避翻滚，闪避值提高 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_3517228691",
-          "text": "地图也视为沙漠地图",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_3605834869",
-          "text": "技能获得相当于魔力消耗 #% 的额外生命消耗",
           "type": "explicit"
         },
         {
@@ -2311,13 +1926,38 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_335885735",
-          "text": "承受深渊领主的印记",
+          "id": "explicit.stat_4164870816",
+          "text": "每个暴击球使暴击伤害加成提高 #%",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_704919631",
-          "text": "暴击时触发雷光霹雳技能",
+          "id": "explicit.stat_864099561",
+          "text": "地图也视为森林地图",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_1040569494",
+          "text": "若你近期使用过闪避翻滚，闪避值提高 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3605834869",
+          "text": "技能获得相当于魔力消耗 #% 的额外生命消耗",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_21824003",
+          "text": "暴击击败敌人时物品稀有度提高 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3972229254",
+          "text": "#% 的护甲同样作用于混沌伤害",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_335885735",
+          "text": "承受深渊领主的印记",
           "type": "explicit"
         },
         {
@@ -2331,23 +1971,13 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_1289045485",
-          "text": "暴击忽略敌方怪物的闪电抗性",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_805298720",
-          "text": "所有诅咒技能等级 #",
-          "type": "explicit"
-        },
-        {
           "id": "explicit.stat_1526933524",
           "text": "立即回复",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_446027070",
-          "text": "当你造成暴击时有 #% 的几率获得秘术增强",
+          "id": "explicit.stat_2593651571",
+          "text": "每个镶嵌的插槽使所有元素抗性 +#%",
           "type": "explicit"
         },
         {
@@ -2361,13 +1991,18 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_65133983",
-          "text": "移动时留下感电地面，持续 8 秒",
+          "id": "explicit.stat_704919631",
+          "text": "暴击时触发雷光霹雳技能",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3942946753",
-          "text": "低血时每秒回复 #% 生命",
+          "id": "explicit.stat_1289045485",
+          "text": "暴击忽略敌方怪物的闪电抗性",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_805298720",
+          "text": "所有诅咒技能等级 #",
           "type": "explicit"
         },
         {
@@ -2376,28 +2011,8 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3276224428",
-          "text": "回复效果在低魔下使用时总增 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_1004468512",
-          "text": "承受的物理伤害有 #% 视为火焰伤害",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2356156926",
-          "text": "移动时留下点燃地面，持续 8 秒并造成点燃，视作造成你的生命上限的 #% 的火焰伤害",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2333085568",
-          "text": "每级使全属性 #",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_78985352",
-          "text": "击中有 #% 的几率威吓敌人 4 秒",
+          "id": "explicit.stat_3517228691",
+          "text": "地图也视为沙漠地图",
           "type": "explicit"
         },
         {
@@ -2406,28 +2021,38 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_4012215578",
-          "text": "击中造成的所有伤害作用于中毒强度",
+          "id": "explicit.stat_3276224428",
+          "text": "回复效果在低魔下使用时总增 #%",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2051332707",
-          "text": "击败受到深渊耗散影响的敌人时\n获得的药剂充能提高 #%",
+          "id": "explicit.stat_3942946753",
+          "text": "低血时每秒回复 #% 生命",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_39209842",
-          "text": "使用时造成持续 4 秒的燃烧地面，地面点燃敌人时造成等同你生命上限 #% 的火焰伤害",
+          "id": "explicit.stat_1200347828",
+          "text": "低血时使用生命药剂立即回复",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_4007482102",
-          "text": "不能使用胸甲",
+          "id": "explicit.stat_3240183538",
+          "text": "区域内有一个额外的保险箱",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_1488650448",
-          "text": "异常状态阈值 #",
+          "id": "explicit.stat_3240183538",
+          "text": "地图包含 # 个额外的保险箱",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2356156926",
+          "text": "移动时留下点燃地面，持续 8 秒并造成点燃，视作造成你的生命上限的 #% 的火焰伤害",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_65133983",
+          "text": "移动时留下感电地面，持续 8 秒",
           "type": "explicit"
         },
         {
@@ -2436,38 +2061,18 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_1940774881",
-          "text": "有 #% 的几率从地图中的瓦尔灯塔获得一个额外的水晶",
-          "type": "explicit"
-        },
-        {
           "id": "explicit.stat_2438634449",
           "text": "攻击暴击有 #% 的几率使目标身上的流血效果变为恶性",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2895144208",
-          "text": "暴击造成瘫痪",
+          "id": "explicit.stat_1468737867",
+          "text": "该区域包含一个额外的神龛",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_885925163",
-          "text": "当你变形成动物形态时，从在场的每\n敌人处随机复制一个词缀\n该类词缀在 # 秒后或在你再次变形时消失",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_1955786041",
-          "text": "具有 # - # 物理伤害，且每有一层首领破相，# 到 # 伤害",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_62849030",
-          "text": "暴击时使敌人中毒",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_1291132817",
-          "text": "每点力量使护甲 +1",
+          "id": "explicit.stat_1468737867",
+          "text": "地图包含一个额外的神龛",
           "type": "explicit"
         },
         {
@@ -2476,28 +2081,48 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3134931479",
-          "text": "你施加的深渊耗散同样使目标有 10% 的几率在死亡时爆炸，造成相当于生命值十分之一的物理伤害",
-          "type": "explicit"
-        },
-        {
           "id": "explicit.stat_2416869319",
           "text": "给召唤生物提供 #% 生命恢复效果",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_120737942",
-          "text": "区域中的驱灵祭坛可以额外重置恩典一次",
+          "id": "explicit.stat_1291132817",
+          "text": "每点力量使护甲 +1",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_120737942",
-          "text": "地图内的驱灵祭坛可以额外重置恩典一次",
+          "id": "explicit.stat_3134931479",
+          "text": "你施加的深渊耗散同样使目标有 10% 的几率在死亡时爆炸，造成相当于生命值十分之一的物理伤害",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_451403019",
-          "text": "除药剂外的生命回复无法将生命回复至低血以上",
+          "id": "explicit.stat_1955786041",
+          "text": "具有 # - # 物理伤害，且每有一层首领破相，# 到 # 伤害",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3474271079",
+          "text": "每个镶嵌的插槽使所有属性 #",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_885925163",
+          "text": "当你变形成动物形态时，从在场的每\n敌人处随机复制一个词缀\n该类词缀在 # 秒后或在你再次变形时消失",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2333085568",
+          "text": "每级使全属性 #",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3240073117",
+          "text": "生命回复率提高 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3409275777",
+          "text": "范围内的小型天赋同时提供 元素异常状态阈值提高 #%",
           "type": "explicit"
         },
         {
@@ -2506,43 +2131,18 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3336230913",
-          "text": "# 符文结界上限",
+          "id": "explicit.stat_3407300125",
+          "text": "魔力再生率的增幅与减益也作用于\n能量护盾充能速度",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_1088082880",
-          "text": "消耗生命的法术获得 #% 的额外物理伤害",
+          "id": "explicit.stat_944630113",
+          "text": "深渊生成的怪物数量提高 #%",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3849649145",
-          "text": "使用时产生奉献地面",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_315717203",
-          "text": "你收集生成的残片影响你在场范围的友军",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_1350127730",
-          "text": "残片技能的保留效能提高 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_836936635",
-          "text": "生命每秒再生 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_3550545679",
-          "text": "攻击消耗一个耐力球以造成暴击",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_1952324525",
-          "text": "所有攻击视作强化攻击",
+          "id": "explicit.stat_944630113",
+          "text": "地图中的深渊生成的怪物数量提高 #%",
           "type": "explicit"
         },
         {
@@ -2556,53 +2156,23 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3409275777",
-          "text": "范围内的小型天赋同时提供 元素异常状态阈值提高 #%",
+          "id": "explicit.stat_3336230913",
+          "text": "# 符文结界上限",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_746505085",
-          "text": "映射另一枚戒指",
+          "id": "explicit.stat_315717203",
+          "text": "你收集生成的残片影响你在场范围的友军",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_939832726",
-          "text": "每消耗一个耐力球，回复 #% 生命",
+          "id": "explicit.stat_836936635",
+          "text": "生命每秒再生 #%",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2482970488",
-          "text": "若你在场范围内有一个被诅咒的敌人，则每秒获得 1 个暗言",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2586152168",
-          "text": "执政官间隔期的消减速度加快 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_986616727",
-          "text": "被诅咒的敌人被击败时，你施加的诅咒传播给 3 米内的敌人",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2695354435",
-          "text": "低血时闪避值上限提高 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_4092130601",
-          "text": "范围内的核心天赋同时提供 你的暴击造成的伤害性异常状态强度提高 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2104138899",
-          "text": "招架施加 # 层暴击弱点",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_1602294220",
-          "text": "范围内的小型天赋同时提供 战吼速度提高 #%",
+          "id": "explicit.stat_3550545679",
+          "text": "若可能，还未消耗耐力球的伤害性攻击消耗一个耐力球，且造成暴击击中",
           "type": "explicit"
         },
         {
@@ -2611,13 +2181,78 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3451259830",
-          "text": "击败受到深渊耗散影响的敌人时\n有 #% 的几率获得猛攻，持续 3 秒",
+          "id": "explicit.stat_120737942",
+          "text": "区域中的驱灵祭坛可以额外重置恩典一次",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_38301299",
-          "text": "低血时 #% 火焰抗性",
+          "id": "explicit.stat_120737942",
+          "text": "地图内的驱灵祭坛可以额外重置恩典一次",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3258071686",
+          "text": "攻击附加闪电伤害上限，数值相当于魔力上限的 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2695354435",
+          "text": "低血时全局闪避值提高 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2104138899",
+          "text": "招架施加 # 层暴击弱点",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_1158842087",
+          "text": "获得相当于元素伤害 #% 的额外冰霜伤害",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_321765853",
+          "text": "被击中时承受 # 物理伤害",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_4287671144",
+          "text": "基础生命再生的 #% 对在场的友军生效",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3865605585",
+          "text": "范围内的核心天赋同时提供 攻击暴击率提高 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_632761194",
+          "text": "不再获得生命回复，将其回复效果作用于能量护盾",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_701564564",
+          "text": "获得相当于元素伤害 #% 的额外火焰伤害",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3550887155",
+          "text": "获得相当于元素伤害 #% 的额外闪电伤害",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2482970488",
+          "text": "若你在场范围内有一个被诅咒的敌人，则每秒获得 1 个暗言",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_986616727",
+          "text": "被诅咒的敌人被击败时，你施加的诅咒传播给 3 米内的敌人",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3451259830",
+          "text": "击败受到深渊耗散影响的敌人时\n有 #% 的几率获得猛攻，持续 3 秒",
           "type": "explicit"
         },
         {
@@ -2626,68 +2261,13 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_1793740180",
-          "text": "获得物理荆棘伤害，相当于已装备胸甲上物品护甲的 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_886931978",
-          "text": "恢复效果在低血状态下使用时总增 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_949573361",
-          "text": "此武器粉碎相当于击中伤害 #% 的护甲",
-          "type": "explicit"
-        },
-        {
           "id": "explicit.stat_1466716929",
           "text": "被敌人暴击时获得 # 点怒火",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3278008231",
-          "text": "你用击中击败的护甲完全破损敌人会击碎",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2942704390",
-          "text": "技能的上限 +#",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_3761294489",
-          "text": "此武器击中造成的所有伤害作用于冻结积蓄",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2224050171",
-          "text": "该区域中的裂隙额外包含#个紧握之手",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2224050171",
-          "text": "地图内的裂隙额外包含 # 个紧握之手",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_3350232544",
-          "text": "若你近期未进行闪避翻滚，闪避翻滚距离 # 米",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2002533190",
-          "text": "被包围每秒再生 #% 生命",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_1049080093",
-          "text": "攻击获得相当于伤害 #% 的额外火焰伤害",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_693237939",
-          "text": "范围内的小型天赋同时提供 获得额外异常状态阈值，相当于能量护盾上限的 #%",
+          "id": "explicit.stat_264262054|11",
+          "text": "白银 继承",
           "type": "explicit"
         },
         {
@@ -2696,23 +2276,58 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_1009412152",
-          "text": "击中有 #% 的几率使流血效果变为恶性",
+          "id": "explicit.stat_2479683456",
+          "text": "召唤生物每秒回复 #% 生命",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_1544773869",
-          "text": "榴弹技能的冷却回复速度提高 #%",
+          "id": "explicit.stat_1793740180",
+          "text": "获得物理荆棘伤害，相当于已装备胸甲上物品护甲的 #%",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3709513762",
-          "text": "元素要害技能等级 #",
+          "id": "explicit.stat_1049080093",
+          "text": "攻击获得等同于#%伤害的额外火焰伤害",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_4142786792",
-          "text": "此武器击中造成的所有伤害作用于定身积蓄",
+          "id": "explicit.stat_2224050171",
+          "text": "该区域中的裂隙额外包含 # 个紧握之手",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2224050171",
+          "text": "地图内的裂隙额外包含 # 个紧握之手",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_462424929",
+          "text": "范围内的核心天赋同时提供 你造成的中毒强度提高 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3278008231",
+          "text": "你用击中击败的护甲完全破损敌人会击碎",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_949573361",
+          "text": "此武器粉碎相当于击中伤害 #% 的护甲",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_746505085",
+          "text": "映射另一枚戒指",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_1772929282",
+          "text": "受到你诅咒的敌人 #% 混沌抗性",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_1354656031",
+          "text": "你施加的死亡凋零具有无限持续时间",
           "type": "explicit"
         },
         {
@@ -2726,33 +2341,13 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_1354656031",
-          "text": "你施加的死亡凋零具有无限持续时间",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_1772929282",
-          "text": "受到你诅咒的敌人 #% 混沌抗性",
+          "id": "explicit.stat_1092987622",
+          "text": "受到近战物理伤害的 #% 会反射给攻击者",
           "type": "explicit"
         },
         {
           "id": "explicit.stat_1432756708",
           "text": "范围内的小型天赋同时提供 伤害穿透 #% 火焰抗性",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_1583884108",
-          "text": "地图也视为高山地图",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_1493485657",
-          "text": "法术的冷却恢复率提高 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_1092987622",
-          "text": "受到近战物理伤害的 #% 会反射给攻击者",
           "type": "explicit"
         },
         {
@@ -2762,27 +2357,37 @@
         },
         {
           "id": "explicit.stat_1087108135",
-          "text": "范围内的小型天赋同时提供 诅咒持续时间提高 #%",
+          "text": "范围内的小型天赋同时提供 诅咒持续时间延长 #%",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3881997959",
-          "text": "提高移动速度 25%，每 # 点闪避值额外提高 1%，最高 75%\n其他除冲刺外的移动速度词缀无法生效",
+          "id": "explicit.stat_4142786792",
+          "text": "此武器击中造成的所有伤害作用于定身积蓄",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2614251226",
-          "text": "击中受到深渊耗散影响的敌人时，有 #% 的几率施加死亡凋零",
+          "id": "explicit.stat_1261612903",
+          "text": "击中造成的冰霜伤害作用于易燃和点燃强度，而非冰缓强度或冻结积蓄",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2070837434",
-          "text": "可被元素地面效果加持的风系技能可被多种元素地面效果加持",
+          "id": "explicit.stat_1493485657",
+          "text": "法术的冷却恢复率提高 #%",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_1990472846",
-          "text": "被敌人击中前回复已损失生命的 #%",
+          "id": "explicit.stat_1583884108",
+          "text": "地图也视为高山地图",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3084372306",
+          "text": "被包围时生命再生速度提高 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2107703111",
+          "text": "范围内的小型天赋同时提供 奉献的生命上限提高 #%",
           "type": "explicit"
         },
         {
@@ -2791,18 +2396,28 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2214130968",
-          "text": "对重度晕眩的敌人必定暴击",
-          "type": "explicit"
-        },
-        {
           "id": "explicit.stat_1895238057",
           "text": "被包围时，魔力再生速度提高 #%",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2934385135",
-          "text": "击败受到深渊耗散影响的敌人时获得 # 点怒火",
+          "id": "explicit.stat_3881997959",
+          "text": "提高移动速度 25%，每 # 点闪避值额外提高 1%，最高 75%\n其他除冲刺外的移动速度词缀无法生效",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_1940774881",
+          "text": "有 #% 的几率从地图中的瓦尔灯塔获得一个额外的水晶",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2387539034",
+          "text": "使用该武器击中时穿透 #% 的闪电抗性",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2890792988",
+          "text": "你的击中可以穿透元素抗性，最多降低至 -50%",
           "type": "explicit"
         },
         {
@@ -2816,88 +2431,13 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2387539034",
-          "text": "该武器的攻击穿透 #% 的闪电抗性",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_1133346493",
-          "text": "法术伤害有 #% 的几率使暴击击中伤害幸运",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2890792988",
-          "text": "你的击中可以穿透元素抗性，最多降低 至 -50%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_3084372306",
-          "text": "被包围时生命再生速度提高 #%",
-          "type": "explicit"
-        },
-        {
           "id": "explicit.stat_2920970371",
-          "text": "受到诅咒的持续时间提高 #%",
+          "text": "受到诅咒的持续时间延长 #%",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_195270549",
-          "text": "召唤生物粉碎护甲，相当于造成物理伤害的 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_4255854327",
-          "text": "对受到深渊损耗影响的敌人的命中值提高 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_1888024332",
-          "text": "你可以拥有两个不同类型的伙伴",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_1910039112",
-          "text": "生效期间每过 3 秒，对 3 米内的敌人造成这几秒内消耗魔力的 #% 的混沌伤害",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_3593063598",
-          "text": "除再生外的魔力回复无法回复魔力",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_1153919467",
-          "text": "你在场范围内受到深渊耗散的目标拥有双倍威力值",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_4021234281",
-          "text": "此武器可以同时对一个目标造成的任意数量的中毒",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2879778895",
-          "text": "每 10 秒获得一个随机的非伤害性神龛增益，持续 20 秒",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_30642521",
-          "text": "你能施加 # 个额外诅咒",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_679087890",
-          "text": "当前每有 1% 能量护盾，对击中以总增 #% 的护甲防御",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_3612464552",
-          "text": "你被冻结后在接下来 # 秒不能被冻结",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_4275855121",
-          "text": "你施加的诅咒会反射给你",
+          "id": "explicit.stat_2786852525",
+          "text": "在场的敌人根据最低的抗性抵抗元素伤害",
           "type": "explicit"
         },
         {
@@ -2906,133 +2446,18 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3429148113",
-          "text": "范围内的核心天赋同时提供 已装备盾牌获得的护甲，闪避与能量护盾提高 #%",
+          "id": "explicit.stat_195270549",
+          "text": "召唤生物粉碎护甲，相当于造成物理伤害的 #%",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2890401248",
-          "text": "当你在场时，敌人受到阻滞效果",
+          "id": "explicit.stat_3593063598",
+          "text": "除再生外的魔力回复无法回复魔力",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3450276548",
-          "text": "击中冰缓的敌人时使其致盲",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2230687504",
-          "text": "力量可以满足近战武器和近战技能的其他属性需求",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_3198163869",
-          "text": "渡鸦触碰",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_255840549",
-          "text": "范围内的小型天赋同时提供 危害伤害提高 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2573406169",
-          "text": "投射物对 2 米内的敌人的暴击伤害加成提高 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_3418580811|27",
-          "text": "赞颂以特克罗之名亵渎的 # 个灵魂\n范围内的天赋被深渊抑制\n渎灵会使物品不稳定。",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_88817332",
-          "text": "满血时闪避值提高 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2939415499",
-          "text": "诅咒强度总增 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_3271982291",
-          "text": "地图也视为水域地图",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_1548338404",
-          "text": "目标身上每有一层诅咒，使用法术击中时，获得相当于伤害 #% 的额外物理伤害",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2653175601",
-          "text": "目标身上每有一层诅咒，使用法术击中时，获得相当于伤害 #% 的额外混沌伤害",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_1793470535",
-          "text": "你施加的诅咒无视诅咒上限",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_223138829",
-          "text": "举起时，每 0.25 秒对你前方 3 米内的敌人施加\n元素曝露，持续 4 秒",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2469544361",
-          "text": "敌人身上每有 1% 的冰缓强度，获得相当于 #% 冰霜伤害的额外火焰伤害",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_3830953767",
-          "text": "格挡时有 #% 的几率对敌人附加衰弱诅咒",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_3418580811|25",
-          "text": "赞颂以库勒马克之名亵渎的 # 个灵魂\n范围内的天赋被深渊抑制\n渎灵会使物品不稳定。",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_3418580811|26",
-          "text": "赞颂以古加尔之名亵渎的 # 个灵魂\n范围内的天赋被深渊抑制\n渎灵会使物品不稳定。",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_1550131834",
-          "text": "法术暴击施加 # 层暴击弱点",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_3418580811|28",
-          "text": "赞颂以乌拉曼之名亵渎的 # 个灵魂\n范围内的天赋被深渊抑制\n渎灵会使物品不稳定。",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_1803659985",
-          "text": "护甲，闪避与能量护盾总降 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_50721145",
-          "text": "你的速度不受减速效果影响",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_1042153418",
-          "text": "时空锁链技能等级提高 #",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_1221641885",
-          "text": "火焰伤害也作用于流血强度",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_1602191394",
-          "text": "物品稀有度提高 #%\n你的其他 物品稀有度词缀均不生效",
+          "id": "explicit.stat_3311259821",
+          "text": "效果结束时对你造成当前魔力 #% 的混沌伤害",
           "type": "explicit"
         },
         {
@@ -3046,8 +2471,58 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2439129490",
-          "text": "混沌抗性归零",
+          "id": "explicit.stat_679087890",
+          "text": "当前每有 1% 能量护盾，对击中以总增 #% 的护甲防御",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_4219853180",
+          "text": "区域内的驱灵祭坛恩典为预兆的几率提高 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_4219853180",
+          "text": "地图内驱灵恩典为预兆的几率提高 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_933768533",
+          "text": "每个镶嵌的插槽使全局护甲，闪避与能量护盾提高 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2998305364",
+          "text": "无法造成元素伤害",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3429148113",
+          "text": "范围内的核心天赋同时提供 已装备盾牌获得的护甲，闪避与能量护盾提高 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2573406169",
+          "text": "投射物对 2 米内的敌人的暴击伤害加成提高 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_4275855121",
+          "text": "你施加的诅咒会反射给你",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2929867083",
+          "text": "低血时物品稀有度提高 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_1752419596",
+          "text": "获得相当于护甲 #% 的偏转值",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2879778895",
+          "text": "每 10 秒获得一个随机的非伤害性神龛增益，持续 20 秒",
           "type": "explicit"
         },
         {
@@ -3056,28 +2531,18 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3658708511",
-          "text": "从受到深渊损耗影响的目标偷取生命的 #% 立即生效",
+          "id": "explicit.stat_1896066427",
+          "text": "范围内的小型天赋同时提供 伤害穿透 #% 冰霜抗性",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_720388959",
-          "text": "药剂的生命回复立即生效",
+          "id": "explicit.stat_88817332",
+          "text": "满血时闪避值提高 #%",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_4273473110",
-          "text": "符文结界上限提高 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_4270096386",
-          "text": "击中对你的暴击几率提高 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_1243721142",
-          "text": "若箭矢穿透了一个完全粉碎护甲的目标，则会归返",
+          "id": "explicit.stat_3271982291",
+          "text": "地图也视为水域地图",
           "type": "explicit"
         },
         {
@@ -3086,18 +2551,13 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2531622767",
-          "text": "已装备护甲物品每有 100 点物品护甲值，格挡几率提高 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2635559734",
-          "text": "基础战斗武器攻击时的暴击率为 #%",
-          "type": "explicit"
-        },
-        {
           "id": "explicit.stat_3592067990",
           "text": "区域内有 # 个额外的瘟疫怪物群",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3027830452",
+          "text": "获得等同魔力上限 #% 的额外能量护盾",
           "type": "explicit"
         },
         {
@@ -3106,103 +2566,48 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_1740229525",
-          "text": "该武器的攻击穿透 #% 的冰霜抗性",
+          "id": "explicit.stat_2939415499",
+          "text": "诅咒强度总增 #%",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_261503687",
-          "text": "攻击获得相当于物理伤害 #% 的额外混沌伤害",
+          "id": "explicit.stat_3830953767",
+          "text": "格挡时有 #% 的几率对敌人附加衰弱诅咒",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2315177528",
-          "text": "击中混沌伤害同时作用于触电积蓄",
+          "id": "explicit.stat_3658708511",
+          "text": "从受到深渊损耗影响的目标偷取生命的 #% 立即生效",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2973498992",
-          "text": "击中造成的混沌伤害也会作用于冻结积蓄",
+          "id": "explicit.stat_1793470535",
+          "text": "你施加的诅咒无视诅咒上限",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3755999954",
-          "text": "地图也视为沼泽地图",
+          "id": "explicit.stat_2653175601",
+          "text": "目标身上每有一层诅咒，使用法术击中时，获得等同于#%伤害的额外混沌伤害",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2156230257",
-          "text": "此武器击中造成的所有伤害作用于冰缓强度",
+          "id": "explicit.stat_3418580811|27",
+          "text": "赞颂以特克罗之名亵渎的 # 个灵魂\n范围内的天赋被深渊抑制\n渎灵会使物品不稳定。",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_1834658952",
-          "text": "范围内的小型天赋同时提供 对护甲完全破损的敌人造成的伤害提高 #%",
+          "id": "explicit.stat_1602191394",
+          "text": "物品稀有度提高 #%\n你的其他 物品稀有度词缀均不生效",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3948285912",
-          "text": "衰弱技能等级 #",
+          "id": "explicit.stat_2469544361",
+          "text": "敌人身上每有 1% 的冰缓强度，获得等同于#%冰霜伤害的额外火焰伤害",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_1436812886",
-          "text": "区域内有 # 个额外的艾兹麦怪物群",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_3999959974",
-          "text": "闪电抗性不对承受的闪电伤害生效",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2134207902",
-          "text": "+100% 的护甲同样作用于闪电伤害",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_1546580830",
-          "text": "在场的敌人的闪电抗性与你相同",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2972244965",
-          "text": "你近期每使用法术造成暴击击中，使暴击法术伤害加成提高 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_3181677174",
-          "text": "使用时被蛇之灵附身 # 秒",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_1689473577",
-          "text": "区域内有 # 个额外的飞升怪物群",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_4089835882",
-          "text": "范围内的小型天赋同时提供 粉碎的护甲提高 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_323800555",
-          "text": "法术获得相当于伤害 #% 的额外闪电伤害",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_4181857719",
-          "text": "区域内有 # 个额外的瓦尔怪物群",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_1705072014",
-          "text": "受到的所有击中伤害作用于你受到的冰缓强度",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_825116955",
-          "text": "法术获得相当于伤害 #% 的额外冰霜伤害",
+          "id": "explicit.stat_410952253",
+          "text": "无法拥有能量护盾",
           "type": "explicit"
         },
         {
@@ -3216,58 +2621,118 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_1685559578",
-          "text": "使用时被野猪之灵附身 # 秒",
+          "id": "explicit.stat_1042153418",
+          "text": "时空锁链技能等级提高 #",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2995914769",
-          "text": "每一点怒火还会使护甲提高 #%",
+          "id": "explicit.stat_4104094246",
+          "text": "地图中的不稳定裂隙在计时器填满后，会额外延迟一秒塌缩",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_758893621",
-          "text": "获得额外冰霜伤害， 其数值等同于物理伤害的 #%",
+          "id": "explicit.stat_1803659985",
+          "text": "护甲，闪避与能量护盾总降 #%",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_1217651243",
-          "text": "裂隙范围扩展至最少 # 米\n有裂隙怪物存活时，裂隙将保持开启",
+          "id": "explicit.stat_2202308025",
+          "text": "范围内的小型天赋同时提供 印记技能的施法速度提高 #%",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2678924815",
-          "text": "击中造成的元素伤害作用于易燃，点燃和冰缓强度、冻结积蓄和感电几率",
+          "id": "explicit.stat_3947672598",
+          "text": "生命回复无效",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3418580811|24",
-          "text": "赞颂以阿曼娜姆之名亵渎的 # 个灵魂\n范围内的天赋被深渊抑制\n渎灵会使物品不稳定。",
+          "id": "explicit.stat_4270096386",
+          "text": "击中对你的暴击几率提高 #%",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2261942307",
-          "text": "物品稀有度提高 #%\n你的其他 物品稀有度词缀均不生效",
+          "id": "explicit.stat_1436812886",
+          "text": "区域内有 # 个额外的艾兹麦怪物群",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3422093970",
-          "text": "你拾取的残片有 #% 的几率视作拾取了一个额外残片",
+          "id": "explicit.stat_1221641885",
+          "text": "火焰伤害也作用于流血强度",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3387008487",
-          "text": "以 200% 的护甲防御",
+          "id": "explicit.stat_854225133",
+          "text": "无法回复生命",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3398283493",
-          "text": "该武器的攻击穿透 #% 的火焰抗性",
+          "id": "explicit.stat_3979184174",
+          "text": "区域内的驱灵祭坛再生怪物为稀有怪物的几率提高 #%",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3154256486",
-          "text": "达到或低于魔力上限的 #% 时将你视作低血",
+          "id": "explicit.stat_3979184174",
+          "text": "地图内的驱灵祭坛再生怪物为稀有怪物的几率提高 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_28208665",
+          "text": "区域内的驱灵祭坛上延时的恩典重现速度加快 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_28208665",
+          "text": "地图内驱灵祭坛上延时的恩典重现速度加快 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_4273473110",
+          "text": "符文结界上限提高 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_1291285202",
+          "text": "中毒时受到的所有击中伤害作用于你受到的冰缓强度",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_1740229525",
+          "text": "使用该武器击中时穿透 #% 的冰霜抗性",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_1243721142",
+          "text": "若箭矢穿透了一个完全粉碎护甲的目标，则会归返",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2531622767",
+          "text": "已装备护甲物品每有 100 点物品护甲值，格挡几率提高 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2315177528",
+          "text": "击中混沌伤害同时作用于触电积蓄",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3755999954",
+          "text": "地图也视为沼泽地图",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_1689473577",
+          "text": "区域内有 # 个额外的飞升怪物群",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_4181857719",
+          "text": "区域内有 # 个额外的瓦尔怪物群",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_1697191405",
+          "text": "捷技能的保留效能提高 #%",
           "type": "explicit"
         },
         {
@@ -3281,23 +2746,43 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3893788785",
-          "text": "弓类攻击尽量消耗生命上限药剂充能的 #%，附加相当于药剂生命回复量 #% 的物理伤害",
+          "id": "explicit.stat_3948285912",
+          "text": "衰弱技能等级 #",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3276271783",
-          "text": "每点能量护盾上限每秒再生 # 生命",
+          "id": "explicit.stat_2108821127",
+          "text": "范围内的小型天赋同时提供 图腾伤害提高 #%",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3384885789",
-          "text": "该武器的暴击率为 #%",
+          "id": "explicit.stat_668076381",
+          "text": "重度晕眩满血的敌人",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3814876985",
-          "text": "暴击时有 #% 的几率获得暴击球",
+          "id": "explicit.stat_3999959974",
+          "text": "闪电抗性不对承受的闪电伤害生效",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2511217560",
+          "text": "晕眩回复提高 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2422708892|34497",
+          "text": "凝心者范围内的天赋可以在\n未连结至天赋树的情况下配置",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_1705072014",
+          "text": "受到的所有击中伤害作用于你受到的冰缓强度",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3628935286",
+          "text": "范围内的核心天赋同时提供 召唤生物的暴击率提高 #%",
           "type": "explicit"
         },
         {
@@ -3306,33 +2791,143 @@
           "type": "explicit"
         },
         {
+          "id": "explicit.stat_3387008487",
+          "text": "以 200% 的护甲防御",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_758893621",
+          "text": "获得等同于#%物理伤害的额外冰霜伤害",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_1685559578",
+          "text": "使用时被野猪之灵附身 # 秒",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_62849030",
+          "text": "暴击时使敌人中毒",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_825116955",
+          "text": "法术获得等同于#%伤害的额外冰霜伤害",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_1217651243",
+          "text": "裂隙范围扩展至最少 # 米\n有裂隙怪物存活时，裂隙将保持开启",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_39209842",
+          "text": "使用时造成持续 4 秒的燃烧地面，地面点燃敌人时造成等同你生命上限 #% 的火焰伤害",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2422708892|47759",
+          "text": "灭世之语范围内的天赋可以在\n未连结至天赋树的情况下配置",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2261942307",
+          "text": "物品稀有度提高 #%\n你的其他 物品稀有度词缀均不生效",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3422093970",
+          "text": "你拾取的残片有 #% 的几率视作拾取了一个额外残片",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2422708892|14540",
+          "text": "烈士意志范围内的天赋可以在\n未连结至天赋树的情况下配置",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2422708892|18684",
+          "text": "火之化身范围内的天赋可以在\n未连结至天赋树的情况下配置",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_1710200734",
+          "text": "地图中的深渊掉落渎灵通货的几率提高 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3418580811|24",
+          "text": "赞颂以阿曼娜姆之名亵渎的 # 个灵魂\n范围内的天赋被深渊抑制\n渎灵会使物品不稳定。",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_4092130601",
+          "text": "范围内的核心天赋同时提供 你的暴击造成的伤害性异常状态强度提高 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2002533190",
+          "text": "被包围每秒再生 #% 生命",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2586152168",
+          "text": "执政官间隔期的消减速度加快 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2722831300",
+          "text": "区域内的深渊通往绝望深渊的几率提高 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2722831300",
+          "text": "地图中的深渊通往绝望深渊的几率提高 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_4012215578",
+          "text": "击中造成的所有伤害作用于中毒强度",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3276271783",
+          "text": "每点能量护盾上限每秒再生 # 生命",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3642528642|3",
+          "text": "只影响中小环形范围内的天赋",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2422708892|19288",
+          "text": "斗转星移范围内的天赋可以在\n未连结至天赋树的情况下配置",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3384885789",
+          "text": "该武器的暴击率为 #%",
+          "type": "explicit"
+        },
+        {
           "id": "explicit.stat_3407849389",
           "text": "你受到的诅咒效果降低 #%",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_1321054058",
-          "text": "法术获得相当于伤害 #% 的额外火焰伤害",
+          "id": "explicit.stat_3709513762",
+          "text": "元素要害技能等级 #",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_1797815732",
-          "text": "召唤生物有 #% 的溢出几率发射一个额外投射物",
+          "id": "explicit.stat_2422708892|37484",
+          "text": "原始饥渴范围内的天赋可以在\n未连结至天赋树的情况下配置",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3679696791",
-          "text": "格挡几率上限词缀改为对抗性上限生效",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2278777540",
-          "text": "深渊通向绝望深渊",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_1980802737",
-          "text": "榴弹技能发射 1 个额外投射物",
+          "id": "explicit.stat_2422708892|28492",
+          "text": "霸体范围内的天赋可以在\n未连结至天赋树的情况下配置",
           "type": "explicit"
         },
         {
@@ -3341,8 +2936,23 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_988575597",
-          "text": "能量护盾回复率提高 #%",
+          "id": "explicit.stat_2422708892|25100",
+          "text": "荒漠绿洲范围内的天赋可以在\n未连结至天赋树的情况下配置",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2278777540",
+          "text": "深渊通向绝望深渊",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3814876985",
+          "text": "暴击时有 #% 的几率获得暴击球",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2973498992",
+          "text": "击中造成的混沌伤害也会作用于冻结积蓄",
           "type": "explicit"
         },
         {
@@ -3351,138 +2961,38 @@
           "type": "explicit"
         },
         {
+          "id": "explicit.stat_1488650448",
+          "text": "异常状态阈值 #",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3642528642|7",
+          "text": "只影响极大环形范围内的天赋",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2500154144",
+          "text": "你地图中的驱灵祭坛可以重置恩典的次数变为两倍",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2918129907",
+          "text": "当你的图腾被击败时对你施加一个随机诅咒，无视诅咒上限",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2422708892|32349",
+          "text": "巨人之血范围内的天赋可以在\n未连结至天赋树的情况下配置",
+          "type": "explicit"
+        },
+        {
           "id": "explicit.stat_4157613372",
           "text": "深渊巨坑有 #% 的几率使产生的所有怪物至少为魔法怪物",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3396435291",
-          "text": "若你近期使用过闪避翻滚，魔力消耗效能提高 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_3593401321",
-          "text": "击中有 #% 的几率将敌方怪物的元素抗性视作反转",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_1691403182",
-          "text": "召唤生物的冷却回复率提高 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_3138344128",
-          "text": "效果期间以 200% 的护甲防御",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2975078312",
-          "text": "深渊怪物给予的经验值提高 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_933355817",
-          "text": "你生成奉献时，有 #% 的几率获得亡灵执政官",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2422708892|49547",
-          "text": "创痛信仰范围内的天赋可以在\n未连结至天赋树的情况下配置",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2770044702",
-          "text": "范围内的核心天赋同时提供 诅咒强度提高 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_3492740640",
-          "text": "使用法术击中时获得 1 点符文咒缚，每 0.5 秒只能获得一次\n变形时，损失所有符文咒缚以获得等量的潜能释放",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_555706343",
-          "text": "法术获得 #% 的伤害作为额外混沌伤害",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_1770833858",
-          "text": "区域内惊悸迷雾遭遇战有 #% 几率产生额外奖励",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_1770833858",
-          "text": "受影响的地图内的惊悸迷雾遭遇战有 #% 的几率产生一个额外奖励",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_242161915",
-          "text": "所有元素抗性都按照每个聚光之石 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_3069759106",
-          "text": "效果结束时，获得相当于当前符文结界的防卫，持续 # 秒",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_704409219",
-          "text": "镶嵌的符文效果提高 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_1106321864",
-          "text": "效果期间，每秒回复符文结界上限的 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_3526763442",
-          "text": "过去 15 秒内每使用过一个不同的命令技能，召唤生物造成的伤害提高 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_1000566389",
-          "text": "元素异常状态阈值基于绝对混沌抗性提高",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2147773348",
-          "text": "能量护盾基于绝对冰霜抗性提高",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_713266390",
-          "text": "护甲值随绝对火焰抗性提高",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_419098854",
-          "text": "闪避值基于绝对闪电抗性提高",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_3642528642|4",
-          "text": "只影响中型环形范围内的天赋",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_1286199571",
-          "text": "法术暴击会粉碎护甲，相当于造成物理伤害的 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2149603090",
-          "text": "范围内的核心天赋同时提供 冷却回复速度提高 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_833138896",
-          "text": "范围内的核心天赋同时提供 获得相当于伤害 #% 的额外冰霜伤害",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2422708892|11230",
-          "text": "仪式节律范围内的天赋可以在\n未连结至天赋树的情况下配置",
+          "id": "explicit.stat_3642528642|2",
+          "text": "只影响小型环形范围内的天赋",
           "type": "explicit"
         },
         {
@@ -3496,63 +3006,173 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_852470634",
-          "text": "范围内的核心天赋同时提供 获得相当于伤害 #% 的额外闪电伤害",
+          "id": "explicit.stat_1321054058",
+          "text": "法术获得等同于#%伤害的额外火焰伤害",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2783157569",
-          "text": "范围内的核心天赋同时提供 全局护甲，闪避与能量护盾提高 #%",
+          "id": "explicit.stat_988575597",
+          "text": "能量护盾回复率提高 #%",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_338620903",
-          "text": "范围内的核心天赋同时提供 获得相当于伤害 #% 的额外火焰伤害",
+          "id": "explicit.stat_234657505",
+          "text": "获得导引霜寒神龛的效果",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3666934677",
-          "text": "获得的经验值提高 #%",
+          "id": "explicit.stat_2422708892|55048",
+          "text": "苦痛灵曲范围内的天赋可以在\n未连结至天赋树的情况下配置",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_1586136369",
-          "text": "奔跑时闪避值提高 #%",
+          "id": "explicit.stat_2975078312",
+          "text": "深渊怪物给予的经验值提高 #%",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_1261076060",
-          "text": "任意生命药剂生效期间，生命回复速度提高 #%",
+          "id": "explicit.stat_3642528642|1",
+          "text": "只影响极小环形范围内的天赋",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_504915064",
-          "text": "范围内的核心天赋同时提供 护甲破损持续时间提高 #%",
+          "id": "explicit.stat_2770044702",
+          "text": "范围内的核心天赋同时提供 诅咒强度提高 #%",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_1756380435",
-          "text": "范围内的小型天赋同时提供 召唤生物有 #% 混沌抗性",
+          "id": "explicit.stat_3593401321",
+          "text": "击中有 #% 的几率将敌方怪物的元素抗性视作反转",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3399401168",
-          "text": "火焰法术暴击率提高 #%",
+          "id": "explicit.stat_2422708892|52",
+          "text": "狂热誓言范围内的天赋可以在\n未连结至天赋树的情况下配置",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3507701584",
-          "text": "脆弱技能等级 #",
+          "id": "explicit.stat_2715190555",
+          "text": "荆棘暴击几率 #%",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2422708892|33369",
-          "text": "瓦尔契约范围内的天赋可以在\n未连结至天赋树的情况下配置",
+          "id": "explicit.stat_1688294122",
+          "text": "可以从圣堂武僧的起点配置天赋技能",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_1484500028",
-          "text": "攻击获得相当于伤害 #% 的额外冰霜伤害",
+          "id": "explicit.stat_2895144208",
+          "text": "暴击造成瘫痪",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2422708892|9085",
+          "text": "猩红强袭范围内的天赋可以在\n未连结至天赋树的情况下配置",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_261503687",
+          "text": "攻击获得等同于#%物理伤害的额外混沌伤害",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_535217483",
+          "text": "此武器的投射物速度提高 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_1770833858",
+          "text": "区域内惊悸迷雾遭遇战有 #% 几率产生额外奖励",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_1770833858",
+          "text": "受影响的地图内的惊悸迷雾遭遇战有 #% 的几率产生一个额外奖励",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_4108426433",
+          "text": "受到的火焰伤害的 #% 转化为冰霜伤害",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_1228222525",
+          "text": "区域内的驱灵祭坛恩典消耗的贡品提高 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2422708892|45202",
+          "text": "先祖魂约范围内的天赋可以在\n未连结至天赋树的情况下配置",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_242161915",
+          "text": "所有元素抗性都按照每个聚光之石 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_886931978",
+          "text": "恢复效果在低血状态下使用时总增 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3642528642|4",
+          "text": "只影响中型环形范围内的天赋",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_1550131834",
+          "text": "法术暴击施加 # 层暴击弱点",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2422708892|61942",
+          "text": "荒野之主范围内的天赋可以在\n未连结至天赋树的情况下配置",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2422708892|46742",
+          "text": "元素之相范围内的天赋可以在\n未连结至天赋树的情况下配置",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_1286199571",
+          "text": "法术暴击会粉碎护甲，相当于造成物理伤害的 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_38301299",
+          "text": "低血时 #% 火焰抗性",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_713266390",
+          "text": "护甲值随绝对火焰抗性提高",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_419098854",
+          "text": "闪避值基于绝对闪电抗性提高",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2147773348",
+          "text": "能量护盾基于绝对冰霜抗性提高",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_1000566389",
+          "text": "元素异常状态阈值基于绝对混沌抗性提高",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_326412910",
+          "text": "该物品仅能镶嵌符文",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2415497478",
+          "text": "被击中时有 #% 的几率避免物理伤害",
           "type": "explicit"
         },
         {
@@ -3561,23 +3181,58 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2218479786",
-          "text": "可以从暗影的起点配置天赋技能",
+          "id": "explicit.stat_2149603090",
+          "text": "范围内的核心天赋同时提供 冷却回复速度提高 #%",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3620731914",
-          "text": "此武器的攻击获得相当于物理伤害 #% 的额外每种元素伤害",
+          "id": "explicit.stat_2230687504",
+          "text": "力量可以满足近战武器和近战技能的其他属性需求",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2897413282",
-          "text": "全属性 #",
+          "id": "explicit.stat_1106321864",
+          "text": "效果期间，每秒回复符文结界上限的 #%",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2884937919",
-          "text": "范围内的小型天赋同时提供 冰霜抗性 #%",
+          "id": "explicit.stat_3761294489",
+          "text": "此武器击中造成的所有伤害作用于冻结积蓄",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3642528642|5",
+          "text": "只影响中大环形范围内的天赋",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_30642521",
+          "text": "你能施加 # 个额外诅咒",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_1133346493",
+          "text": "法术伤害有 #% 的几率使暴击击中伤害幸运",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_1756380435",
+          "text": "范围内的小型天赋同时提供 召唤生物有 #% 混沌抗性",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_504915064",
+          "text": "范围内的核心天赋同时提供 护甲破损持续时间延长 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_1261076060",
+          "text": "任意生命药剂生效期间，生命再生速度提高 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_1834658952",
+          "text": "范围内的小型天赋同时提供 对护甲完全破损的敌人造成的伤害提高 #%",
           "type": "explicit"
         },
         {
@@ -3586,53 +3241,58 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3470876581",
-          "text": "低血时闪避值提高 #",
+          "id": "explicit.stat_3399401168",
+          "text": "火焰法术暴击率提高 #%",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_448592698|1",
-          "text": "所有暴击时施放技能等级 +#",
+          "id": "explicit.stat_2995914769",
+          "text": "每一点怒火还会使护甲提高 #%",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_1879206848",
-          "text": "护甲完全破损效果提高 #%",
+          "id": "explicit.stat_1070816711",
+          "text": "区域额外包含一个深渊",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2948688907",
-          "text": "范围内的小型天赋同时提供 火焰抗性 #%",
+          "id": "explicit.stat_1070816711",
+          "text": "地图额外包含一个深渊",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3742268652",
-          "text": "获得梦想隐忍神龛的效果",
+          "id": "explicit.stat_338620903",
+          "text": "范围内的核心天赋同时提供 获得等同于#%伤害的额外火焰伤害",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3994876825",
-          "text": "范围内的小型天赋同时提供 闪电抗性 #%",
+          "id": "explicit.stat_3418580811|26",
+          "text": "赞颂以古加尔之名亵渎的 # 个灵魂\n范围内的天赋被深渊抑制\n渎灵会使物品不稳定。",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_448592698|53",
-          "text": "所有魔力风暴技能等级 +#",
+          "id": "explicit.stat_3666934677",
+          "text": "获得的经验值提高 #%",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_448592698|142",
-          "text": "所有闪光榴弹技能等级 +#",
+          "id": "explicit.stat_2635559734",
+          "text": "基础战斗武器攻击时的暴击率为 #%",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_448592698|125",
-          "text": "所有魔力残片技能等级 +#",
+          "id": "explicit.stat_4089835882",
+          "text": "范围内的小型天赋同时提供 粉碎的护甲提高 #%",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_1751584857",
-          "text": "怪物击中时施加 # 缓速藤蔓",
+          "id": "explicit.stat_2214130968",
+          "text": "对重度晕眩的敌人必定暴击",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3642528642|8",
+          "text": "只影响巨大环形范围内的天赋",
           "type": "explicit"
         },
         {
@@ -3646,8 +3306,103 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_448592698|106",
-          "text": "所有风暴乱舞技能等级 +#",
+          "id": "explicit.stat_2422708892|41861",
+          "text": "情比金坚范围内的天赋可以在\n未连结至天赋树的情况下配置",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2422708892|33404",
+          "text": "青春永驻范围内的天赋可以在\n未连结至天赋树的情况下配置",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2134207902",
+          "text": "+100% 的护甲同样作用于闪电伤害",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_1546580830",
+          "text": "在场的敌人的闪电抗性与你相同",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_4294267596",
+          "text": "不会受到暴击所造成的额外暴击伤害",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_4007482102",
+          "text": "不能使用胸甲",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2884937919",
+          "text": "范围内的小型天赋同时提供 冰霜抗性 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_446027070",
+          "text": "当你造成暴击时有 #% 的几率获得秘术增强",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_448592698|1",
+          "text": "所有暴击时施放技能等级 +#",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_448592698|44",
+          "text": "所有龙卷射击技能等级 +#",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2156230257",
+          "text": "此武器击中造成的所有伤害作用于冰缓强度",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_1879206848",
+          "text": "护甲完全破损效果提高 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_1751584857",
+          "text": "怪物击中时施加 # 缓速藤蔓",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2948688907",
+          "text": "范围内的小型天赋同时提供 火焰抗性 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2422708892|45918",
+          "text": "心灵升华范围内的天赋可以在\n未连结至天赋树的情况下配置",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3994876825",
+          "text": "范围内的小型天赋同时提供 闪电抗性 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2422708892|51749",
+          "text": "祭血术范围内的天赋可以在\n未连结至天赋树的情况下配置",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_720388959",
+          "text": "药剂的生命回复立即生效",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_448592698|157",
+          "text": "所有寒霜爆技能等级 +#",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_448592698|125",
+          "text": "所有魔力残片技能等级 +#",
           "type": "explicit"
         },
         {
@@ -3657,27 +3412,12 @@
         },
         {
           "id": "explicit.stat_3831171903|20",
-          "text": "瓦尔契约",
+          "text": "瓦尔冥约",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_448592698|70",
-          "text": "所有抗争战旗技能等级 +#",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_448592698|93",
-          "text": "所有冰川弩箭技能等级 +#",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_4151994709",
-          "text": "范围内的核心天赋同时提供 #% 火焰抗性上限",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_448592698|90",
-          "text": "所有不敬之礼技能等级 +#",
+          "id": "explicit.stat_3679696791",
+          "text": "格挡几率上限词缀改为对抗性上限生效",
           "type": "explicit"
         },
         {
@@ -3686,8 +3426,13 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3831171903|28",
-          "text": "黑焰血誓",
+          "id": "explicit.stat_448592698|90",
+          "text": "所有不敬之礼技能等级 +#",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_942519401",
+          "text": "范围内的核心天赋同时提供 获得的生命药剂充能提高 #%",
           "type": "explicit"
         },
         {
@@ -3696,38 +3441,18 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_1862508014",
-          "text": "范围内的核心天赋同时提供 #% 冰霜抗性上限",
+          "id": "explicit.stat_448592698|145",
+          "text": "所有画地为牢技能等级 +#",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2217513089",
-          "text": "范围内的核心天赋同时提供 #%闪电抗性上限",
+          "id": "explicit.stat_3742268652",
+          "text": "获得梦想隐忍神龛的效果",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3831171903|31",
-          "text": "荒野之主",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_448592698|68",
-          "text": "所有徘徊幻影技能等级 +#",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_448592698|206",
-          "text": "所有坚韧战吼技能等级 +#",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_448592698|119",
-          "text": "所有极地装甲技能等级 +#",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_3831171903|29",
-          "text": "仪式节律",
+          "id": "explicit.stat_4151994709",
+          "text": "范围内的核心天赋同时提供 #% 火焰抗性上限",
           "type": "explicit"
         },
         {
@@ -3736,68 +3461,43 @@
           "type": "explicit"
         },
         {
+          "id": "explicit.stat_1862508014",
+          "text": "范围内的核心天赋同时提供 #% 冰霜抗性上限",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_448592698|20",
+          "text": "所有螺旋齐射技能等级 +#",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2422708892|11230",
+          "text": "仪式节律范围内的天赋可以在\n未连结至天赋树的情况下配置",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2439129490",
+          "text": "混沌抗性归零",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3831171903|29",
+          "text": "仪式节律",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2783157569",
+          "text": "范围内的核心天赋同时提供 全局护甲，闪避与能量护盾提高 #%",
+          "type": "explicit"
+        },
+        {
           "id": "explicit.stat_448592698|174",
           "text": "所有贯甲弹药技能等级 +#",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3831171903|4",
-          "text": "火之化身",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_448592698|135",
-          "text": "所有摧甲重击技能等级 +#",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2264240911",
-          "text": "范围内的小型天赋同时提供 混沌抗性 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_448592698|83",
-          "text": "所有脆弱技能等级 +#",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_448592698|139",
-          "text": "所有精华吸取技能等级 +#",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_448592698|241",
-          "text": "所有灾厄行者技能等级 +#",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_448592698|180",
-          "text": "所有枪林矛阵技能等级 +#",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_3871530702",
-          "text": "被抑制的属性天赋技能还会提供 # 点力量",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2116424886",
-          "text": "移动时生命再生速度提高 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2381897042",
-          "text": "每件有火焰抗性词缀的装备物品，使冰霜与闪电抗性 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2552484522",
-          "text": "被抑制的属性天赋技能还会提供 # 点全属性",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2392260628",
-          "text": "符文结界再生率提高 #%",
+          "id": "explicit.stat_2422708892|44017",
+          "text": "坚毅之心范围内的天赋可以在\n未连结至天赋树的情况下配置",
           "type": "explicit"
         },
         {
@@ -3806,13 +3506,73 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3116427713",
-          "text": "被抑制的属性天赋技能还会提供 # 点智慧",
+          "id": "explicit.stat_448592698|130",
+          "text": "所有装甲回收技能等级 +#",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_589361270",
-          "text": "损失符文结界时，获得等同于伤害 #% 的额外火焰伤害",
+          "id": "explicit.stat_448592698|83",
+          "text": "所有脆弱技能等级 +#",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2422708892|33369",
+          "text": "瓦尔冥约范围内的天赋可以在\n未连结至天赋树的情况下配置",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2422708892|56349",
+          "text": "异灵之体范围内的天赋可以在\n未连结至天赋树的情况下配置",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3398283493",
+          "text": "使用该武器击中时穿透 #% 的火焰抗性",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3893788785",
+          "text": "弓类攻击尽量消耗生命上限药剂充能的 #%，附加相当于药剂生命回复量 #% 的物理伤害",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2422708892|56605",
+          "text": "壁垒范围内的天赋可以在\n未连结至天赋树的情况下配置",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_852470634",
+          "text": "范围内的核心天赋同时提供 获得等同于#%伤害的额外闪电伤害",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_448592698|139",
+          "text": "所有精华吸取技能等级 +#",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2422708892|42680",
+          "text": "黑焰血誓范围内的天赋可以在\n未连结至天赋树的情况下配置",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3871530702",
+          "text": "被抑制的属性天赋技能还会提供 # 点力量",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2264240911",
+          "text": "范围内的小型天赋同时提供 混沌抗性 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_4065505214",
+          "text": "镶嵌的灵核效果提高 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2116424886",
+          "text": "移动时生命再生速度提高 #%",
           "type": "explicit"
         },
         {
@@ -3821,33 +3581,23 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_1119086588",
-          "text": "被抑制的属性天赋技能还会提供 # 贡品",
+          "id": "explicit.stat_2381897042",
+          "text": "每件有火焰抗性词缀的装备物品，使冰霜与闪电抗性 #%",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2603051299",
-          "text": "范围内的核心天赋同时提供 获得相当于伤害 #% 的额外混沌伤害",
+          "id": "explicit.stat_2392260628",
+          "text": "符文结界再生率提高 #%",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_554145967",
-          "text": "使用咒符时，回复 # 层符文结界",
+          "id": "explicit.stat_2422708892|39935",
+          "text": "通灵魔符范围内的天赋可以在\n未连结至天赋树的情况下配置",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_1731760476",
-          "text": "范围内的核心天赋同时提供 #% 混沌抗性上限",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_3753008264",
-          "text": "每件有冰霜抗性词缀的装备物品，使火焰与闪电抗性 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_1365079333",
-          "text": "玩家窃取区域内被击杀稀有怪物的被吞噬灵魂",
+          "id": "explicit.stat_3653794255",
+          "text": "先祖秘藏有 +#% 的溢出几率包含一个额外的维金残片",
           "type": "explicit"
         },
         {
@@ -3856,28 +3606,28 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_1045789614",
-          "text": "对被标记的敌人的暴击几率提高 #%",
+          "id": "explicit.stat_1365079333",
+          "text": "玩家窃取区域内被击杀稀有怪物的被吞噬灵魂",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_23669307",
-          "text": "若你近期消耗过暴击球，暴击伤害加成提高 #%",
+          "id": "explicit.stat_1088082880",
+          "text": "消耗生命的法术获得 #% 的额外物理伤害",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3190283174",
-          "text": "区域有魔力虹吸地面",
+          "id": "explicit.stat_3891355829|3",
+          "text": "将范围升级为极大型",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3289828378",
-          "text": "先祖秘藏爆炸范围提高 #%",
+          "id": "explicit.stat_554145967",
+          "text": "使用咒符时，回复 # 层符文结界",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3289828378",
-          "text": "地图内先祖秘藏爆炸范围提高 #%",
+          "id": "explicit.stat_3418580811|25",
+          "text": "赞颂以库勒马克之名亵渎的 # 个灵魂\n范围内的天赋被深渊抑制\n渎灵会使物品不稳定。",
           "type": "explicit"
         },
         {
@@ -3891,23 +3641,93 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_448592698|98",
-          "text": "所有电弧技能等级 +#",
+          "id": "explicit.stat_2734787892",
+          "text": "地图中的裂隙巢穴拥有一个额外的裂隙虫群怪物波次",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_21302430",
-          "text": "你只能在该物品中镶嵌蓝玉珠宝",
+          "id": "explicit.stat_2603051299",
+          "text": "范围内的核心天赋同时提供 获得等同于#%伤害的额外混沌伤害",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3749630567",
-          "text": "药剂充能消耗总降 #%",
+          "id": "explicit.stat_664606484",
+          "text": "每关闭一个巨坑，深渊怪物的效能提高 #%，最高可达 100%",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_4032948616",
-          "text": "每件有闪电抗性词缀的装备物品，使火焰与冰霜抗性 #%",
+          "id": "explicit.stat_3418580811|28",
+          "text": "赞颂以乌拉曼之名亵渎的 # 个灵魂\n范围内的天赋被深渊抑制\n渎灵会使物品不稳定。",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3831171903|11",
+          "text": "灭世之语",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2955966707",
+          "text": "你受到的冰缓效果反转",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3116427713",
+          "text": "被抑制的属性天赋技能还会提供 # 点智慧",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2552484522",
+          "text": "被抑制的属性天赋技能还会提供 # 点全属性",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3190283174",
+          "text": "区域有魔力虹吸地面",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_1045789614",
+          "text": "对被标记的敌人的暴击几率提高 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_448592698|153",
+          "text": "所有冰霜新星技能等级 +#",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_23669307",
+          "text": "若你近期消耗过暴击球，暴击伤害加成提高 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2422708892|64601",
+          "text": "空明之掌范围内的天赋可以在\n未连结至天赋树的情况下配置",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3289828378",
+          "text": "先祖秘藏爆炸范围提高 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3289828378",
+          "text": "地图内先祖秘藏爆炸范围提高 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3642528642|6",
+          "text": "只影响大型环形范围内的天赋",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2626360934",
+          "text": "可被元素地面效果加持的风系技能视作\n被冰缓地面加持",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3470876581",
+          "text": "低血时闪避值提高 #",
           "type": "explicit"
         },
         {
@@ -3921,18 +3741,28 @@
           "type": "explicit"
         },
         {
+          "id": "explicit.stat_2422708892|33979",
+          "text": "能量连接范围内的天赋可以在\n未连结至天赋树的情况下配置",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2422708892|57513",
+          "text": "异能魔力范围内的天赋可以在\n未连结至天赋树的情况下配置",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_4032948616",
+          "text": "每件有闪电抗性词缀的装备物品，使火焰与冰霜抗性 #%",
+          "type": "explicit"
+        },
+        {
           "id": "explicit.stat_2135541924",
           "text": "范围内的核心天赋同时提供 击中对你的暴击几率提高 #%",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2853314994",
-          "text": "怒火每秒再生 #",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2931872063",
-          "text": "暴击时获得无常",
+          "id": "explicit.stat_1119086588",
+          "text": "被抑制的属性天赋技能还会提供 # 贡品",
           "type": "explicit"
         },
         {
@@ -3941,33 +3771,78 @@
           "type": "explicit"
         },
         {
+          "id": "explicit.stat_1484500028",
+          "text": "攻击获得等同于#%伤害的额外冰霜伤害",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_4274637468",
+          "text": "每有高于 0% 的 1% 混沌抗性上限，将生命上限的 #% 转化为双倍的护甲",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2614251226",
+          "text": "击中受到深渊耗散影响的敌人时，有 #% 的几率施加死亡凋零",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2257118425",
+          "text": "瓦尔冥约",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2853314994",
+          "text": "怒火每秒再生 #",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_1034611536",
+          "text": "范围内的核心天赋同时提供 咒符每秒获得 # 次充能",
+          "type": "explicit"
+        },
+        {
           "id": "explicit.stat_636464211",
           "text": "溢出生命回复转化为防卫，持续 # 秒",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_1052498387",
-          "text": "每秒对在场的敌人施加暴击弱点，持续 # 秒",
+          "id": "explicit.stat_833138896",
+          "text": "范围内的核心天赋同时提供 获得等同于#%伤害的额外冰霜伤害",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_67169579",
-          "text": "所有混沌技能等级 #",
+          "id": "explicit.stat_2422708892|25520",
+          "text": "共鸣范围内的天赋可以在\n未连结至天赋树的情况下配置",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_999511066",
-          "text": "召唤生物持续时间提高 #%",
+          "id": "explicit.stat_1691403182",
+          "text": "召唤生物的冷却回复率提高 #%",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_1613322341",
-          "text": "因你不可移动的敌人受到的伤害总降 #%",
+          "id": "explicit.stat_2931872063",
+          "text": "暴击时获得无常",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_1938221597",
-          "text": "被抑制的属性天赋技能还会提供 # 点敏捷",
+          "id": "explicit.stat_3138344128",
+          "text": "效果期间以 200% 的护甲防御",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2217513089",
+          "text": "范围内的核心天赋同时提供 #%闪电抗性上限",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3963171183",
+          "text": "受到你施加的深渊损耗影响的目标陷入致盲状态",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_451403019",
+          "text": "除药剂外的生命回复无法将生命回复至低血以上",
           "type": "explicit"
         },
         {
@@ -3976,8 +3851,18 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_448592698|61",
-          "text": "所有冰霜射击技能等级 +#",
+          "id": "explicit.stat_1580426064",
+          "text": "无法使用生命药剂\n非传奇生命药剂的效果持续生效\n生命药剂的回复效果无法瞬间完成\n你的生命药剂回复效果仅对你自己生效",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_448592698|200",
+          "text": "所有召唤灵体技能等级 +#",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2422708892|49363",
+          "text": "野性涌动咒言范围内的天赋可以在\n未连结至天赋树的情况下配置",
           "type": "explicit"
         },
         {
@@ -3986,13 +3871,128 @@
           "type": "explicit"
         },
         {
+          "id": "explicit.stat_448592698|87",
+          "text": "所有电涌榴弹技能等级 +#",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_448592698|119",
+          "text": "所有极地装甲技能等级 +#",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2777675751",
+          "text": "使用魔力药剂时，获得等同于药剂回复量 #% 的防卫，持续 4 秒",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_448592698|135",
+          "text": "所有摧甲重击技能等级 +#",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3248607513",
+          "text": "最大能量护盾的 #% 加入你的异常状态阈值",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_1147913864",
+          "text": "效果期间没有符文结界时，每秒损失 #% 的生命",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_1938221597",
+          "text": "被抑制的属性天赋技能还会提供 # 点敏捷",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_1350127730",
+          "text": "残片技能的保留效能提高 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_448592698|96",
+          "text": "所有流电印记技能等级 +#",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_448592698|38",
+          "text": "所有冰裂掌技能等级 +#",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3620731914",
+          "text": "使用此武器的攻击获得等同于 #% 物理伤害的额外每种元素伤害",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2422708892|49547",
+          "text": "创痛信仰范围内的天赋可以在\n未连结至天赋树的情况下配置",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_448592698|192",
+          "text": "所有血犬印记技能等级 +#",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_448592698|146",
+          "text": "所有唤雷箭技能等级 +#",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_316295639",
+          "text": "范围内的小型天赋同时提供 最大能量护盾的 #% 加入你的异常状态阈值",
+          "type": "explicit"
+        },
+        {
           "id": "explicit.stat_2393315299",
           "text": "外延暴击词缀增幅提高 #%",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_468694293",
-          "text": "被抑制的小型天赋技能还会使闪避值提高 #%",
+          "id": "explicit.stat_1731760476",
+          "text": "范围内的核心天赋同时提供 #% 混沌抗性上限",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_589361270",
+          "text": "损失符文结界时，获得等同于 #% 伤害的额外火焰伤害",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_740421489",
+          "text": "每有 5% 冰霜抗性，冰晶生命上限提高 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_302024054",
+          "text": "被点燃时，每秒再生生命上限的 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3893409915",
+          "text": "受到深渊耗散影响的敌人的不可移动积蓄提高 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_1546604934",
+          "text": "获得 #%的闪避值作为额外护甲",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3107707789",
+          "text": "奔跑时移动速度提高 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_448592698|37",
+          "text": "所有彗星落技能等级 +#",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_448592698|211",
+          "text": "所有冰霜飞镖技能等级 +#",
           "type": "explicit"
         },
         {
@@ -4001,13 +4001,8 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_569299859",
-          "text": "#% 全部抗性上限",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_3076483222|62634",
-          "text": "献祭最多 20 崇高石 个，完成试炼时可获得双倍返还",
+          "id": "explicit.stat_1359775981",
+          "text": "地图中的瓦尔灯塔附近有 #% 的几率出现一个额外怪物群落",
           "type": "explicit"
         },
         {
@@ -4016,13 +4011,8 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3247805335",
-          "text": "火焰抗性不受区域惩罚影响",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_3631920880",
-          "text": "闪电抗性不受区域惩罚影响",
+          "id": "explicit.stat_569299859",
+          "text": "#% 全部抗性上限",
           "type": "explicit"
         },
         {
@@ -4031,13 +4021,23 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_1283490138",
-          "text": "被抑制的小型天赋技能还会使元素异常状态阈值提高 #%",
+          "id": "explicit.stat_2972244965",
+          "text": "你近期每使用法术造成暴击击中，使暴击法术伤害加成提高 #%",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_1818915622",
-          "text": "被抑制的小型天赋技能还会使魔力再生率提高 #%",
+          "id": "explicit.stat_3206904707",
+          "text": "外延冰霜词缀增幅提高 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_890040946",
+          "text": "地图中的瓦尔灯塔附近的怪物群落规模提高 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3624940721",
+          "text": "外延闪电词缀增幅提高 #%",
           "type": "explicit"
         },
         {
@@ -4046,8 +4046,8 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_4103440490",
-          "text": "玩家受到衰弱诅咒",
+          "id": "explicit.stat_1052498387",
+          "text": "每秒对在场的敌人施加暴击弱点，持续 # 秒",
           "type": "explicit"
         },
         {
@@ -4056,8 +4056,18 @@
           "type": "explicit"
         },
         {
+          "id": "explicit.stat_4103440490",
+          "text": "玩家受到衰弱诅咒",
+          "type": "explicit"
+        },
+        {
           "id": "explicit.stat_1689748350",
           "text": "盾牌技能重度晕眩目标时完全粉碎护甲",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3831171903|3",
+          "text": "烈士意志",
           "type": "explicit"
         },
         {
@@ -4066,8 +4076,33 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2954116742|42245",
-          "text": "配置 高效铭文",
+          "id": "explicit.stat_3507701584",
+          "text": "脆弱技能等级 #",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_468694293",
+          "text": "被抑制的小型天赋技能还会使闪避值提高 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_1548338404",
+          "text": "目标身上每有一层诅咒，使用法术击中时，获得等同于#%伤害的额外物理伤害",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3069759106",
+          "text": "效果结束时，获得相当于当前符文结界的防卫，持续 # 秒",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2954116742|32976",
+          "text": "配置 宝石爱好者",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3247805335",
+          "text": "火焰抗性不受区域惩罚影响",
           "type": "explicit"
         },
         {
@@ -4076,8 +4111,18 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_970480050",
-          "text": "被抑制的小型天赋技能还会使护甲提高 #%",
+          "id": "explicit.stat_3037553757",
+          "text": "战吼的增益效果提高 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3492740640",
+          "text": "使用法术击中时获得 1 点符文咒缚，每 0.5 秒只能获得一次\n变形时，损失所有符文咒缚以获得等量的潜能释放",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2954116742|7809",
+          "text": "配置 不羁雷暴",
           "type": "explicit"
         },
         {
@@ -4086,38 +4131,18 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2357996603",
-          "text": "图腾的持续时间提高 #%",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_1245896889",
-          "text": "药剂的生命回复可以溢出生命上限",
-          "type": "explicit"
-        },
-        {
           "id": "explicit.stat_1310597900",
           "text": "玩家的生命、魔力、能量护盾回复率总增 #%",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3588388638",
-          "text": "怪物伤害穿透 #% 火焰抗性",
+          "id": "explicit.stat_1818915622",
+          "text": "被抑制的小型天赋技能还会使魔力再生率提高 #%",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2103621252",
-          "text": "击中传奇敌人时吞噬一个灵魂，每秒最多触发一次",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2954116742|46124",
-          "text": "配置 秘术残片",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_3946450303",
-          "text": "范围内的核心天赋同时提供 冰霜抗性 #%",
+          "id": "explicit.stat_1245896889",
+          "text": "药剂的生命回复可以溢出生命上限",
           "type": "explicit"
         },
         {
@@ -4131,8 +4156,33 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3076483222|4897",
-          "text": "献祭最多 20 护甲片 个，完成试炼时可获得双倍返还",
+          "id": "explicit.stat_3076483222|49977",
+          "text": "献祭最多 10 混沌石 个，完成试炼时可获得双倍返还",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3946450303",
+          "text": "范围内的核心天赋同时提供 冰霜抗性 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_1586136369",
+          "text": "奔跑时闪避值提高 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_1986082444",
+          "text": "你施加的深渊损耗同样使目标无法造成暴击",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_970480050",
+          "text": "被抑制的小型天赋技能还会使护甲提高 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3631920880",
+          "text": "闪电抗性不受区域惩罚影响",
           "type": "explicit"
         },
         {
@@ -4141,13 +4191,38 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2954116742|28044",
-          "text": "配置 灾难使者",
+          "id": "explicit.stat_2934385135",
+          "text": "击败受到深渊耗散影响的敌人时获得 # 点怒火",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_1687542781",
-          "text": "范围内的核心天赋同时提供 闪电抗性 #%",
+          "id": "explicit.stat_1153919467",
+          "text": "你在场范围内受到深渊耗散的目标拥有双倍威力值",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2678924815",
+          "text": "击中造成的元素伤害作用于易燃，点燃和冰缓强度、冻结积蓄和感电几率",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3076483222|4897",
+          "text": "献祭最多 20 护甲片 个，完成试炼时可获得双倍返还",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3753008264",
+          "text": "每件有冰霜抗性词缀的装备物品，使火焰与闪电抗性 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_1544773869",
+          "text": "榴弹技能的冷却回复速度提高 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_1283490138",
+          "text": "被抑制的小型天赋技能还会使元素异常状态阈值提高 #%",
           "type": "explicit"
         },
         {
@@ -4156,13 +4231,18 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2954116742|57204",
-          "text": "配置 致命利用",
+          "id": "explicit.stat_2051332707",
+          "text": "击败受到深渊耗散影响的敌人时\n获得的药剂充能提高 #%",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_1019020209",
-          "text": "伤害按照你身上每个诅咒提高 #%",
+          "id": "explicit.stat_1687542781",
+          "text": "范围内的核心天赋同时提供 闪电抗性 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2954116742|41753",
+          "text": "配置 召唤践行者",
           "type": "explicit"
         },
         {
@@ -4171,28 +4251,8 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2954116742|47514",
-          "text": "配置 晕眩击中",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2954116742|59589",
-          "text": "配置 全副武装",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2954116742|50673",
-          "text": "配置 规避偏转",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2954116742|63739",
-          "text": "配置 活力残片",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2954116742|1546",
-          "text": "配置 困厄螺旋",
+          "id": "explicit.stat_3588388638",
+          "text": "怪物伤害穿透 #% 火焰抗性",
           "type": "explicit"
         },
         {
@@ -4201,23 +4261,43 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2954116742|51871",
-          "text": "配置 不朽渴望",
+          "id": "explicit.stat_1753977518",
+          "text": "荆棘伤害的 #% 转化为生命偷取",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2954116742|20677",
-          "text": "配置 直取咽喉",
+          "id": "explicit.stat_1019020209",
+          "text": "伤害按照你身上每个诅咒提高 #%",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2954116742|13823",
-          "text": "配置 支配魔法",
+          "id": "explicit.stat_3076483222|32821",
+          "text": "献祭最多 20 磨刀石 个，完成试炼时可获得双倍返还",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2954116742|63579",
-          "text": "配置 动量",
+          "id": "explicit.stat_2954116742|52684",
+          "text": "配置 灼热沙暴",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2954116742|50795",
+          "text": "配置 精确瞄准",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2954116742|10295",
+          "text": "配置 非凡狂热",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2954116742|31175",
+          "text": "配置 邪恶之握",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_555706343",
+          "text": "法术获得等同于#%伤害的额外混沌伤害",
           "type": "explicit"
         },
         {
@@ -4226,33 +4306,13 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2954116742|23221",
-          "text": "配置 诡射",
+          "id": "explicit.stat_2954116742|31773",
+          "text": "配置 复兴执政官",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2954116742|50062",
-          "text": "配置 维纳留斯壁垒",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2954116742|2486",
-          "text": "配置 群星罗列",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2954116742|37543",
-          "text": "配置 完全康复",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2954116742|64050",
-          "text": "配置 马拉松能手",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2954116742|42077",
-          "text": "配置 精华灌注",
+          "id": "explicit.stat_2954116742|60034",
+          "text": "配置 狩猎快感",
           "type": "explicit"
         },
         {
@@ -4261,8 +4321,23 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2954116742|35417",
-          "text": "配置 飞龙吐息",
+          "id": "explicit.stat_2954116742|18505",
+          "text": "配置 倾力裁决",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2954116742|42077",
+          "text": "配置 精华灌注",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2954116742|37543",
+          "text": "配置 完全康复",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2954116742|17854",
+          "text": "配置 动如脱兔",
           "type": "explicit"
         },
         {
@@ -4271,53 +4346,13 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2954116742|34531",
-          "text": "配置 崇敬宗师",
+          "id": "explicit.stat_2954116742|46024",
+          "text": "配置 闪电法印",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2954116742|33887",
-          "text": "配置 全弹发射",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2954116742|31373",
-          "text": "配置 言出力随",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2954116742|53853",
-          "text": "配置 后备方案",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2954116742|34908",
-          "text": "配置 坚定偏转",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2954116742|8397",
-          "text": "配置 强化残骸",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2954116742|32151",
-          "text": "配置 结晶抗性",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2954116742|59541",
-          "text": "配置 腐烂肉身",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2954116742|17725",
-          "text": "配置 羁绊精准",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_3076483222|19846",
-          "text": "献祭最多 20 巧匠石 个，完成试炼时可获得双倍返还",
+          "id": "explicit.stat_2954116742|39881",
+          "text": "配置 惊风掌",
           "type": "explicit"
         },
         {
@@ -4326,53 +4361,28 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2954116742|5594",
-          "text": "配置 朽迈诅咒",
+          "id": "explicit.stat_175767143",
+          "text": "每隔 4 秒，恢复中每有 # 点每秒生命回复，为你回复 4 点生命",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2954116742|25711",
-          "text": "配置 激战热血",
+          "id": "explicit.stat_2954116742|38965",
+          "text": "配置 灌注上限",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2954116742|13457",
-          "text": "配置 谜影舞步",
+          "id": "explicit.stat_2954116742|22626",
+          "text": "配置 无可修复",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2954116742|13708",
-          "text": "配置 曲刃战械",
+          "id": "explicit.stat_2954116742|51169",
+          "text": "配置 灵魂盛放",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2954116742|23939",
-          "text": "配置 光洁血肉",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2954116742|5227",
-          "text": "配置 逃脱战术",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2954116742|36507",
-          "text": "配置 邪恶愈合",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2954116742|16499",
-          "text": "配置 呢喃不散",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2954116742|712",
-          "text": "配置 狂猿之契",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2954116742|20388",
-          "text": "配置 再生躯体",
+          "id": "explicit.stat_2954116742|40213",
+          "text": "配置 赤色之味",
           "type": "explicit"
         },
         {
@@ -4381,43 +4391,63 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2954116742|24736",
-          "text": "配置 切特斯骑士",
+          "id": "explicit.stat_2954116742|17150",
+          "text": "配置 将军的铁壁",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2954116742|46696",
-          "text": "配置 妨害",
+          "id": "explicit.stat_2954116742|63541",
+          "text": "配置 拂扫",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2954116742|9020",
-          "text": "配置 巨人克星",
+          "id": "explicit.stat_2954116742|34531",
+          "text": "配置 崇敬宗师",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2954116742|54148",
-          "text": "配置 燎烟窒息",
+          "id": "explicit.stat_2954116742|20388",
+          "text": "配置 再生躯体",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2954116742|10602",
-          "text": "配置 掠袭如风",
+          "id": "explicit.stat_2954116742|1169",
+          "text": "配置 紧急呼喊",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2954116742|2814",
-          "text": "配置 匠造烈焰",
+          "id": "explicit.stat_2954116742|5594",
+          "text": "配置 朽迈诅咒",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2954116742|35028",
-          "text": "配置 刀山火海",
+          "id": "explicit.stat_2954116742|8827",
+          "text": "配置 就绪回复",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2954116742|65265",
-          "text": "配置 迅捷打断",
+          "id": "explicit.stat_2954116742|59589",
+          "text": "配置 全副武装",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2954116742|32071",
+          "text": "配置 原始生长",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2954116742|49984",
+          "text": "配置 碎影魔刃",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_264262054|13",
+          "text": "硫磺 继承",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2954116742|30408",
+          "text": "配置 高效装置",
           "type": "explicit"
         },
         {
@@ -4426,73 +4456,28 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_3841138199",
-          "text": "若你近期消耗过狂怒球，则造成的中毒持续时间提高 #%",
+          "id": "explicit.stat_2954116742|63739",
+          "text": "配置 活力残片",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2954116742|16940",
-          "text": "配置 秘术自然",
+          "id": "explicit.stat_323800555",
+          "text": "法术获得等同于#%伤害的额外闪电伤害",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2954116742|49088",
-          "text": "配置 分裂之劲",
+          "id": "explicit.stat_2954116742|57471",
+          "text": "配置 蓄势待发",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2954116742|58215",
-          "text": "配置 赤红仪式",
+          "id": "explicit.stat_2954116742|6304",
+          "text": "配置 不动如山",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2954116742|58894",
-          "text": "配置 神主天意",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2954116742|26563",
-          "text": "配置 白骨锁链",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2954116742|44765",
-          "text": "配置 扰乱威势",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2954116742|23244",
-          "text": "配置 赏金猎人",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2954116742|20008",
-          "text": "配置 火力倾泻",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2954116742|24483",
-          "text": "配置 直来直往",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2954116742|25482",
-          "text": "配置 壮汉",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2954116742|51105",
-          "text": "配置 祖灵相依",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2954116742|48240",
-          "text": "配置 快速回复",
-          "type": "explicit"
-        },
-        {
-          "id": "explicit.stat_2954116742|39884",
-          "text": "配置 灼热气息",
+          "id": "explicit.stat_2954116742|23362",
+          "text": "配置 如履薄冰",
           "type": "explicit"
         },
         {
@@ -4501,43 +4486,213 @@
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2954116742|51602",
-          "text": "配置 视若无睹",
+          "id": "explicit.stat_2954116742|22967",
+          "text": "配置 警戒",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2306522833",
-          "text": "怪物移动速度提高 #%",
+          "id": "explicit.stat_2954116742|46124",
+          "text": "配置 秘术残片",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_1913583994",
-          "text": "怪物攻击速度提高 #%",
+          "id": "explicit.stat_2954116742|20008",
+          "text": "配置 火力倾泻",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2954116742|12661",
-          "text": "配置 清心寡欲",
+          "id": "explicit.stat_2954116742|21164",
+          "text": "配置 塑命巨匠",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2954116742|44952",
-          "text": "配置 经久不衰",
+          "id": "explicit.stat_2954116742|40325",
+          "text": "配置 刚毅决心",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2954116742|41935",
-          "text": "配置 巨熊之皮",
+          "id": "explicit.stat_2954116742|46224",
+          "text": "配置 秘术炼金",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_457920946",
-          "text": "损失符文结界时，获得等同于伤害 #% 的额外闪电伤害",
+          "id": "explicit.stat_2954116742|58215",
+          "text": "配置 赤红仪式",
           "type": "explicit"
         },
         {
-          "id": "explicit.stat_2954116742|29800",
-          "text": "配置 电震上限",
+          "id": "explicit.stat_2103621252",
+          "text": "击中传奇敌人时吞噬一个灵魂，每秒最多触发一次",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2954116742|48240",
+          "text": "配置 快速回复",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2954116742|36931",
+          "text": "配置 连续攻击",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_1555892157",
+          "text": "可被元素地面效果加持的风系技能有 #% 的几率视作\n被点燃地面加持",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_485544159",
+          "text": "被你定身的敌人获得平静",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3571024603",
+          "text": "暴击造成穿刺",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2954116742|44765",
+          "text": "配置 动力势能",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2954116742|58714",
+          "text": "配置 掷弹兵",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2422708892|59451",
+          "text": "枯萎崩解范围内的天赋可以在\n未连结至天赋树的情况下配置",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2954116742|58817",
+          "text": "配置 炮击",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3127297696",
+          "text": "碎片技能的伤害提高 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3417757416",
+          "text": "投掷陷阱冷却回复速度提高 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2314406354",
+          "text": "召唤生物造成的所有伤害都会作用于冻结积蓄值",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2053574682",
+          "text": "魔力不足不会阻止你使用剑类技能",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2375316951",
+          "text": "暴击率提高 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_1909899819",
+          "text": "闪避值的 #% 同样提供混沌伤害减免",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_1589610893",
+          "text": "使用暴击击败敌人时，回复 # 点魔力",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2069915863",
+          "text": "伏击技能的暴击率提高 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3434405819",
+          "text": "命定攻击暴击",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_1350284505",
+          "text": "你施放的法术会从附近的召唤生物身上\n移除 #% 的生命上限，使法术造成的伤害总增 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_586295982",
+          "text": "法术伤害总增 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2443492284",
+          "text": "你造成的点燃的伤害生效速度加快 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2577026752",
+          "text": "若近期施放过法术，每秒回复 # 点生命",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_183811881",
+          "text": "# 晕眩和异常状态阈值",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2831903641",
+          "text": "每有一个亡灵召唤生物，护甲 #",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3686924792",
+          "text": "每 5 秒交替一次：\n护甲提高 #%\n闪避值提高 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_931878318",
+          "text": "每有一个亡灵召唤生物，格挡几率 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2736592050",
+          "text": "生命和魔力再生速度提高 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3013194536",
+          "text": "奔跑时闪避值翻倍",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_543290148",
+          "text": "生成残片时，有 #% 的几率\n改为生成暴击球残片",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_990861711",
+          "text": "每点怒火同样每秒使生命回复 # 点",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2519878906",
+          "text": "危害暴击率提高 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_3076544644",
+          "text": "药剂的魔力回复总增 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_69016033",
+          "text": "危害暴击伤害加成提高 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2954116742|62455",
+          "text": "配置 旗手",
           "type": "explicit"
         },
         {
@@ -4548,6 +4703,76 @@
         {
           "id": "explicit.stat_2488361432",
           "text": "怪物施法速度提高 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_1913583994",
+          "text": "怪物攻击速度提高 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_457920946",
+          "text": "损失符文结界时，获得等同于 #% 伤害的额外闪电伤害",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2954116742|33229",
+          "text": "配置 白骨装甲",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2954116742|37967",
+          "text": "配置 沙漠之蔑",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2306522833",
+          "text": "怪物移动速度提高 #%",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2954116742|48925",
+          "text": "配置 月之赐福",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2954116742|21748",
+          "text": "配置 末日将至",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2897413282",
+          "text": "全属性 #",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2954116742|32151",
+          "text": "配置 结晶抗性",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2954116742|27704",
+          "text": "配置 先祖之恩",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2260055669",
+          "text": "冻结满血的敌人",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2954116742|63451",
+          "text": "配置 裂颅强击",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2954116742|51446",
+          "text": "配置 皮缚手甲",
+          "type": "explicit"
+        },
+        {
+          "id": "explicit.stat_2954116742|29762",
+          "text": "配置 刺耳呐喊",
           "type": "explicit"
         }
       ]
@@ -4572,8 +4797,13 @@
           "type": "implicit"
         },
         {
-          "id": "implicit.stat_3166002380",
-          "text": "为一张地图增加驱灵祭坛\n剩余次数：#",
+          "id": "implicit.stat_3376302538",
+          "text": "强化一张地图中的地图首领\n剩余次数：#",
+          "type": "implicit"
+        },
+        {
+          "id": "implicit.stat_3035440454",
+          "text": "为一张地图增加瓦尔灯塔\n剩余次数：#",
           "type": "implicit"
         },
         {
@@ -4582,18 +4812,13 @@
           "type": "implicit"
         },
         {
-          "id": "implicit.stat_3376302538",
-          "text": "强化一张地图中的地图首领\n剩余次数：#",
+          "id": "implicit.stat_3166002380",
+          "text": "为一张地图增加驱灵祭坛\n剩余次数：#",
           "type": "implicit"
         },
         {
           "id": "implicit.stat_2369421690",
           "text": "为一张地图增加深渊\n剩余次数：#",
-          "type": "implicit"
-        },
-        {
-          "id": "implicit.stat_3035440454",
-          "text": "为一张地图增加瓦尔灯塔\n剩余次数：#",
           "type": "implicit"
         },
         {

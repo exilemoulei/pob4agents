@@ -11,7 +11,8 @@ import { alignTrade2MetaItems, safeRecordFromMap } from "./item_localize.js";
 import { TRADE2_REALM_HOSTS } from "./securable.js";
 
 export const TRADE2_META_TTL_MS = 24 * 60 * 60 * 1000;
-const PERMANENT_LEAGUES: ReadonlySet<string> = new Set(["standard", "hardcore"]);
+const EXCLUDED_DEFAULT_LEAGUE_RE =
+  /(?:\b(?:standard|hardcore|hc|ssf|ruthless)\b|solo\s+self[- ]found|標準模式|标准模式|專家|专家|永久|孤狼|独狼|自力|無情|无情)/iu;
 
 export type { RawTrade2RealmDocs };
 
@@ -97,24 +98,26 @@ export function pickCurrentSoftcoreLeague(leaguesDoc: unknown): string {
   if (!isRecord(leaguesDoc) || !Array.isArray(leaguesDoc.result)) {
     return "Standard";
   }
-  const ids: string[] = [];
+  const candidates: Array<{ readonly id: string; readonly text?: string | undefined }> = [];
   for (const row of leaguesDoc.result) {
     if (!isRecord(row)) {
       continue;
     }
     const id = readOptionalString(row, "id")?.trim();
+    const text = readOptionalString(row, "text")?.trim();
     const realm = readOptionalString(row, "realm");
     if (id !== undefined && id.length > 0 && (realm === undefined || realm === "poe2")) {
-      ids.push(id);
+      candidates.push({ id, ...(text !== undefined ? { text } : {}) });
     }
   }
-  for (const name of ids) {
-    const low = name.toLowerCase();
-    if (!PERMANENT_LEAGUES.has(low) && !low.startsWith("hc ") && !low.includes("ssf")) {
-      return name;
+  for (const entry of candidates) {
+    const combined =
+      entry.text !== undefined && entry.text.length > 0 ? `${entry.id} ${entry.text}` : entry.id;
+    if (!EXCLUDED_DEFAULT_LEAGUE_RE.test(combined)) {
+      return entry.id;
     }
   }
-  return ids[0] ?? "Standard";
+  return candidates[0]?.id ?? "Standard";
 }
 
 function indexStatsById(statsDoc: unknown): Map<string, string> {
