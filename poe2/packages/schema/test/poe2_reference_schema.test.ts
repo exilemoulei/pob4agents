@@ -70,7 +70,7 @@ describe("@pob4agents/schema — PoE2 1.0 offline reference bundle strict contra
     assert.equal(Poe2ReferenceBundleSchema.safeParse(dupBundle).success, false);
   });
 
-  it("round-trips the shipped assets/data/poe2db_reference.json.gz within the 1.50 MiB asset budget", () => {
+  it("round-trips the shipped assets/data/poe2db_reference.json.gz within the 2.00 MiB asset budget", () => {
     const poe2Root = path.resolve(import.meta.dirname, "..", "..", "..", "..");
     const dataDir = path.join(poe2Root, "assets", "data");
     const gzPath = path.join(dataDir, "poe2db_reference.json.gz");
@@ -91,7 +91,7 @@ describe("@pob4agents/schema — PoE2 1.0 offline reference bundle strict contra
     const totalDataBytes = walkDiskBytes(dataDir);
     assert.ok(
       totalDataBytes <= TOTAL_DATA_BUNDLE_BUDGET_BYTES,
-      `assets/data total bytes (${totalDataBytes}) exceeds 1.50 MiB budget (${TOTAL_DATA_BUNDLE_BUDGET_BYTES})`,
+      `assets/data total bytes (${totalDataBytes}) exceeds 2.00 MiB budget (${TOTAL_DATA_BUNDLE_BUDGET_BYTES})`,
     );
   });
 });

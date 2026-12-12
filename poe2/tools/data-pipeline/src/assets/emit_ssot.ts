@@ -577,7 +577,7 @@ export function emitSsotBundle(
     candidates.push({ fileName: "trade2_stat_i18n.json.gz", payload: artifacts.trade2StatI18n });
   }
 
-  // Stage in memory first to verify <= 1.50 MiB total bundle budget BEFORE touching disk (Fail-Closed!)
+  // Stage in memory first to verify <= 2.00 MiB total bundle budget BEFORE touching disk (Fail-Closed!)
   const staged = candidates.map((c) => ({
     fileName: c.fileName,
     payload: c.payload,
@@ -587,7 +587,7 @@ export function emitSsotBundle(
   const totalDiskBytes = staged.reduce((acc, item) => acc + item.gzBuffer.byteLength, 0);
   if (totalDiskBytes > budgetBytes) {
     throw new Error(
-      `BLOCK_FATAL: Total SSOT bundle size ${totalDiskBytes} bytes exceeds hard budget ${budgetBytes} bytes (1.50 MiB).`,
+      `BLOCK_FATAL: Total SSOT bundle size ${totalDiskBytes} bytes exceeds hard budget ${budgetBytes} bytes (2.00 MiB).`,
     );
   }
 

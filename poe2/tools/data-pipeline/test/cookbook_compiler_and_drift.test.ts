@@ -12,6 +12,7 @@ import {
   checkCookbookDrift,
   compileCookbookEntriesDir,
   parseCookbookMarkdown,
+  TOTAL_BUNDLE_BUDGET_BYTES,
 } from "../src/index.js";
 
 function writeEntryFile(dir: string, fileName: string, content: string): void {
@@ -269,7 +270,7 @@ describe("Cookbook markdown compiler & drift verification", () => {
     }
   });
 
-  it("enforces the 1.5 MiB TOTAL_BUNDLE_BUDGET_BYTES cap in both build and --check CLI", () => {
+  it("enforces the 2.00 MiB TOTAL_BUNDLE_BUDGET_BYTES cap in both build and --check CLI", () => {
     const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "pob2-cookbook-budget-"));
     try {
       const entriesDir = path.join(tmpDir, "entries");
@@ -307,8 +308,11 @@ describe("Cookbook markdown compiler & drift verification", () => {
       buildCookbookAsset({ entriesDir, outPath, syncManifest: false });
       assert.equal(checkCookbookDrift({ entriesDir, outPath }).ok, true);
 
-      // Push assets/data directory over the 1.5 MiB hard ceiling (1_572_864 B).
-      fs.writeFileSync(path.join(dataDir, "oversize.bin"), Buffer.alloc(1_600_000, 0x41));
+      // Push assets/data directory over the 2.00 MiB hard ceiling (2_097_152 B).
+      fs.writeFileSync(
+        path.join(dataDir, "oversize.bin"),
+        Buffer.alloc(TOTAL_BUNDLE_BUDGET_BYTES + 32_768, 0x41),
+      );
       const checkOver = checkCookbookDrift({ entriesDir, outPath });
       assert.equal(checkOver.ok, false);
       assert.ok(checkOver.violations.some((v) => v.message.includes("exceeds hard budget")));

@@ -32,3 +32,8 @@ node tools/data-pipeline/dist/src/regenerate.js \
 # Refresh CN 1.0 dual-source Trade2 l10n overlay (online opt-in; use --from-dir <dir> offline)
 pnpm trade2:refresh-cn -- --live --write
 ```
+
+## Asset Bundle Budget (`TOTAL_BUNDLE_BUDGET_BYTES`)
+
+- The fail-closed SSOT `poe2/assets/data/` bundle budget (`TOTAL_BUNDLE_BUDGET_BYTES` / `TOTAL_DATA_BUNDLE_BUDGET_BYTES`) was raised from `1,572,864` B (`1.50 MiB`) to `2,097,152` B (`2.00 MiB`) to provide sustainable headroom (`~519 KiB` at PoE2 `1.0.0` launch) for ongoing PoE2 `1.0` passive tree, reference, and CN Trade2 dual-source localization refreshes while keeping single-file SEA packaging bounded.
+

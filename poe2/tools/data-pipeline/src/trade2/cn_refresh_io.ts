@@ -110,6 +110,11 @@ export interface CnTrade2RefreshReport {
     readonly alignedUniqueCount: number;
     readonly anchorUniqueAligned: number;
     readonly singletonUniqueAligned: number;
+    readonly singletonAlignedPairs: ReadonlyArray<{
+      readonly en: string;
+      readonly cn: string;
+      readonly base: string;
+    }>;
     readonly eliminationUniqueAligned: number;
     readonly unmatchedIntlUniqueCount: number;
     readonly unmatchedCnUniqueCount: number;

@@ -281,6 +281,10 @@ describe("CN Trade2 1.0 dual-source refresh pipeline", () => {
       assert.equal(rep1.stats.preservedLegacyTemplates, 1);
       assert.equal(rep1.instills.addedVsBaseline, 1);
       assert.equal(rep1.runes.addedVsBaseline, 1);
+      assert.equal(rep1.budgetBytes, 2_097_152);
+      assert.deepEqual(rep1.items.singletonAlignedPairs, [
+        { en: "Test Singleton Unique", cn: "测试唯一暗金", base: "Alloy Crossbow" },
+      ]);
 
       const bytesAfter1 = fs.readFileSync(path.join(dataDir, "wegame_cn_stat_patch.json.gz"));
       const exitCode = await runRefreshCnTrade2Cli([
@@ -415,9 +419,22 @@ describe("CN Trade2 1.0 dual-source refresh pipeline", () => {
             write: true,
             bundleBudgetBytes: 64,
           }),
-        /BLOCK_FATAL:.*exceeds 1\.50 MiB SEA budget/,
+        /BLOCK_FATAL:.*exceeds 2\.00 MiB SEA budget/,
       );
       assert.equal(Buffer.compare(beforeBytes, fs.readFileSync(patchPath)), 0);
+
+      // Default TOTAL_BUNDLE_BUDGET_BYTES (2.00 MiB) fail-closed check with zero writes on overflow
+      const fillerPath = path.join(dataDir, "budget_filler.bin");
+      fs.writeFileSync(fillerPath, Buffer.alloc(2_097_152, 0x41));
+      try {
+        assert.throws(
+          () => applyCnTrade2L10nRefresh({ docs, assetsDataDir: dataDir, write: true }),
+          /BLOCK_FATAL:.*exceeds 2\.00 MiB SEA budget \(2097152 B\)/,
+        );
+        assert.equal(Buffer.compare(beforeBytes, fs.readFileSync(patchPath)), 0);
+      } finally {
+        fs.unlinkSync(fillerPath);
+      }
     } finally {
       fs.rmSync(tmpRoot, { recursive: true, force: true });
     }

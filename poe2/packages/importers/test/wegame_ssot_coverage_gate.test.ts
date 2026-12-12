@@ -13,7 +13,7 @@ import {
 import { locatePoe2Assets } from "@pob4agents/lua-bridge";
 import { createWeGameTranslatorFromStore } from "../src/build_import/wegame/fetch.js";
 
-const SEA_HARD_BUDGET_BYTES = 1_572_864; // 1.50 MiB
+const SEA_HARD_BUDGET_BYTES = 2_097_152; // 2.00 MiB
 
 function readGzJson(filePath: string): unknown {
   return JSON.parse(zlib.gunzipSync(fs.readFileSync(filePath)).toString("utf8"));
@@ -150,7 +150,7 @@ describe("WeGame SSOT offline coverage and safety regression gate", () => {
     assert.equal(craftL10nRaw.zh_to_base.朽木塔盾, "Splintered Tower Shield");
   });
 
-  it("locks Trade2 CN stat patch safety invariants (0 >=2-# entries, 0 literal shadows) and <=1.50 MiB SSOT budget", () => {
+  it("locks Trade2 CN stat patch safety invariants (0 >=2-# entries, 0 literal shadows) and <=2.00 MiB SSOT budget", () => {
     const { dataDir } = locatePoe2Assets();
     const patchRaw = readGzJson(path.join(dataDir, "wegame_cn_stat_patch.json.gz"));
     assert.ok(isRecord(patchRaw));
@@ -221,20 +221,20 @@ describe("WeGame SSOT offline coverage and safety regression gate", () => {
       `Expected >=400 unique EN items in zh_to_unique, got ${uniqueEnTargets.size}`,
     );
 
-    // Every single asset file AND total assets/data bundle must stay <= 1.50 MiB SEA budget
+    // Every single asset file AND total assets/data bundle must stay <= 2.00 MiB SEA budget
     let totalBytes = 0;
     for (const entry of fs.readdirSync(dataDir, { withFileTypes: true })) {
       if (!entry.isFile()) continue;
       const size = fs.statSync(path.join(dataDir, entry.name)).size;
       assert.ok(
         size <= SEA_HARD_BUDGET_BYTES,
-        `Asset '${entry.name}' (${size} B) exceeds 1.50 MiB SEA single-file budget`,
+        `Asset '${entry.name}' (${size} B) exceeds 2.00 MiB SEA single-file budget`,
       );
       totalBytes += size;
     }
     assert.ok(
       totalBytes <= SEA_HARD_BUDGET_BYTES,
-      `Total assets/data bundle (${totalBytes} B) exceeds 1.50 MiB SEA budget`,
+      `Total assets/data bundle (${totalBytes} B) exceeds 2.00 MiB SEA budget`,
     );
   });
 

@@ -259,7 +259,7 @@ export async function syncPoe2dbL10n(
     fallbackCn: mergeEntityMaps(baseFallbackCn, singlePageFallbackMap),
   });
 
-  // Fail-closed 1.50 MiB total assets/data budget verification BEFORE touching disk.
+  // Fail-closed 2.00 MiB total assets/data budget verification BEFORE touching disk.
   const stagedWegame = deterministicGzip(wegameOverlayRes.doc);
   const stagedRef = deterministicGzip(refOverlayRes.bundle);
   const overrides = new Map<string, number>([
@@ -269,7 +269,7 @@ export async function syncPoe2dbL10n(
   const totalDataDirBytes = computeTotalDataDirBytesWithOverrides(absDataDir, overrides);
   if (totalDataDirBytes > budgetBytes) {
     throw new Error(
-      `BLOCK_FATAL: assets/data total size ${totalDataDirBytes} bytes exceeds hard budget ${budgetBytes} bytes (1.50 MiB).`,
+      `BLOCK_FATAL: assets/data total size ${totalDataDirBytes} bytes exceeds hard budget ${budgetBytes} bytes (2.00 MiB).`,
     );
   }
 

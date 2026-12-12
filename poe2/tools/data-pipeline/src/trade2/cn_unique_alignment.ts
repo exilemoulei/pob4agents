@@ -6,6 +6,12 @@ export interface ParsedGroupUniquesView {
   readonly uniqNames: ReadonlySet<string>;
 }
 
+export interface SingletonAlignedUniquePair {
+  readonly en: string;
+  readonly cn: string;
+  readonly base: string;
+}
+
 export function buildInitialClaimedCnMap(
   uniqueCandidates: ReadonlyMap<string, ReadonlySet<string>>,
 ): Map<string, Set<string>> {
@@ -54,11 +60,13 @@ export function alignGroupUniques(
 ): {
   readonly anchorAligned: number;
   readonly singletonAligned: number;
+  readonly singletonAlignedPairs: readonly SingletonAlignedUniquePair[];
   readonly eliminationAligned: number;
   readonly ambiguous: number;
 } {
   let anchorAligned = 0;
   let singletonAligned = 0;
+  const singletonAlignedPairs: SingletonAlignedUniquePair[] = [];
   let eliminationAligned = 0;
   let ambiguous = 0;
 
@@ -97,6 +105,7 @@ export function alignGroupUniques(
     ) {
       rawUniqueEnToCn.set(enU, cnU);
       addReverseClaim(claimedCnToEns, cnU, enU);
+      singletonAlignedPairs.push({ en: enU, cn: cnU, base: enBase });
       singletonAligned += 1;
     }
   }
@@ -142,5 +151,5 @@ export function alignGroupUniques(
     }
   }
 
-  return { anchorAligned, singletonAligned, eliminationAligned, ambiguous };
+  return { anchorAligned, singletonAligned, singletonAlignedPairs, eliminationAligned, ambiguous };
 }

@@ -701,7 +701,7 @@ describe("@pob4agents/schema", () => {
       tree_version: "0_5",
       generated_at: "2026-12-01T00:00:00Z",
       total_disk_bytes: 1024,
-      budget_bytes: 1_572_864,
+      budget_bytes: 2_097_152,
       within_budget: true,
       files: {
         "poe2_en_bases.json.gz": {

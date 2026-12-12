@@ -237,7 +237,7 @@ function stageAndPersistAssets(params: {
   const totalAssetsDataBytes = computeTotalDataDirBytes(params.absDataDir, stagedSizes);
   if (totalAssetsDataBytes > params.budgetBytes) {
     throw new Error(
-      `BLOCK_FATAL: Refreshed assets/data total (${totalAssetsDataBytes} B) exceeds 1.50 MiB SEA budget (${params.budgetBytes} B).`,
+      `BLOCK_FATAL: Refreshed assets/data total (${totalAssetsDataBytes} B) exceeds 2.00 MiB SEA budget (${params.budgetBytes} B).`,
     );
   }
 
@@ -321,6 +321,7 @@ function buildRefreshReport(params: {
       alignedUniqueCount: params.itemsCn.alignedUniqueCount,
       anchorUniqueAligned: params.itemsCn.anchorUniqueAligned,
       singletonUniqueAligned: params.itemsCn.singletonUniqueAligned,
+      singletonAlignedPairs: params.itemsCn.singletonAlignedPairs,
       eliminationUniqueAligned: params.itemsCn.eliminationUniqueAligned,
       unmatchedIntlUniqueCount: params.itemsCn.unmatchedIntlUniqueCount,
       unmatchedCnUniqueCount: params.itemsCn.unmatchedCnUniqueCount,

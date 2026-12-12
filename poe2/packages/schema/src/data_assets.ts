@@ -3,7 +3,7 @@ import { z } from "zod";
 import { FactCardSchema } from "./craft.js";
 
 export const MAX_JSON_DEPTH = 32;
-export const TOTAL_DATA_BUNDLE_BUDGET_BYTES = 1_572_864;
+export const TOTAL_DATA_BUNDLE_BUDGET_BYTES = 2_097_152;
 
 export const FACT_CARD_PROVENANCE_RE =
   /(?:\.lua\b|poe2db\.tw|poe2wiki\.net|pathofexile\.com|Patch\s+\d+\.\d|RePoE\s+[a-z0-9_.[\]]+|EE2\s+[a-z0-9_.]+|PoB2\s+)/i;

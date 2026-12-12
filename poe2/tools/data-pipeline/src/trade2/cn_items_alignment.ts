@@ -2,7 +2,11 @@
 import { TRI_REALM_TABLET_RELIC_DICT } from "../common/tablet_relic_dict.js";
 import { isDntItem } from "../guards.js";
 import type { Trade2StatsDoc } from "../types.js";
-import { alignGroupUniques, buildInitialClaimedCnMap } from "./cn_unique_alignment.js";
+import {
+  alignGroupUniques,
+  buildInitialClaimedCnMap,
+  type SingletonAlignedUniquePair,
+} from "./cn_unique_alignment.js";
 
 export interface Trade2ItemsInput {
   readonly result: ReadonlyArray<{
@@ -74,6 +78,7 @@ export interface ItemsCnAlignmentResult {
   readonly alignedUniqueCount: number;
   readonly anchorUniqueAligned: number;
   readonly singletonUniqueAligned: number;
+  readonly singletonAlignedPairs: readonly SingletonAlignedUniquePair[];
   readonly eliminationUniqueAligned: number;
   readonly unmatchedIntlUniqueCount: number;
   readonly unmatchedCnUniqueCount: number;
@@ -402,6 +407,7 @@ export function alignTrade2ItemsCnNames(
   let cnUniqueCount = 0;
   let anchorUniqueAligned = 0;
   let singletonUniqueAligned = 0;
+  const singletonAlignedPairs: SingletonAlignedUniquePair[] = [];
   let eliminationUniqueAligned = 0;
   let ambiguousUniqueCount = 0;
   let skippedPlaceholderCount = 0;
@@ -434,6 +440,7 @@ export function alignTrade2ItemsCnNames(
     );
     anchorUniqueAligned += uRes.anchorAligned;
     singletonUniqueAligned += uRes.singletonAligned;
+    singletonAlignedPairs.push(...uRes.singletonAlignedPairs);
     eliminationUniqueAligned += uRes.eliminationAligned;
     ambiguousUniqueCount += uRes.ambiguous;
   }
@@ -448,6 +455,9 @@ export function alignTrade2ItemsCnNames(
 
   const baseEnToCn = toSortedMap(rawBaseEnToCn);
   const uniqueEnToCn = toSortedMap(rawUniqueEnToCn);
+  singletonAlignedPairs.sort(
+    (a, b) => a.en.localeCompare(b.en) || a.base.localeCompare(b.base) || a.cn.localeCompare(b.cn),
+  );
 
   return {
     baseEnToCn,
@@ -465,6 +475,7 @@ export function alignTrade2ItemsCnNames(
     alignedUniqueCount: uniqueEnToCn.size,
     anchorUniqueAligned,
     singletonUniqueAligned,
+    singletonAlignedPairs,
     eliminationUniqueAligned,
     unmatchedIntlUniqueCount: Math.max(0, intlUniqueCount - uniqueEnToCn.size),
     unmatchedCnUniqueCount: Math.max(0, cnUniqueCount - uniqueEnToCn.size),
