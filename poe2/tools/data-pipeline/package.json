@@ -19,6 +19,7 @@
     "regenerate": "node dist/src/cli.js",
     "build-tree-1-0": "node dist/src/tree10/cli.js",
     "sync-assets-manifest": "node dist/src/assets/sync_manifest_cli.js",
+    "sync-poe2db-l10n": "node dist/src/poe2db/fetch_l10n.js",
     "sync": "node dist/src/cli.js sync",
     "verify": "node dist/src/cli.js verify",
     "accept-baseline": "node dist/src/cli.js accept-baseline",

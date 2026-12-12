@@ -219,8 +219,8 @@
     },
     {
       "file": "data/poe2db_reference.json.gz",
-      "bytes": 94486,
-      "sha256": "b20883c7b6025395a79bd181b20b9993c310944a9175ce5fb939fc571278fa9b"
+      "bytes": 98627,
+      "sha256": "9d908c88e9cf4185d7ab3f1835b1cfcba55b5f81f572de08acbedac6992c086c"
     },
     {
       "file": "data/rune_instill_catalog.json.gz",
@@ -239,8 +239,8 @@
     },
     {
       "file": "data/wegame_runes_gems.json.gz",
-      "bytes": 57430,
-      "sha256": "6318d0b2d8885fc3b3149130d7d799f44545fee9b346e2fcb8b0130bf25981bc"
+      "bytes": 62009,
+      "sha256": "30aed8c36f42ffdfd5683801aa5634ca5e33a8b071eaa0a00e2cfdef0963c3c2"
     },
     {
       "file": "data/weights_overrides.json",

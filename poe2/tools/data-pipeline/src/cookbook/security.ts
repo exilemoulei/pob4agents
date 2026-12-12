@@ -245,6 +245,23 @@ export function isDenylistedSourceRef(ref: string): boolean {
   return false;
 }
 
+export function findInjectionHits(value: string): readonly string[] {
+  if (value.length === 0) {
+    return [];
+  }
+  const stripped = value.replace(INVISIBLE_CHARS_RE, "");
+  const cleaned = stripped.replace(WHITESPACE_RUN_RE, " ").trim();
+  const compact = stripped.replace(WHITESPACE_RUN_RE, "");
+  const hits: string[] = [];
+  for (const rule of INJECTION_PATTERNS) {
+    const sample = rule.target === "compact" ? compact : cleaned;
+    if (rule.pattern.test(sample)) {
+      hits.push(rule.id);
+    }
+  }
+  return hits;
+}
+
 function scanTextForGuardrails(
   fileName: string,
   slug: string,
@@ -255,18 +272,12 @@ function scanTextForGuardrails(
   if (value === undefined || value.length === 0) {
     return;
   }
-  const stripped = value.replace(INVISIBLE_CHARS_RE, "");
-  const cleaned = stripped.replace(WHITESPACE_RUN_RE, " ").trim();
-  const compact = stripped.replace(WHITESPACE_RUN_RE, "");
-  for (const rule of INJECTION_PATTERNS) {
-    const sample = rule.target === "compact" ? compact : cleaned;
-    if (rule.pattern.test(sample)) {
-      violations.push({
-        file: fileName,
-        slug,
-        message: `Field '${field}' failed security guardrail (${rule.id}).`,
-      });
-    }
+  for (const ruleId of findInjectionHits(value)) {
+    violations.push({
+      file: fileName,
+      slug,
+      message: `Field '${field}' failed security guardrail (${ruleId}).`,
+    });
   }
 }
 

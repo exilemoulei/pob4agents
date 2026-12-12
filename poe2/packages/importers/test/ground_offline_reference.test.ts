@@ -85,6 +85,43 @@ describe("@pob4agents/importers PoE2 1.0 offline reference grounding & Mageblood
       groundQuery("拥抱黑夜", { store }).referenceEntries[0]?.slug,
       "kw_embrace_the_night",
     );
+
+    // 8. Simplified and Traditional Chinese nameZh lookup across 1.0 ascendancy, keystone, and unique cards
+    for (const [query, expectedSlug, expectedKind] of [
+      ["掠食本能", "asc_predatory_instinct", "ascendancy"],
+      ["裂地之灵", "asc_earthbreaker", "ascendancy"],
+      ["裂地之靈", "asc_earthbreaker", "ascendancy"],
+      ["夏乌拉执政官", "asc_archon_of_chayula", "ascendancy"],
+      ["猩红强袭", "ks_crimson_assault", "keystone"],
+      ["猩紅強襲", "ks_crimson_assault", "keystone"],
+      ["空明之掌", "ks_hollow_palm_technique", "keystone"],
+      ["法师之血", "unq_mageblood", "unique"],
+      ["法師之血", "unq_mageblood", "unique"],
+      ["幻梦曲", "unq_reverie", "unique"],
+      ["无根之源", "unq_from_nothing", "unique"],
+      ["無根之源", "unq_from_nothing", "unique"],
+      ["妄想症", "unq_megalomaniac", "unique"],
+      ["拉其塔之流", "unq_rakiatas_flow", "unique"],
+      ["狐狸雕像", "unq_fox_idol", "unique"],
+    ] as const) {
+      const res = groundQuery(query, { store, limit: 5 });
+      assert.equal(
+        res.referenceEntries[0]?.slug,
+        expectedSlug,
+        `Expected ZH query '${query}' to hit '${expectedSlug}', got '${res.referenceEntries[0]?.slug ?? "none"}'`,
+      );
+      assert.equal(res.referenceEntries[0]?.kind, expectedKind);
+    }
+
+    // Namesake keyword + keystone (祭血术 / 祭血術) returns both with keyword prioritized before keystone
+    for (const q of ["祭血术", "祭血術"] as const) {
+      const res = groundQuery(q, { store, limit: 5 });
+      assert.equal(res.referenceEntries[0]?.slug, "kw_blood_magic");
+      assert.ok(
+        res.referenceEntries.some((e) => e.slug === "ks_blood_magic"),
+        `Expected '${q}' to include keystone ks_blood_magic alongside kw_blood_magic`,
+      );
+    }
   });
 
   it("reconciles referenceEntries, referenceSlugs, and omittedReferenceCount cleanly in groundBatchQuery", () => {
